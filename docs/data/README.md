@@ -35,32 +35,6 @@ uv run python scripts/report/audit.py --summary-only --clean-dir "$sample/clean"
 (cd "$sample" && sha256sum -c checksums.sha256)
 ```
 
-## Bản đồ
-
-Công cụ dựng bản đồ đọc mặt nạ trong `docs/data/reference` và hai bảng Parquet trong `docs/data/clean`. Nếu đã giải nén theo [README](../../README.md), dùng các liên kết sau trong Bash trên Ubuntu hoặc WSL2 từ gốc dự án. Bỏ qua nếu các thư mục đích đã có dữ liệu chính 72 tháng.
-
-```bash
-(
-  set -e
-  cd docs/data
-  src=replay-input
-  test -f "$src/reference/vn_adm1.geojson"
-  test -f "$src/reference/vn_grid_mask.csv"
-  mkdir -p clean
-  ln -sT "$src/reference" reference
-  for table in hourly_pm25_weather high_pm25_episodes
-  do
-    name="$table.parquet"
-    test -d "$src/clean/$name"
-    ln -sT "../$src/clean/$name" "clean/$name"
-  done
-)
-```
-
-Các liên kết giữ nguyên `clean/metrics` của kho. Nếu báo `File exists`, kiểm tra đích bằng `ls -ld docs/data/reference docs/data/clean/*.parquet` trước khi tiếp tục. Chỉ dùng các liên kết này để đọc. Khi chạy pipeline, luôn chọn thư mục đầu ra riêng như `docs/data/demo` để tránh ghi vào dữ liệu đối chiếu.
-
-Tiếp tục với [lệnh dựng bản đồ](../../README.md#kiểm-toán-và-dựng-hình). Khi chỉ dựng bản đồ biển đảo, chỉ cần liên kết `reference` từ ZIP đầu vào, bỏ qua vòng lặp tạo liên kết Parquet.
-
 ## Dữ liệu đầu vào
 
 | Thành phần | Nguồn công khai | Độ phân giải & Định dạng thô (`raw/`) | Vai trò & Biến vật lý gốc |

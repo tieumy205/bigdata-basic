@@ -1,9 +1,0 @@
-\section{Triển khai vận hành và xử lý các sự cố kỹ thuật}
-\subsection{Quy trình lệnh chạy tái lập}
-Phụ lục A cung cấp nguồn dữ liệu và lệnh tái lập cho Spark local và Spark Standalone. Chạy lượt 72 tháng với \textrm{local[4]}, 16 phân vùng shuffle và một thư mục đầu ra riêng. Đối chiếu kỳ xử lý và số dòng trong báo cáo kiểm toán.
-
-\subsection{Các sự cố kỹ thuật thực tế và phương án khắc phục}
-\begin{enumerate}
-  \item \textbf{Lệch múi giờ ở driver.} \textrm{collect()} từng trả timestamp theo giờ địa phương. Spark SQL định dạng mốc UTC trước khi xuất log, còn trục giờ dùng giây Unix để tạo khóa ghép.
-  \item \textbf{Thư viện Python và heap khi ghi Parquet.} Driver và worker dùng trình thông dịch đã cấu hình với cùng phiên bản thư viện. Lượt Spark local dùng heap driver 4~GiB sau cảnh báo khi ghi Parquet đồng thời.
-\end{enumerate}

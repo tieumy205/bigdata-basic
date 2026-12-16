@@ -2,7 +2,7 @@
 
 Chọn một trong hai cách theo việc bạn muốn làm.
 
-- **[Ubuntu trên WSL2](#wsl2)** dùng cho toàn bộ quy trình từ dữ liệu thô đến bảng giờ, Spark UI và bản đồ. Đây là cách khuyến nghị để chạy bài demo.
+- **[Ubuntu trên WSL2](#wsl2)** dùng cho toàn bộ quy trình từ dữ liệu thô đến bảng giờ, Spark UI. Đây là cách khuyến nghị để chạy bài demo.
 - **[PowerShell](#powershell)** dùng để kiểm tra ZIP, xem kết quả có sẵn và thử Spark cục bộ. Phần chạy Spark trực tiếp trên Windows chưa được kiểm thử.
 
 Các số đo trong báo cáo được thu trên Ubuntu 24.04 x86-64. Chưa có phép đo trên Windows hoặc WSL2.
@@ -50,9 +50,8 @@ Trong lúc Spark chạy, mở [localhost:4040](http://localhost:4040) trên trì
 
 ### 4. Các phần tùy chọn
 
-- [Dựng bản đồ và kiểm toán](../README.md#kiểm-toán-và-dựng-hình) bằng công cụ của Ubuntu.
+- [Kiểm toán và kiểm thử](../README.md#kiểm-toán-và-kiểm-thử) bằng công cụ của Ubuntu.
 - [Chạy cụm với Docker Desktop](../deploy/spark-cluster/README.md#windows) trong cùng bản Ubuntu.
-- [Biên dịch báo cáo](report/outline.md#biên-dịch) bằng bộ công cụ LaTeX cài trong hệ điều hành đang dùng.
 
 ## PowerShell
 

@@ -8,7 +8,7 @@ Bản thử dùng CPU, không cần Docker.
 
 [Hướng dẫn chạy cụm](deploy/spark-cluster/README.md) ·
 [Cấu trúc dữ liệu](docs/data/README.md) ·
-[Báo cáo](docs/report/outline.md)
+[Báo cáo](docs/report.pdf)
 
 ## Chọn hệ điều hành
 
@@ -109,9 +109,9 @@ Nếu cổng này bận, dùng cổng Spark in ra. Giao diện đóng khi chươ
 <details>
 <summary>Xem ảnh Spark UI của thí nghiệm cụm 36 tháng</summary>
 
-![Tiến độ task và shuffle trong tab Stages](docs/report/assets/standalone-36m-stages.png)
+![Tiến độ task và shuffle trong tab Stages](docs/assets/standalone-36m-stages.png)
 
-![Ba executor của cụm Standalone](docs/report/assets/standalone-36m-executors.png)
+![Ba executor của cụm Standalone](docs/assets/standalone-36m-executors.png)
 
 Chế độ `local[4]` chỉ có driver với bốn luồng.
 Khi chạy [cụm Docker Compose](deploy/spark-cluster/README.md), xem [Master](http://localhost:18080)
@@ -228,10 +228,10 @@ uv run --locked python \
 
 </details>
 
-## Kiểm toán và dựng hình
+## Kiểm toán và kiểm thử
 
 <details>
-<summary>Kiểm toán sâu, kiểm thử và dựng bản đồ trên Linux hoặc WSL2</summary>
+<summary>Kiểm toán sâu và kiểm thử trên Linux hoặc WSL2</summary>
 
 Sau khi giải nén cả hai ZIP 72 tháng, chạy trong Bash để kiểm toán bảng sạch.
 
@@ -254,18 +254,6 @@ Chạy kiểm thử tự động bằng lệnh sau.
 ```sh
 uv run --locked --extra dev \
   python -m pytest -q
-```
-
-Để dựng bản đồ chính trên Ubuntu, cài công cụ sau và chuẩn bị [hai thư mục dữ liệu cho bản đồ](docs/data/README.md#bản-đồ). Nếu chỉ đọc báo cáo, có thể dùng các hình đã có trong kho.
-
-```bash
-sudo apt install librsvg2-bin \
-  poppler-utils proj-bin
-```
-
-```sh
-uv run --locked python \
-  scripts/report/build_maps.py
 ```
 
 Bộ mở rộng [**land-sea-2025-12.zip**](https://github.com/tieumy205/bigdata-basic/releases/download/data-2020-2025/land-sea-2025-12.zip) được phát hành riêng trong cùng Release. Kiểm tra bằng `sha256sum -c docs/land-sea.sha256`.

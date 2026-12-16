@@ -1,9 +1,0 @@
-Quy trình Storage~->~Processing xử lý 198.963.456 bản ghi GEOS-CF và ERA5 của 72 tháng (01/2020-12/2025). PySpark chuẩn hóa giờ UTC, lọc 453 ô đất liền và ghép hai nguồn theo ô và giờ. Đầu ra gồm bảng giờ có 23.831.424 dòng và bảng 78.584 đợt PM2.5 cao, theo ngưỡng 100~µg/m³ trong ít nhất 12 giờ liên tiếp. Bảng Parquet theo tháng có thể dùng làm đầu vào cho \textit{Analytics} theo vùng hoặc mùa.
-
-Kiểm thử trên mẫu tính tay xác nhận các phép chuẩn hóa và quy tắc ngắt đợt tại giờ thiếu. Kiểm toán toàn kỳ phát hiện 906 dòng thiếu PM2.5 tại hai mốc UTC, dù số bản ghi thô vẫn đúng theo kích thước lưới. Trục giờ đầy đủ giúp truy vết khoảng thiếu trong bảng đã ghép.
-
-Với dữ liệu từ tháng 01/2023 đến tháng 12/2025 (01/2023-12/2025), ba executor Spark Standalone chạy trong ba container và dùng MinIO chung. Lượt ba worker minh họa ở Hình~\ref{fig:standalone-ui} ghi nhận 2,12~GB shuffle đọc từ xa. Cả ba lượt chủ động dừng một worker đều hoàn tất. Kết quả khớp bản local ở 11.915.712 dòng giờ, 38.990 đợt và PM2.5 trung bình trong dung sai \(10^{-10}\)~µg/m³.
-
-Trong thí nghiệm S, Pandas đơn luồng có thời gian xử lý trung bình thấp hơn Spark ở cả năm mức tải đã đo qua MinIO. Trong phép thử RAM, Pandas hoàn tất từ 3~GiB, Spark cụm từ 6~GiB. Chưa có mức trần nào Spark hoàn tất cả ba lượt mà Pandas thất bại cả ba. Cụm Standalone chạy trên một máy vật lý, nên kết quả chưa cho biết độ trễ mạng và khả năng mở rộng khi triển khai trên nhiều máy.
-
-Lượt mở rộng tháng 12/2025 bổ sung 361 ô đại diện theo địa danh biển đảo vào 453 ô gốc. Bộ lọc mới thu được 605.616 dòng ghép đủ hai nguồn và 2.652 đợt, trong đó 181 đợt ở các ô bổ sung. Đây là kết quả lấy mẫu theo địa danh (Mục~\ref{sec:island-sample}).

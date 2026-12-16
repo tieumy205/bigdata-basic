@@ -26,7 +26,7 @@ spark-warehouse/
 .DS_Store
 Thumbs.db
 
-# Dataset and local report metadata
+# Dataset files
 /docs/data/*
 !/docs/data/README.md
 !/docs/data/experiments/
@@ -40,7 +40,6 @@ Thumbs.db
 /bigdata-basic-clean.zip
 /bigdata-basic-clean.zip.partial
 /land-sea-2025-12.zip
-/docs/report/config/student.local.tex
 
 # Keep the small Standalone measurements alongside their report, excluding dataset files.
 !/docs/data/clean/
@@ -55,8 +54,3 @@ Thumbs.db
 # Local authoring and installer artifacts
 /tmp/
 /.github/modernize/
-
-# Publish the final report, excluding its build intermediates
-!/docs/report/build/
-/docs/report/build/*
-!/docs/report/build/main.pdf

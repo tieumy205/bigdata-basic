@@ -22,7 +22,7 @@ async function main() {
         const ids = Array.from(document.querySelectorAll('tbody tr td:first-child'), td => td.innerText.trim());
         return ids.includes('driver') && ids.filter(id => /^\d+$/.test(id)).length === 3;
       }, tab);
-      const target = path.resolve(__dirname, '../../docs/report/assets', 'standalone-' + result.months + 'm-' + tab + '.png');
+      const target = path.resolve(__dirname, '../../docs/assets', 'standalone-' + result.months + 'm-' + tab + '.png');
       await page.screenshot({ path: target, clip: { x: 0, y: 0, width: 1600, height: tab === 'executors' ? 720 : 560 } });
       console.log(target, run.app_id);
     }

@@ -1,6 +1,6 @@
 # Dữ liệu thử nghiệm đất liền và biển đảo Việt Nam, tháng 12/2025
 
-Các lệnh dùng Bash trên Ubuntu hoặc [Windows qua WSL2](../../../windows.md#wsl2). Trong Ubuntu, chạy `sudo apt install unzip poppler-utils proj-bin librsvg2-bin`. Nếu chỉ xem kết quả trực tiếp trên Windows, kiểm tra mã bằng [Get-FileHash](../../../windows.md#powershell) với `docs/land-sea.sha256`, sau đó dùng **Extract All** vào thư mục trống để mở CSV trong `clean/high_pm25_episodes_csv`.
+Các lệnh dùng Bash trên Ubuntu hoặc [Windows qua WSL2](../../../windows.md#wsl2). Trong Ubuntu, chạy `sudo apt install unzip poppler-utils proj-bin`. Nếu chỉ xem kết quả trực tiếp trên Windows, kiểm tra mã bằng [Get-FileHash](../../../windows.md#powershell) với `docs/land-sea.sha256`, sau đó dùng **Extract All** vào thư mục trống để mở CSV trong `clean/high_pm25_episodes_csv`.
 
 Tải `land-sea-2025-12.zip` từ [bản phát hành dữ liệu](https://github.com/tieumy205/bigdata-basic/releases/tag/data-2020-2025) vào gốc dự án. Tệp này chứa đầu vào, mặt nạ, thống kê và kết quả riêng của tháng 12/2025. Chạy từ gốc dự án khi chưa có dữ liệu mẫu.
 
@@ -43,8 +43,6 @@ dataset=docs/data/experiments/land-sea-2025-12
   --raw-geos-dir "$dataset/raw/geos_cf" --raw-era5-dir "$dataset/raw/era5" \
   --vn-mask-path "$dataset/reference/vn_grid_mask.csv" \
   --output-root "$dataset/clean-replay" --spark-master 'local[4]' --shuffle-partitions 16
-
-.venv/bin/python scripts/report/build_maps.py --sample-mask "$dataset/reference/vn_grid_mask.csv"
 ```
 
 Hợp của 453 ô gốc và 420 ô đại diện cho 5.774 tọa độ có 814 ô, do 59 ô xuất hiện ở cả hai tập. Các ô bổ sung dùng nhãn vùng riêng. Tên tỉnh để trống ở các ô này vì một ô có thể chứa nhiều địa danh. EPSG:4756 được chuyển sang EPSG:4326 bằng PROJ và dùng xấp xỉ ngoài khơi.
