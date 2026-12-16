@@ -15,30 +15,36 @@ Hướng dẫn Docker Desktop chưa được kiểm thử trên Windows. Để c
 
 ## Chuẩn bị
 
-Dùng Bash trên Ubuntu x86-64 hoặc WSL2, từ gốc dự án. Trên Linux cài [Docker Engine và Compose](https://docs.docker.com/engine/install/ubuntu/). Compose cần hỗ trợ `additional_contexts`. Hoàn thành [bước cài môi trường](../../README.md#linux) và giải nén **cả đầu vào và bảng sạch cùng kỳ** trước khi đo.
+Dùng Bash trên Ubuntu x86-64 hoặc WSL2, từ gốc dự án. Trên Linux cài [Docker Engine và Compose](https://docs.docker.com/engine/install/ubuntu/). Compose cần hỗ trợ `additional_contexts`.
+Hoàn thành [bước cài môi trường](../../README.md#linux) và giải nén `bigdata-basic-data.zip`
+từ [Release 2020–2025](https://github.com/tieumy205/bigdata-basic/releases/tag/data-2020-2025)
+vào `docs/data/replay-input`.
 
-- Mặc định bên dưới là **36 tháng**. Dùng [ZIP 2023-2025](https://github.com/Hiennguyen278610/bigdata-basic/releases/tag/data-2023-2025) trong một thư mục riêng. Đặt ZIP 36 tháng trong `downloads/36m/`, kiểm tra bằng `(cd downloads/36m && sha256sum -c ../../docs/data-2023-2025.sha256)`, rồi chạy lệnh sau.
-
-```bash
-uv run --locked python scripts/data/unpack_data.py \
-  downloads/36m/bigdata-basic-data.zip \
-  --data-dir docs/data/replay-36m
-```
-
-- Với **72 tháng**, dùng hai ZIP mới theo README gốc. Thay `months=36` bằng `months=72` và `dataset=docs/data/replay-36m` bằng `dataset=docs/data/replay-input` trong khối kế tiếp.
+- **36 tháng (mặc định):** làm theo [lệnh chọn 01/2023–12/2025 từ bộ 72 tháng](../../README.md#chạy-toàn-kỳ)
+  để tạo `docs/data/reference-36m`. Không cần tải ZIP 36 tháng riêng.
+- **72 tháng:** tự chạy toàn kỳ để tạo `docs/data/reference-72m`, hoặc giải nén
+  `bigdata-basic-clean.zip` để có `docs/data/replay-input/clean`.
+- Trước khi đo, `local_clean` phải có Parquet và `metrics/run_report.json` **đúng kỳ**.
+  `benchmark.py --months 36` không chấp nhận trực tiếp bảng sạch 72 tháng.
 
 Giữ nguyên cửa sổ Bash trong suốt quá trình. Chừa dung lượng cho chín bộ đầu ra trong MinIO, image, JAR và event log. Kiểm tra `curl`, `openssl`, `sha1sum` trước khi tải JAR.
 
 ```bash
 months=36
-dataset=docs/data/replay-36m
+dataset=docs/data/replay-input
+local_clean=docs/data/reference-36m
 export PM25_DATA_DIR="$PWD/$dataset"
 docker compose version
-for path in clean/metrics/run_report.json raw/geos_cf raw/era5 reference/vn_grid_mask.csv
+for path in raw/geos_cf raw/era5 reference/vn_grid_mask.csv
 do
-  test -e "$dataset/$path" || echo "Thiếu $dataset/$path"
+  test -e "$dataset/$path" || { echo "Thiếu $dataset/$path"; exit 1; }
+done
+for path in metrics/run_report.json hourly_pm25_weather.parquet high_pm25_episodes.parquet; do
+  test -e "$local_clean/$path" || { echo "Thiếu $local_clean/$path; hãy chuẩn bị bảng sạch đúng kỳ"; exit 1; }
 done
 ```
+
+Để đo 72 tháng, đặt `months=72` và `local_clean=docs/data/reference-72m` (hoặc `docs/data/replay-input/clean` nếu dùng ZIP bảng sạch) trước khi chạy khối kiểm tra trên. Giữ `dataset=docs/data/replay-input` cho cả hai kỳ. Upload dùng `--months "$months"` để chỉ lấy các tháng tương ứng.
 
 Nếu thấy thông báo thiếu dữ liệu, kiểm tra lại đường dẫn trước khi tiếp tục. Chạy lại bước build sau khi thay đổi mã nguồn.
 
@@ -64,7 +70,7 @@ Hadoop bên trong PySpark 4.3.0 là 3.5.0. Dependency compile của hadoop-aws 3
 export AWS_ACCESS_KEY_ID=pm25local AWS_SECRET_ACCESS_KEY="$MINIO_PASSWORD"
 export MINIO_ENDPOINT=127.0.0.1:19000
 .venv/bin/python scripts/cluster/benchmark.py --months "$months" \
-  --local-clean "$dataset/clean"
+  --local-clean "$local_clean"
 ```
 
 Nếu dùng bố cục của máy thực nghiệm, trỏ `PM25_DATA_DIR` tới thư mục tuyệt đối của `docs/data` trước khi upload và dùng `--local-clean docs/data/archive/clean-2023-2025` để đo 36 tháng. Mỗi lần đo dùng prefix riêng trong bucket clean-cluster và tệp JSON mới trong docs/data/clean/metrics. Thứ tự 1–2–3, 2–3–1, 3–1–2. Master phải đăng ký đủ worker trước từng lượt. Đồng hồ pipeline bắt đầu sau khi tạo SparkSession, kết thúc sau kiểm toán, loại chi phí khởi động container và upload. Các lượt dùng lại cache hệ điều hành. SD là độ lệch chuẩn mẫu. Với 36 tháng, mỗi lượt phải đạt 11.915.712 dòng giờ và 38.990 đợt. Trung bình PM2.5 trên Parquet local phải khớp đến ngưỡng sai số tuyệt đối 1e-10. JSON dùng số chưa làm tròn và ghi số task thành công theo executor, shuffle đọc cục bộ/cộng dồn từ xa, shuffle ghi và spill. Khi thử 72 tháng, kỳ vọng 23.831.424 dòng, 78.584 đợt.
@@ -92,16 +98,16 @@ Lệnh này giữ dữ liệu MinIO trong named volume và giữ event log trong
 
 Các lệnh sau chỉ dành cho máy Linux có Docker Engine dùng systemd và cgroup v2. Script đọc trực tiếp `/sys/fs/cgroup/system.slice/docker-<id>.scope/memory.peak` trên máy chạy Python. Docker Desktop có thể đặt các tệp này trong máy ảo khác. Nếu Ubuntu trong WSL2 không nhìn thấy bộ đếm của container, hãy dùng `benchmark.py` cho phép đo 1, 2, 3 worker và chuyển các thí nghiệm S, M, F sang máy Linux phù hợp.
 
-Dùng bộ 36 tháng đã upload. Từ gốc repo, nạp các biến môi trường như ở phần Đo lại. Chạy từng lệnh và giữ máy rảnh cho đến khi kết thúc. Các lệnh dùng biến `dataset` của bước chuẩn bị 36 tháng.
+Dùng bộ 36 tháng đã upload. Từ gốc repo, nạp các biến môi trường như ở phần Đo lại. Chạy từng lệnh và giữ máy rảnh cho đến khi kết thúc. Các lệnh dùng biến `local_clean=docs/data/reference-36m` của bước chuẩn bị 36 tháng; upload đầu vào với `months=36` trước khi chạy S, M và F.
 
 ```sh
 .venv/bin/python scripts/cluster/experiments.py --experiment scale \
-  --local-clean "$dataset/clean"
+  --local-clean "$local_clean"
 .venv/bin/python scripts/cluster/experiments.py --experiment memory \
-  --local-clean "$dataset/clean"
+  --local-clean "$local_clean"
 # Chạy riêng sau hai thí nghiệm trên nếu cần thử mất worker
 .venv/bin/python scripts/cluster/experiments.py --experiment failure \
-  --local-clean "$dataset/clean"
+  --local-clean "$local_clean"
 ```
 
 Mỗi lượt tạo lại các container của dự án, kể cả MinIO, để có cgroup mới. Named volume giữ nguyên dữ liệu. Runner chỉ dọn prefix scratch của đúng thí nghiệm. Lúc chạy Pandas, chỉ có MinIO và container Pandas (một lõi). Spark dùng master, driver và ba worker (mỗi executor một lõi). History Server dừng suốt phép đo. Số CPU không áp quota được biểu diễn bằng null. Tổng hạn mức tính toán là driver cộng ba worker, hoặc một container Pandas. MinIO (640 MiB) và master (512 MiB) được ghi riêng. Không lấy tổng các đỉnh cgroup làm đỉnh đồng thời của cả hệ thống.

@@ -51,7 +51,9 @@ uv sync --locked --python 3.12
 ### 2. Lấy dữ liệu
 
 Tải **bigdata-basic-data.zip** từ [bản phát hành 2020-2025](https://github.com/tieumy205/bigdata-basic/releases/tag/data-2020-2025)
-và đặt cạnh `README.md`. Chọn tệp dữ liệu trong **Assets**. Cần tài khoản có quyền đọc kho.
+và đặt cạnh `README.md`. Chọn tệp dữ liệu trong **Assets**. Kho công khai, tải qua trình duyệt không cần đăng nhập.
+
+[Tải trực tiếp ZIP đầu vào 72 tháng](https://github.com/tieumy205/bigdata-basic/releases/download/data-2020-2025/bigdata-basic-data.zip).
 Chừa khoảng 4 GB cho đầu vào và ZIP, hoặc 7 GB nếu tải cả kết quả sạch. Dung lượng này chưa gồm môi trường Python và đầu ra của lần chạy mới.
 
 <details>
@@ -139,16 +141,58 @@ uv run --locked python \
 
 ## Chạy toàn kỳ
 
-Trong lệnh chạy thử, bỏ dòng `--months 2025-01` và dấu gạch chéo ngược ở cuối dòng trước đó.
-Đổi `--output-root` sang một thư mục mới. Spark xử lý toàn bộ tháng có trong đầu vào.
+Từ gốc dự án, dùng cùng bộ đầu vào 72 tháng đã giải nén tại `docs/data/replay-input`.
+Không cần ZIP riêng cho giai đoạn 2023–2025. Luôn ghi mỗi kỳ vào một thư mục đầu ra riêng.
 
-- **2020-2025** là bộ chính trong bản phát hành mới. Kỳ vọng 23.831.424 dòng và 78.584 đợt.
-- **2023-2025** dùng [bản phát hành 36 tháng](https://github.com/tieumy205/bigdata-basic/releases/tag/data-2023-2025) và [mã kiểm tra riêng](docs/data-2023-2025.sha256). Hai phiên bản cùng tên ZIP, hãy lưu ở hai thư mục khác nhau.
+### Chạy 72 tháng (01/2020–12/2025)
+
+```bash
+uv run --locked python -m pm25_pipeline.cli \
+  --input-root docs/data/replay-input \
+  --output-root docs/data/reference-72m \
+  --spark-master 'local[4]'
+```
+
+Kỳ vọng **23.831.424 dòng giờ và 78.584 đợt**.
+
+### Chạy 36 tháng (01/2023–12/2025) từ bộ 72 tháng
+
+Các lệnh sau dùng **Bash**, chạy tuần tự trong cùng cửa sổ:
+
+```bash
+periods=()
+for year in 2023 2024 2025; do
+  for month in {01..12}; do
+    periods+=("$year-$month")
+  done
+done
+uv run --locked python -m pm25_pipeline.cli \
+  --input-root docs/data/replay-input \
+  --output-root docs/data/reference-36m \
+  --spark-master 'local[4]' \
+  --months "${periods[@]}"
+```
+
+`--months` chọn đúng 36 tháng từ đầu vào 72 tháng; không cần sao chép hay đổi tên ZIP.
+Kỳ vọng **11.915.712 dòng giờ và 38.990 đợt**.
+Kết quả tại `docs/data/reference-36m` gồm hai bảng Parquet, CSV và `metrics/run_report.json`.
+Dùng chính thư mục này làm `--local-clean` khi [chạy thực nghiệm cụm 36 tháng](deploy/spark-cluster/README.md).
+Không dùng bảng sạch 72 tháng thay cho bảng đối chiếu 36 tháng của `benchmark.py`.
+
+Để kiểm toán tóm tắt kết quả vừa chạy:
+
+```bash
+uv run --locked python scripts/report/audit.py \
+  --clean-dir docs/data/reference-36m --summary-only --top-n 3
+```
+
+Các số dòng và số đợt là mốc đối chiếu; thời gian chạy phụ thuộc cấu hình máy.
+Lệnh pipeline ghi đè dữ liệu trong thư mục đầu ra được chọn.
 
 <details>
 <summary>Tải kết quả sạch 72 tháng để đối chiếu mà không cần chạy lại Spark</summary>
 
-Tải **bigdata-basic-clean.zip** từ cùng bản phát hành 2020-2025 và đặt tại gốc dự án.
+Tải [**bigdata-basic-clean.zip**](https://github.com/tieumy205/bigdata-basic/releases/download/data-2020-2025/bigdata-basic-clean.zip) từ cùng bản phát hành 2020-2025 và đặt tại gốc dự án.
 Kiểm tra mã SHA-256 rồi giải nén vào cùng thư mục với đầu vào.
 
 ```sh
@@ -159,8 +203,7 @@ uv run --locked python \
   --data-dir docs/data/replay-input
 ```
 
-Kết quả được đặt tại `docs/data/replay-input/clean`. Nếu đã giải nén bộ 36 tháng ở đó,
-hãy chọn thư mục mới cho cả hai ZIP 72 tháng. Công cụ sẽ từ chối ghi đè.
+Kết quả được đặt tại `docs/data/replay-input/clean` và bao phủ 72 tháng. Đây là bộ đối chiếu có sẵn, khác với `docs/data/reference-36m` hoặc `docs/data/reference-72m` do bạn tự chạy ở trên. Công cụ giải nén sẽ từ chối ghi đè thư mục dữ liệu đã tồn tại.
 
 </details>
 
@@ -224,6 +267,8 @@ sudo apt install librsvg2-bin \
 uv run --locked python \
   scripts/report/build_maps.py
 ```
+
+Bộ mở rộng [**land-sea-2025-12.zip**](https://github.com/tieumy205/bigdata-basic/releases/download/data-2020-2025/land-sea-2025-12.zip) được phát hành riêng trong cùng Release. Kiểm tra bằng `sha256sum -c docs/land-sea.sha256`.
 
 Xem [thử nghiệm biển đảo tháng 12/2025](docs/data/experiments/land-sea-2025-12/README.md)
 để dựng mặt nạ mở rộng từ PDF với `pdftotext` và `cs2cs`.

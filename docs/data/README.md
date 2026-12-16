@@ -21,7 +21,7 @@ Mỗi dòng ứng với một ô và một giờ. Một đợt gồm ít nhất 
 
 Các nhật ký giữ nguyên đường dẫn tại thời điểm chạy. Trong lần đo 72 tháng, `archive/raw/`, `archive/reference/` và `result/` nay tương ứng với `raw/`, `reference/` và `clean/`.
 
-[Bản phát hành 2020-2025](https://github.com/tieumy205/bigdata-basic/releases/tag/data-2020-2025) gồm đầu vào `bigdata-basic-data.zip`, bảng sạch `bigdata-basic-clean.zip` và mẫu riêng `land-sea-2025-12.zip`. Khi giải nén theo [README dự án](../../README.md), hai tệp đầu tạo bộ 72 tháng tại `docs/data/replay-input/`. Đường dẫn trong cấu hình của báo cáo kiểm toán đóng gói được chuyển thành đường dẫn tương đối. [Bộ 36 tháng](https://github.com/tieumy205/bigdata-basic/releases/tag/data-2023-2025) vẫn có thể tải riêng.
+[Bản phát hành 2020-2025](https://github.com/tieumy205/bigdata-basic/releases/tag/data-2020-2025) gồm đầu vào `bigdata-basic-data.zip`, bảng sạch `bigdata-basic-clean.zip` và mẫu riêng `land-sea-2025-12.zip`. Khi giải nén theo [README dự án](../../README.md), hai tệp đầu tạo bộ 72 tháng tại `docs/data/replay-input/`. Đường dẫn trong cấu hình của báo cáo kiểm toán đóng gói được chuyển thành đường dẫn tương đối. Bộ 36 tháng không cần ZIP hoặc Release riêng: dùng `--months` chọn giai đoạn 01/2023–12/2025 từ đầu vào 72 tháng theo [README](../../README.md#chạy-toàn-kỳ), ghi kết quả vào `docs/data/reference-36m`. Khi đo cụm, dùng thư mục kết quả này làm `--local-clean`.
 
 ## Kiểm toán từ gốc dự án
 

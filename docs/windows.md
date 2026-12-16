@@ -130,9 +130,27 @@ $file = 'docs/data-2020-2025.sha256'
 Expand-Pm25Dataset $file
 ```
 
-Nếu cần bộ 36 tháng, tải [ZIP 2023-2025](https://github.com/tieumy205/bigdata-basic/releases/tag/data-2023-2025) thay cho ZIP cùng tên ở gốc dự án. Lưu riêng ZIP 72 tháng trước khi đổi. Chạy `$data = 'docs/data/replay-36m'`, rồi `Expand-Pm25Dataset docs/data-2023-2025.sha256`. Bản này chứa cả đầu vào và kết quả. Đặt lại `$data` về `docs/data/replay-input` khi quay về bộ 72 tháng.
+Nếu cần chạy 36 tháng, giữ nguyên ZIP 72 tháng và `$data = 'docs/data/replay-input'`.
+Sau khi giải nén đầu vào, chọn 01/2023–12/2025 bằng PowerShell:
 
-Nếu đã giải nén cả hai ZIP 72 tháng hoặc bộ 36 tháng, có thể kiểm toán lại bằng NumPy và PyArrow.
+```powershell
+$periods = foreach ($year in 2023..2025) {
+  foreach ($month in 1..12) { '{0}-{1:D2}' -f $year, $month }
+}
+$run36 = @(
+  '-m', 'pm25_pipeline.cli',
+  '--input-root', $data,
+  '--output-root', 'docs/data/reference-36m',
+  '--spark-master', 'local[4]',
+  '--months'
+) + @($periods)
+uv run --locked python @run36
+```
+
+Không cần ZIP 36 tháng riêng. Kỳ vọng 11.915.712 dòng giờ và 38.990 đợt.
+Phần Spark trực tiếp trên Windows vẫn chưa được kiểm thử; có thể dùng Bash trên WSL2 theo README chính.
+
+Nếu đã giải nén cả hai ZIP 72 tháng, có thể kiểm toán lại bằng NumPy và PyArrow.
 
 ```powershell
 $ref = "$data/reference"
