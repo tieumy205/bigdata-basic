@@ -1,0 +1,9 @@
+{
+  "max_members": 5,
+  "scope": {
+    "so_quy_trinh_con": 1,
+    "lua_chon": "Chọn từ mục 4. Phương án khác phải thuộc pipeline và được giảng viên chấp thuận."
+  },
+  "integration_recommended": "Khuyến khích các nhóm phối hợp để đầu ra của nhóm trước trở thành đầu vào của nhóm sau, từ đó hình thành một pipeline hoàn chỉnh.",
+  "independence": "Mỗi nhóm vẫn phải có sản phẩm độc lập có thể đánh giá được; không được phụ thuộc hoàn toàn vào tiến độ của nhóm khác."
+}

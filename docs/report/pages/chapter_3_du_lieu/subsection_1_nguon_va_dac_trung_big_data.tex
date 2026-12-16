@@ -1,0 +1,34 @@
+\section{Nguồn dữ liệu và quy mô khảo sát 72 tháng}
+Dữ liệu bao phủ lưới đất liền Việt Nam từ \textrm{2020-01-01T00:00:00Z} đến \textrm{2025-12-31T23:00:00Z}, gồm 52.608 mốc giờ UTC. Đồ án chưa xác minh được khả năng phủ đều 63 tỉnh, thành phố và duy trì chuỗi liên tục 72 tháng của các nguồn trạm công khai như OpenAQ \parencite{openaq}. Phạm vi xử lý sử dụng hai nguồn lưới theo giờ cùng một bộ ranh giới hành chính mở (Bảng~\ref{tab:sources}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Nguồn dữ liệu đầu vào (2020-2025)}
+  \label{tab:sources}
+  \small
+  \ReportTableStyle
+  \begin{tabularx}{\linewidth}{|L{.21\linewidth}|L{.24\linewidth}|L{.17\linewidth}|Y|}
+    \hline
+    \textbf{Tập dữ liệu} & \textbf{Nguồn công khai} & \textbf{Quy mô 72 tháng} & \textbf{Định dạng thô và đặc điểm kỹ thuật} \\ \hline
+    PM2.5 bề mặt & NASA GEOS-CF v1 \parencite{keller2021}, truy cập qua OPeNDAP & 144 tệp DODS, 380,0~MiB & XDR, vĩ độ tăng từ 8,5°B đến 23,5°B. Mốc giữa giờ (:30Z), giá trị báo thiếu \(10^{15}\). \\ \hline
+    Khí tượng bề mặt & ERA5 \parencite{hersbach2020}, kho NSF NCAR & 72 tệp HDF5, 1.366,3~MiB & Năm biến, vĩ độ giảm từ 23,5°B đến 8,5°B. Mốc đầu giờ (:00Z), thời gian tính từ năm 1900. \\ \hline
+    Ranh giới hành chính & geoBoundaries VNM ADM1 \parencite{runfola2020} & Một tệp GeoJSON & Đa giác của 63 tỉnh, thành phố dùng để phân loại 1.891 tâm ô. \\ \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Cơ chế cắt lưới hai tầng}
+Hình~\ref{fig:grid-tiers} minh họa hai bước thu hẹp lưới toàn cầu.
+
+\begin{enumerate}
+  \item \textbf{Tầng~1 (cắt khung chữ nhật tại nguồn):} Giới hạn truy vấn trong khung tọa độ bao quanh lãnh thổ đất liền Việt Nam gồm 61 vĩ độ \(8,50^\circ\text{-}23,50^\circ\text{B}\) và 31 kinh độ \(102,00^\circ\text{-}109,50^\circ\text{Đ}\) (\(61 \times 31 = 1.891\) tâm ô lưới). Các tệp thô sau cắt chiếm 1.746,3~MiB trong 72 tháng, tương ứng 198.963.456 bản ghi hai nguồn.
+  \item \textbf{Tầng~2 (lọc mặt nạ ranh giới đất liền):} Có 1.438 tâm ô (76,0\%) nằm ngoài các đa giác của bộ ranh giới. Mặt nạ xác định 453 tâm ô lưới nằm trong đa giác hành chính đất liền Việt Nam, mang nhãn của 63 tỉnh, thành phố theo phiên bản ranh giới dùng để dựng mặt nạ. Lọc Tầng~2 được thực thi phân tán bằng \textit{Broadcast Join} trong PySpark, giảm từ 99.481.728 xuống 23.831.424 bản ghi mỗi nguồn trước khi tổng hợp theo khóa và ghép nối.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.99\linewidth]{assets/map-grid-tiers.pdf}
+  \caption{Lưới đầu vào và mặt nạ đất liền (2020-2025)}
+  \label{fig:grid-tiers}
+\end{figure}
+
+Mép lưới cách tâm ô biên 0,125°. Mục~\ref{sec:island-sample} trình bày lưới mở rộng cho tháng 12/2025, gồm cả các ô đại diện cho địa danh biển đảo.

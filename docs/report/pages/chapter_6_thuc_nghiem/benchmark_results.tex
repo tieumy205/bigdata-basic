@@ -1,0 +1,92 @@
+\paragraph{Giao thức đo lịch sử trên bộ 2023-2025.}
+Các lượt được thực thi lần lượt trên phần cứng ở Bảng~\ref{tab:env}, với tiến trình riêng và tệp đầu ra tạm. Thứ tự Pandas theo số tháng là \(1,6,12\), \(6,12,1\), \(12,1,6\). Thứ tự Spark theo số luồng là \(4,1,8,2\), \(8,2,1,4\), \(2,4,8,1\). Không xóa cache hệ điều hành giữa các lượt. Các bảng ghi trung bình, độ lệch chuẩn mẫu và khoảng min-max. Hình~\ref{fig:extra-benchmarks} biểu diễn trung bình và một độ lệch chuẩn.
+
+\paragraph{Đối chiếu Pandas/NumPy.}
+Pandas giải mã cùng tệp của kỳ 2023-2025, lọc theo mặt nạ, ghép trục giờ và ghi Parquet theo tháng, sau đó nhận diện đợt và xuất Parquet/CSV. NumPy, BLAS và Arrow dùng cấu hình một luồng. Thời gian Pandas bao gồm đọc và xuất dữ liệu. So sánh Parquet của Spark chạy sau khi dừng đồng hồ Pandas. Cột RSS là đỉnh của tiến trình Python, hiển thị trung bình theo lượt đối với các mức chạy lặp. Mức 36 tháng được chạy một lượt không áp trần. Bản Pandas thu số dòng đầu vào và đầu ra nhưng không chạy các phép kiểm toán Spark bổ sung. Trung bình PM2.5 được đối chiếu với dung sai số học \(10^{-10}\)~µg/m³.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả Pandas đơn luồng (2023-2025)}
+  \label{tab:pandas-baseline}
+  \footnotesize
+  \ReportTableStyle
+  \begin{tabularx}{\linewidth}{|r|r|Y|r|r|r|}
+    \hline
+    \textbf{Tháng} & \textbf{Lượt} & \textbf{Thời gian (s), TB ± SD} & \textbf{RSS (MiB)} & \textbf{Dòng sạch} & \textbf{PM2.5 TB} \\ \hline
+    1 & 3 & 3,071 \(\pm\) 0,243 & 454,51 & 337.032 & 84,49 \\ \hline
+    6 & 3 & 17,108 \(\pm\) 1,454 & 646,11 & 1.967.832 & 51,26 \\ \hline
+    12 & 3 & 34,611 \(\pm\) 1,285 & 1.023,52 & 3.968.280 & 44,63 \\ \hline
+    36 & 1 & 97,891 & 2.529,80 & 11.915.712 & 45,98 \\ \hline
+  \end{tabularx}
+  \par\smallskip
+  \footnotesize PM2.5 TB tính theo µg/m³. Số dòng và trung bình PM2.5 khớp với Parquet Spark tại các mức đo.
+\end{table}
+
+Phạm vi min-max của các lượt Pandas 1, 6 và 12 tháng lần lượt là 2,841-3,324~giây, 15,644-18,551~giây, 33,313-35,883~giây. Bản Pandas xử lý 36 tháng trong 97,891~giây ở mức RSS đỉnh 2,47~GiB. Đầu ra có 11.915.712 dòng, trung bình PM2.5 45,98~µg/m³ và 38.990 đợt theo từng ô lưới.
+
+\paragraph{Đối chiếu số luồng Spark.}
+Giữ tải 12 tháng năm 2025 với 32 phân vùng shuffle. Đồng hồ Spark trong Bảng~\ref{tab:resource-bench} bắt đầu sau khi tạo phiên, tính cả khởi tạo bộ đọc, xử lý và kiểm toán. Speedup là thời gian trung bình của \textrm{local[1]} chia cho thời gian trung bình của cấu hình tương ứng. Lượt đo Spark và Pandas đều bao gồm đọc và ghi. Spark có thêm bước kiểm toán, nên chênh lệch giữa hai số đo không tách được chi phí thuần của từng động cơ.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Thời gian Spark theo số luồng (2025)}
+  \label{tab:resource-bench}
+  \small
+  \ReportTableStyle
+  \begin{tabularx}{\linewidth}{|l|r|Y|r|r|}
+    \hline
+    \textbf{Master} & \textbf{Lượt} & \textbf{Thời gian (s), TB ± SD} & \textbf{Min-max (s)} & \textbf{Speedup} \\ \hline
+    \textrm{local[1]} & 3 & 150,252 \(\pm\) 3,032 & 148,008-153,701 & 1,00 \\ \hline
+    \textrm{local[2]} & 3 & 103,464 \(\pm\) 1,634 & 102,002-105,228 & 1,45 \\ \hline
+    \textrm{local[4]} & 3 & 82,695 \(\pm\) 8,068 & 77,261-91,966 & 1,82 \\ \hline
+    \textrm{local[8]} & 3 & 78,730 \(\pm\) 3,724 & 75,877-82,943 & 1,91 \\ \hline
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.475\linewidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[width=\linewidth,height=5.2cm,xlabel={Số tháng},ylabel={Pandas (giây)},
+        xtick={1,6,12},ymin=0,enlarge x limits=0.15,grid=major,
+        tick label style={font=\scriptsize},label style={font=\scriptsize}]
+        \addplot+[blue!75!black,thick,mark=*, error bars/.cd,y dir=both,y explicit] coordinates {(1,3.071) +- (0,0.243) (6,17.108) +- (0,1.454) (12,34.611) +- (0,1.285)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\linewidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[width=\linewidth,height=5.2cm,xlabel={Số luồng Spark},ylabel={Spark (giây)},
+        xtick={1,2,4,8},ymin=0,enlarge x limits=0.12,grid=major,
+        tick label style={font=\scriptsize},label style={font=\scriptsize}]
+        \addplot+[teal!75!black,thick,mark=square*, error bars/.cd,y dir=both,y explicit] coordinates {(1,150.252) +- (0,3.032) (2,103.464) +- (0,1.634) (4,82.695) +- (0,8.068) (8,78.730) +- (0,3.724)};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Thời gian Pandas theo tải và Spark theo số luồng (2023-2025)}
+  \label{fig:extra-benchmarks}
+\end{figure}
+
+\textrm{local[8]} có trung bình thấp nhất trong mẫu. Khoảng min-max chồng với \textrm{local[4]}, nên dữ liệu chưa đủ để xếp một cấu hình nhanh nhất ổn định. Các lượt đều cho 3.968.280 dòng và 12.211 đợt theo ô. Chặng khởi tạo bộ đọc và mặt nạ, cùng byte shuffle và spill, có số đo theo lượt trong nhật ký thực nghiệm. Chi phí khởi tạo JVM nằm ngoài đồng hồ Spark ở bảng này. Các phép đo chưa tách riêng được mức đóng góp của JVM, I/O, driver và shuffle vào chênh lệch Pandas-Spark.
+
+\paragraph{Biến thiên giữa các lượt.}
+Hai số đo Spark 36 tháng có 48 phân vùng shuffle. Lượt gốc dùng \textrm{local[*]} và mất 328,383 giây. Lượt mở Spark UI dùng \textrm{local[8]} và mất 275,331 giây, thấp hơn 53,052 giây. Cỡ tải và đầu ra giống nhau. Hai lượt thiếu phép đo đồng nhất về trạng thái cache, tải nền và số luồng hiệu dụng của cấu hình \textrm{local[*]}, nên chưa xác định được nguyên nhân chênh lệch. Cả hai lượt thuộc thí nghiệm trước tối ưu.
+
+\paragraph{Thực nghiệm trên bộ 72 tháng (2020-2025).}
+Một lượt Spark \textrm{local[4]} với 16 phân vùng shuffle mất 321,925~giây từ khi đã tạo phiên đến khi hoàn tất kiểm toán. Bốn chặng khởi tạo, tạo bảng giờ, tạo bảng đợt và kiểm toán lần lượt mất 3,272; 231,129; 51,783 và 35,742~giây. Pandas đơn luồng phân bản ghi theo tháng UTC thực tế và mất 216,510~giây kể cả quét mốc giờ, ghi nhận RSS đỉnh 4,69~GiB. Hai kết quả có cùng số dòng giờ, PM2.5 trung bình và số đợt. Bản Pandas thực hiện ít phép kiểm toán hơn.
+
+\paragraph{Đo riêng từ bảng giờ sạch.}
+Hai bản đọc cùng 23.831.424 dòng Parquet, gom các đợt rồi ghi Parquet và CSV. Giữ cache hệ điều hành giữa các lượt theo thứ tự Spark, Pandas, Pandas, Spark. Spark dùng \textrm{local[4]} và 16 phân vùng, tính thời gian sau khi tạo phiên.
+\begin{table}[htbp]
+  \centering
+  \caption{Thời gian xử lý đợt từ bảng giờ (2020-2025)}
+  \label{tab:clean-bench-72m}
+  \ReportTableStyle
+  \begin{tabular}{|l|r|r|r|}
+    \hline
+    Công cụ & Lượt 1 (s) & Lượt 2 (s) & Trung bình (s) \\ \hline
+    Pandas đơn luồng & 15,67 & 15,20 & 15,43 \\ \hline
+    Spark \textrm{local[4]} & 37,33 & 56,74 & 47,03 \\ \hline
+  \end{tabular}
+\end{table}
+Cả hai bản tìm được 78.584 đợt, khớp mã đợt, khoảng giờ và thời lượng. Hai cột PM2.5 trung bình và cực đại theo đợt lệch tối đa 0,001~µg/m³. Trung bình hai lượt Pandas nhanh hơn khoảng 3,05 lần trên máy đo.

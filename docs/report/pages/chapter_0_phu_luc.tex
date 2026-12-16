@@ -1,0 +1,97 @@
+\clearpage
+\chapter*{Phụ lục}
+\addchaptertocentry{}{Phụ lục}
+
+\section*{A. Bản đồ mã nguồn và hướng dẫn tái lập nhanh}
+Cấu trúc dự án và vị trí các tập lệnh đối chiếu được liệt kê dưới đây. Mã nguồn dự án tại \url{https://github.com/tieumy205/bigdata-basic}.
+
+\begin{reportcode}[language=bash]
+bigdata-basic/
+|-- pyproject.toml                 # Khai báo phụ thuộc
+|-- README.md                      # Hướng dẫn cài đặt và chạy lại
+|-- src/pm25_pipeline/             # Lõi Storage -> Processing
+|   |-- config.py, schemas.py      # Cấu hình và hợp đồng lược đồ
+|   |-- readers.py                 # Giải mã .dods và .h5 qua mapInArrow
+|   |-- transforms.py, joiner.py   # Đổi đơn vị, lọc mặt nạ và ghép trục giờ
+|   |-- episodes.py, quality.py    # Nhận diện đợt và kiểm toán chất lượng
+|   \-- cli.py                     # Chạy pipeline từ dòng lệnh
+|-- deploy/spark-cluster/          # Docker Compose, image, History Server
+|-- scripts/
+|   |-- data/                      # Chuẩn bị dữ liệu
+|   |   |-- unpack_data.py, build_vn_mask.py
+|   |   \-- download_pm25.py, download_weather.py
+|   |-- cluster/                   # Đo cụm và đối chiếu
+|   |   |-- upload_raw.py, event_log.py
+|   |   \-- benchmark.py, experiments.py, pandas_baseline.py
+|   \-- report/                    # Kiểm toán và dựng bản đồ
+|       \-- audit.py, build_maps.py
+|-- archive/benchmarks/            # Phép đo lịch sử ở Phụ lục C
+|-- tests/                         # Kiểm thử pipeline và công cụ phụ trợ
+\-- docs/
+    |-- data/                      # Tệp thô, tệp tham chiếu và đầu ra sạch
+    |-- ssot/                      # Đặc tả và đề cương
+    \-- report/                    # Mã nguồn báo cáo XeLaTeX
+\end{reportcode}
+
+Kiểm toán đọc kỳ UTC từ nhật ký của bộ sạch. Kết quả gồm thống kê năm, tháng, vùng, tỉnh, độ nhạy và các sự kiện liên thông. Phụ lục C ghi riêng kỳ đo của từng thí nghiệm.
+
+Tải dữ liệu từ \href{https://github.com/tieumy205/bigdata-basic/releases/tag/data-2020-2025}{GitHub Release 2020-2025} bằng tài khoản có quyền đọc kho. Tệp \textrm{bigdata-basic-data.zip} chứa 144 tệp DODS, 72 tệp HDF5 và mặt nạ lưới. SHA-256 của tệp đầu vào là
+\path{87b28c2df6caf42a682181e3488beaada2a436f82d26dee9b728ec48638f9bd8}.
+Tệp \textrm{bigdata-basic-clean.zip} chứa kết quả 72 tháng để đối chiếu. SHA-256 của tệp này là
+\path{2cd3e457a48f42a2ea5015ae3c7aab46d44dae606cb87949e89b07e59c6c1637}.
+Bộ biển đảo tháng 12/2025 nằm riêng trong \textrm{land-sea-2025-12.zip}. Các mã kiểm tra và lệnh giải nén từng bộ nằm trong README của dự án.
+
+Các lệnh Bash dưới đây chạy từ gốc dự án trên Ubuntu. Tệp \mbox{\textrm{docs/windows.md}} hướng dẫn người dùng Windows cài Ubuntu qua WSL2 hoặc đọc bảng sạch bằng PowerShell. Môi trường đo được mô tả trong Bảng~\ref{tab:env}.
+
+\clearpage
+\begin{reportcode}[language=bash,emph={python,pytest}]
+uv sync --locked --python 3.12 --extra dev
+sha256sum -c docs/data-2020-2025.sha256
+.venv/bin/python scripts/data/unpack_data.py --data-dir docs/data/replay-input
+.venv/bin/python -m pm25_pipeline.cli \
+  --raw-geos-dir docs/data/replay-input/raw/geos_cf \
+  --raw-era5-dir docs/data/replay-input/raw/era5 \
+  --vn-mask-path docs/data/replay-input/reference/vn_grid_mask.csv \
+  --clean-dir docs/data/replay-output --spark-master 'local[4]' \
+  --threshold 100 --min-hours 12 --shuffle-partitions 16
+.venv/bin/python scripts/report/audit.py --clean-dir docs/data/replay-output \
+  --mask docs/data/replay-input/reference/vn_grid_mask.csv \
+  --trace-raw docs/data/replay-input/raw
+.venv/bin/python -m pytest
+\end{reportcode}
+
+Để đo cụm 36 tháng trên Linux với systemd và cgroup v2, dùng đầu vào 72 tháng vừa giải nén và bảng sạch vừa tạo. Tạo \path{deploy/spark-cluster/.env}, chuẩn bị JAR và image theo \path{deploy/spark-cluster/README.md}. Từ gốc dự án, chạy các lệnh sau. Thí nghiệm M và F dùng cùng lệnh cuối với \textrm{-{}-experiment memory} hoặc \textrm{-{}-experiment failure}.
+
+\begin{reportcode}[language=bash,breaklines=true]
+export PM25_DATA_DIR="$PWD/docs/data/replay-input"
+docker compose -f deploy/spark-cluster/docker-compose.yml up -d minio spark-master spark-history
+until curl -fsS http://127.0.0.1:19000/minio/health/ready; do sleep 1; done
+docker compose -f deploy/spark-cluster/docker-compose.yml run --rm init-buckets python /app/upload_raw.py --months 36
+. deploy/spark-cluster/.env
+export AWS_ACCESS_KEY_ID=pm25local AWS_SECRET_ACCESS_KEY="$MINIO_PASSWORD" MINIO_ENDPOINT=127.0.0.1:19000
+.venv/bin/python scripts/cluster/experiments.py --experiment scale --local-clean docs/data/replay-output
+\end{reportcode}
+Dữ liệu đối chiếu phải có đủ 36 tháng. Kỳ 2023-2025 cho 11.915.712 dòng giờ và 38.990 đợt. Kỳ 2020-2025 cho 23.831.424 dòng giờ và 78.584 đợt.
+
+Lượt mở rộng 12/2025 dùng \path{scripts/data/build_vn_mask.py} với PDF danh mục địa danh và tệp HDF5 ERA5 mở rộng. Lệnh dựng mặt nạ, chạy pipeline và tạo bản đồ nằm trong \path{docs/data/experiments/land-sea-2025-12/README.md}.
+
+\section*{B. Bảng phân công và đóng góp thực hiện}
+Đồ án được thực hiện cá nhân theo thông tin đăng ký học phần tại Bảng~\ref{tab:contribution}.
+
+\setcounter{table}{0}
+\renewcommand*{\thetable}{B.\arabic{table}}
+\renewcommand*{\theHtable}{appendix.B.\arabic{table}}
+\begin{table}[htbp]
+  \centering
+  \caption{Phân công công việc}
+  \label{tab:contribution}
+  \small
+  \ReportTableStyle
+  \begin{tabularx}{\linewidth}{|L{.17\linewidth}|L{.20\linewidth}|Y|r|}
+    \hline
+    \textbf{MSSV} & \textbf{Họ và tên} & \textbf{Phạm vi công việc và minh chứng} & \textbf{Tỷ lệ} \\ \hline
+    \StudentId & \StudentName & Phụ trách cá nhân việc lựa chọn dữ liệu, xây dựng pipeline, kiểm tra kết quả, thực nghiệm và nộp báo cáo. & 100\% \\ \hline
+  \end{tabularx}
+\end{table}
+
+\input{pages/appendix_c_benchmarks}

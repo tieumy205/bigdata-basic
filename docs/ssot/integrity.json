@@ -1,0 +1,6 @@
+{
+  "responsibility": "Sinh viên được phép sử dụng AI tạo sinh như một công cụ hỗ trợ học tập và phát triển, ví dụ để giải thích tài liệu, gợi ý cấu trúc mã, hỗ trợ debug hoặc cải thiện cách trình bày. Tuy nhiên, nhóm chịu trách nhiệm hoàn toàn về nội dung nộp và phải hiểu được hệ thống của mình.",
+  "explainability": "Không nộp mã nguồn, sơ đồ hoặc báo cáo do AI sinh ra mà nhóm không thể giải thích.",
+  "decisions": "Các quyết định kỹ thuật quan trọng phải có lập luận của nhóm: vì sao chọn công nghệ, cấu hình, schema và cách đánh giá.",
+  "disclosure_recommended": "Nếu AI được sử dụng đáng kể để tạo mã hoặc nội dung, nên ghi ngắn gọn trong phụ lục: công cụ, mục đích sử dụng và phần nào đã được nhóm kiểm tra/chỉnh sửa."
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "Thiết kế, triển khai một phần pipeline Big Data. Giải thích từng thành phần, input/output, lựa chọn công nghệ và chứng minh hoạt động trên dữ liệu có đặc trưng lớn.",
+  "characteristics": "Nhận diện đặc trưng của bài toán dữ liệu lớn (ví dụ: Volume, Velocity, Variety, Veracity, Value) và giải thích nhu cầu xử lý phân tán hoặc xử lý ở quy mô lớn.",
+  "flow": "Thiết kế luồng dữ liệu từ nguồn đến kết quả sử dụng, chỉ rõ các thành phần và giao diện dữ liệu giữa các bước.",
+  "technology": "Áp dụng phù hợp các nội dung của học phần như Hadoop/MapReduce, HDFS hoặc Data Lake, Spark/PySpark, streaming, phân tích dữ liệu, graph computing và trực quan hóa.",
+  "evidence": "Thực hiện thí nghiệm hoặc demo có số liệu, log, ảnh chụp hoặc dashboard để chứng minh quy trình hoạt động.",
+  "teamwork": "Rèn luyện kỹ năng làm việc nhóm, phân chia nhiệm vụ, tài liệu hóa hệ thống và trình bày kết quả kỹ thuật.",
+  "assessment": "Định hướng quan trọng: Đồ án được đánh giá theo khả năng giải thích, thiết kế, triển khai và kiểm chứng. Việc chỉ chạy được một notebook hoặc sao chép một pipeline có sẵn nhưng không giải thích được luồng dữ liệu, lựa chọn công nghệ và kết quả sẽ không đáp ứng yêu cầu."
+}

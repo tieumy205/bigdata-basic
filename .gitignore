@@ -1,0 +1,62 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+metastore_db/
+derby.log
+spark-warehouse/
+
+# Local credentials and tooling
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/.aws/
+/.agents/
+/.codex/
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Dataset and local report metadata
+/docs/data/*
+!/docs/data/README.md
+!/docs/data/experiments/
+/docs/data/experiments/*
+!/docs/data/experiments/land-sea-2025-12/
+/docs/data/experiments/land-sea-2025-12/*
+!/docs/data/experiments/land-sea-2025-12/README.md
+!/docs/data/experiments/land-sea-2025-12/checksums.sha256
+/bigdata-basic-data.zip
+/bigdata-basic-data.zip.partial
+/bigdata-basic-clean.zip
+/bigdata-basic-clean.zip.partial
+/land-sea-2025-12.zip
+/docs/report/config/student.local.tex
+
+# Keep the small Standalone measurements alongside their report, excluding dataset files.
+!/docs/data/clean/
+/docs/data/clean/*
+!/docs/data/clean/metrics/
+/docs/data/clean/metrics/*
+!/docs/data/clean/metrics/standalone_*m_*.json
+!/docs/data/clean/metrics/standalone_scale_*.json
+!/docs/data/clean/metrics/standalone_memory_*.json
+!/docs/data/clean/metrics/standalone_failure_*.json
+
+# Local authoring and installer artifacts
+/tmp/
+/.github/modernize/
+
+# Publish the final report, excluding its build intermediates
+!/docs/report/build/
+/docs/report/build/*
+!/docs/report/build/main.pdf

@@ -1,0 +1,32 @@
+{
+  "completion": {
+    "tieu_chi": "Mức độ hoàn thành hệ thống theo phạm vi đã chọn",
+    "diem": 2.5,
+    "mo_ta": "Pipeline hoạt động, thành phần kết nối đúng, đầu ra phù hợp yêu cầu."
+  },
+  "engineering": {
+    "tieu_chi": "Thiết kế và triển khai kỹ thuật",
+    "diem": 2.0,
+    "mo_ta": "Kiến trúc hợp lý; cấu hình và mã nguồn có tổ chức; xử lý dữ liệu đúng."
+  },
+  "evidence": {
+    "tieu_chi": "Thực nghiệm và bằng chứng hoạt động",
+    "diem": 2.0,
+    "mo_ta": "Có demo/log/số liệu; kịch bản kiểm thử đủ rõ để kiểm chứng."
+  },
+  "scale": {
+    "tieu_chi": "Thể hiện đặc trưng Big Data và khả năng mở rộng",
+    "diem": 1.5,
+    "mo_ta": "Có dữ liệu/tải phù hợp; thí nghiệm hoặc lập luận về scale/stream/distribution thuyết phục."
+  },
+  "interpretation": {
+    "tieu_chi": "Phân tích kết quả và thảo luận",
+    "diem": 1.0,
+    "mo_ta": "Giải thích số liệu, nhận diện hạn chế, rút ra bài học kỹ thuật."
+  },
+  "reproducibility": {
+    "tieu_chi": "Chất lượng báo cáo và khả năng tái lập",
+    "diem": 1.0,
+    "mo_ta": "Báo cáo rõ, trích dẫn phù hợp, có hướng dẫn chạy/mã nguồn/cấu hình và phân công đóng góp."
+  }
+}

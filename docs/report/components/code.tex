@@ -1,0 +1,53 @@
+% Bảng màu Monokai Vibrant của s3gf4ult.
+\definecolor{ReportCodeBackground}{HTML}{16171D}
+\definecolor{ReportCodeText}{HTML}{F8F8F0}
+\definecolor{ReportCodeComment}{HTML}{5C6370}
+\definecolor{ReportCodeKeyword}{HTML}{FF3F4F}
+\definecolor{ReportCodeString}{HTML}{FFD945}
+\definecolor{ReportCodeCommand}{HTML}{81F900}
+
+% Đăng ký các ký tự tiếng Việt ngoài Latin-1 dùng trong chú thích code.
+\makeatletter
+\begingroup
+\catcode0=12\relax
+\lst@AddToHook{SelectCharTable}{%
+  \lst@CCECUse\lst@ProcessLetter ĂăĐđĨĩŨũƠơƯưẠạẢảẤấẦầẨẩẪẫẬậ%
+  ẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệ%
+  ỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡ%
+  ỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ^^00}
+\endgroup
+\makeatother
+
+\lstdefinestyle{reportcode}{
+  basicstyle=\ttfamily\singlespacing\fontsize{9}{11}\selectfont\color{ReportCodeText},
+  commentstyle=\color{ReportCodeComment!65!ReportCodeText},
+  keywordstyle=\color{ReportCodeKeyword},
+  stringstyle=\color{ReportCodeString},
+  emphstyle=\color{ReportCodeCommand},
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fixed,
+  basewidth=0.5em,
+  keepspaces=true,
+  showstringspaces=false,
+  aboveskip=0pt,
+  belowskip=0pt,
+}
+
+\newtcblisting{reportcode}[1][]{
+  listing only,
+  listing options={style=reportcode,#1},
+  enhanced,
+  breakable,
+  frame hidden,
+  colback=ReportCodeBackground,
+  boxrule=0pt,
+  arc=0pt,
+  boxsep=0pt,
+  left=7pt,
+  right=7pt,
+  top=5pt,
+  bottom=5pt,
+  before skip=6pt,
+  after skip=6pt,
+}

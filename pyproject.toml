@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pm25-pipeline"
+version = "0.1.0"
+description = "PySpark Storage -> Processing pipeline for Vietnam 0.25-deg hourly PM2.5 (NASA GEOS-CF v1) and meteorology (Copernicus ERA5)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pyspark>=3.5.3",
+    "requests>=2.31.0",
+    "numpy>=1.26.0",
+    "h5py>=3.10.0",
+    "fsspec>=2024.2.0",
+    "aiohttp>=3.9.0",
+    "pyarrow>=17.0.0",
+    "pandas>=2.2.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pm25_pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

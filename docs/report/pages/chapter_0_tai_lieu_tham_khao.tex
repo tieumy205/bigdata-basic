@@ -1,0 +1,18 @@
+\clearpage
+\begingroup
+\renewcommand*{\bibfont}{\normalfont\small\doublespacing}
+\raggedright
+% Ưu tiên ngắt URL tại ranh giới các phần của đường dẫn.
+\value{biburlbigbreakpenalty}=80\relax
+\value{biburlbreakpenalty}=220\relax
+\appto{\biburlsetup}{%
+  \Urlmuskip=0mu\relax
+  \def\UrlBigBreaks{\do\/}%
+  \appto\UrlBreaks{\do\-}%
+}
+\let\raggedchapter\centering
+\setlength{\parskip}{0pt}
+\setlength{\bibhang}{0.5in}
+\setlength{\bibitemsep}{0pt}
+\printbibliography[heading=bibintoc,title={Tài liệu tham khảo}]
+\endgroup

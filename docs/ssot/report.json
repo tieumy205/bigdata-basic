@@ -1,0 +1,20 @@
+{
+  "overview": {
+    "noi_dung": "Những gì nhóm đã triển khai và kiểm chứng.",
+    "do_dai_khuyen_nghi": "30 trang A4, trừ bìa, mục lục, tài liệu tham khảo và phụ lục.",
+    "ten_trong_nguon": "Mục 6 ghi đánh giá giữa kỳ, phần mô tả và mục 6.1 gọi là báo cáo cuối kỳ."
+  },
+  "cover": "Trang bìa và thông tin nhóm: Tên đề tài, học phần, lớp, thành viên, phân công thực tế.",
+  "abstract": "Tóm tắt: Khoảng 150-250 từ: bài toán, pipeline, công nghệ, dữ liệu, kết quả nổi bật.",
+  "introduction": "1. Giới thiệu: Bối cảnh, mục tiêu, phạm vi, câu hỏi kỹ thuật cần giải quyết.",
+  "background": "2. Cơ sở và công nghệ liên quan: Kiến thức Big Data liên quan trực tiếp; chỉ trình bày phần cần dùng cho đồ án.",
+  "data": "3. Dữ liệu và yêu cầu: Nguồn, schema, quy mô, đặc trưng Big Data, input/output, data contract nếu có.",
+  "design": "4. Thiết kế hệ thống: Kiến trúc, sơ đồ data-flow, giải thích lựa chọn công nghệ và cấu hình chính.",
+  "implementation": "5. Cài đặt và triển khai: Môi trường, thành phần, cấu hình, xử lý lỗi, cách chạy các job/service.",
+  "evaluation": "6. Thực nghiệm và đánh giá: Kịch bản thí nghiệm, dữ liệu thử nghiệm, tiêu chí đánh giá, kết quả đo và phân tích.",
+  "demo": "7. Kết quả demo: Ảnh chụp/log/dashboard hoặc kết quả API; mô tả luồng demo từ input đến output.",
+  "discussion": "8. Thảo luận: Điểm mạnh, hạn chế, bài học kỹ thuật, vấn đề gặp phải và hướng cải tiến.",
+  "conclusion": "9. Kết luận: Mức độ đạt mục tiêu; kết quả chính; khả năng tích hợp với các giai đoạn khác.",
+  "references": "Tài liệu tham khảo: Trích dẫn tài liệu đã sử dụng, ưu tiên tài liệu chính thức và nguồn học thuật.",
+  "appendix": "Phụ lục: Hướng dẫn chạy, cấu hình, schema, API, đường dẫn mã nguồn, bảng phân công/đóng góp."
+}

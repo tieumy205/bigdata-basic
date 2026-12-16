@@ -1,0 +1,34 @@
+\newgeometry{top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm}
+\AddToHookNext{shipout/foreground}{%
+  \put(1.5cm,-28.2cm){\framebox(18cm,26.7cm){}}%
+  \put(1.56cm,-28.14cm){\framebox(17.88cm,26.58cm){}}%
+}
+\begin{titlepage}
+\singlespacing
+\setlength{\parskip}{0pt}
+\centering
+{\large\bfseries
+ỦY BAN NHÂN DÂN TP. HỒ CHÍ MINH\\
+TRƯỜNG ĐẠI HỌC SÀI GÒN\\
+KHOA CÔNG NGHỆ THÔNG TIN\par}
+\rule{4cm}{0.5pt}\par
+\vspace{1.6cm}
+\includegraphics[width=.33\linewidth]{assets/logoSGU.png}\par
+\vspace{1.35cm}
+{\Large\bfseries BÁO CÁO ĐỒ ÁN GIỮA KỲ\par}
+\vspace{.4cm}
+{\large\bfseries \MakeUppercase{\ReportTitle}\par}
+\vspace{.6cm}
+{\bfseries Học phần \CourseName\par}
+Lớp \ReportClass\par
+\vspace{1cm}
+{\bfseries Giảng viên hướng dẫn\quad \InstructorName\par}
+\vspace{.45cm}
+\begin{tabular}{@{}ll@{}}
+\textbf{MSSV} & \textbf{Họ và tên}\\[.4em]
+\StudentId & \StudentName\\
+\end{tabular}\par
+\vfill
+{\bfseries TP. HỒ CHÍ MINH, \ReportDate\par}
+\end{titlepage}
+\restoregeometry

@@ -1,0 +1,21 @@
+\section{Dữ liệu lưới không gian-thời gian và cơ sở khí tượng}
+\subsection{Nồng độ PM2.5 theo giờ và phân biệt dữ liệu mô hình với trạm đo}
+Hướng dẫn WHO và QCVN 05:2023/BTNMT quy định hoặc khuyến nghị mức PM2.5 theo trung bình 24 giờ và theo năm \parencite{who2021,qcvn05}. Ngưỡng theo giờ của pipeline dùng để đánh dấu đợt bụi theo từng ô lưới.
+
+Đồ án chưa xác minh được độ phủ theo tỉnh và tính liên tục của chuỗi 72 tháng từ các nguồn trạm công khai như OpenAQ \parencite{openaq}. NASA GEOS-CF v1 \parencite{keller2021} và Copernicus ERA5 \parencite{hersbach2020} cung cấp chuỗi theo giờ trên lưới \(0,25^\circ\times 0,25^\circ\). Nồng độ PM2.5 từ GEOS-CF là ước tính của mô hình ở độ ẩm chuẩn 35\%. Phép đo tại trạm có phạm vi điểm và cần đối chiếu riêng.
+
+\subsection{Các phép biến đổi vật lý khí tượng}
+Dữ liệu tái phân tích ERA5 lưu trữ các đại lượng ở đơn vị chuẩn vật lý quốc tế: nhiệt độ không khí ở độ cao 2~m (\(T_{\text{K}}\)) và nhiệt độ điểm sương ở độ cao 2~m (\(T_{d,\text{K}}\)) tính theo Kelvin (K); hai thành phần gió ngang ở độ cao 10~m theo hướng đông (\(u_{10}\)) và hướng bắc (\(v_{10}\)) tính theo m/s; độ cao lớp biên hành tinh (\textit{Planetary Boundary Layer Height}, BLH) tính theo mét (m) \parencite{hersbach2020}. Trong bước tiền xử lý phân tán, các biến khí tượng dẫn xuất được tính tường minh:
+\begin{equation}
+  T = T_{\text{K}} - 273,15, \qquad T_d = T_{d,\text{K}} - 273,15 \quad (^\circ\text{C}).
+\end{equation}
+Độ ẩm tương đối \(\text{RH}\) (\%) được ước lượng từ \(T\) và \(T_d\) theo dạng cải tiến của phương trình Magnus \parencite{alduchov1996}, giới hạn trong đoạn \([0, 100]\):
+\begin{equation}
+  \text{RH} = \min\!\left(100,\; \max\!\left(0,\; 100 \cdot \frac{\exp\!\left(\frac{17,625 \, T_d}{243,04 + T_d}\right)}{\exp\!\left(\frac{17,625 \, T}{243,04 + T}\right)}\right)\right).
+\end{equation}
+Từ cặp thành phần vector gió \((u_{10}, v_{10})\), tốc độ gió vô hướng \(W\) (m/s) và hướng gió khí tượng \(\theta\) (độ, quy ước là hướng \textit{từ đó gió thổi tới}, trong đó \(0^\circ\) là hướng Bắc và \(90^\circ\) là hướng Đông) được tính bằng:
+\begin{equation}
+  W = \sqrt{u_{10}^2 + v_{10}^2}, \qquad
+  \theta = \left(180 + \frac{180}{\pi}\operatorname{atan2}(u_{10}, v_{10})\right) \bmod 360.
+\end{equation}
+Độ cao lớp biên (BLH) cho biết bề dày lớp không khí gần mặt đất chịu ảnh hưởng của bề mặt. Đồ án so sánh BLH và tốc độ gió giữa các nhóm nồng độ PM2.5. Các trung bình theo nhóm chỉ mô tả mối liên hệ trong dữ liệu mô hình.

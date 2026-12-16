@@ -1,0 +1,86 @@
+name: pm25-standalone
+x-spark: &spark
+  image: pm25-spark:4.3.0-py312
+  environment: &env
+    AWS_ACCESS_KEY_ID: pm25local
+    AWS_SECRET_ACCESS_KEY: ${MINIO_PASSWORD:?Set MINIO_PASSWORD in .env}
+    MINIO_ENDPOINT: minio:9000
+    AWS_REGION: us-east-1
+    SPARK_DAEMON_MEMORY: 256m
+    SPARK_LOCAL_DIRS: /tmp/spark
+    PM25_DRIVER_MEMORY: ${DRIVER_HEAP_MIB:-1024}m
+    OPENBLAS_NUM_THREADS: 1
+    OMP_NUM_THREADS: 1
+  volumes:
+    - ./state/events:/events
+x-worker: &worker
+  <<: *spark
+  depends_on: [spark-master]
+  cpus: 1
+  mem_limit: ${WORKER_MIB:-2432}m
+  memswap_limit: ${WORKER_MIB:-2432}m
+  command: [spark-class, org.apache.spark.deploy.worker.Worker, --cores, "1", --memory, "${WORKER_ADVERTISED_MIB:-1408}m", "spark://spark-master:7077"]
+services:
+  minio:
+    image: cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa
+    command: [server, /data]
+    environment:
+      MINIO_ROOT_USER: pm25local
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD}
+    volumes: [minio-data:/data]
+    mem_limit: 640m
+    ports: ["127.0.0.1:19000:9000"]
+  init-buckets:
+    <<: *spark
+    profiles: [tools]
+    depends_on: [minio]
+    mem_limit: 384m
+    command: [python, /app/upload_raw.py, --init-only]
+    volumes: ["${PM25_DATA_DIR:-../../docs/data}/raw:/input/raw:ro", "${PM25_DATA_DIR:-../../docs/data}/reference:/input/reference:ro"]
+  spark-master:
+    <<: *spark
+    build:
+      context: ./image
+      dockerfile: ../Dockerfile
+      additional_contexts:
+        python_packages: ../../.venv/lib/python3.12/site-packages
+        spark_jars: ./jars
+        pipeline_src: ../../src
+        cluster_tools: ../../scripts/cluster
+    hostname: spark-master
+    mem_limit: 512m
+    ports: ["127.0.0.1:18080:8080"]
+    command: [spark-class, org.apache.spark.deploy.master.Master, --host, spark-master]
+  spark-worker-1:
+    <<: *worker
+    hostname: spark-worker-1
+  spark-worker-2:
+    <<: *worker
+    hostname: spark-worker-2
+  spark-worker-3:
+    <<: *worker
+    hostname: spark-worker-3
+  spark-history:
+    <<: *spark
+    mem_limit: 768m
+    ports: ["127.0.0.1:18081:18080"]
+    command: [spark-class, org.apache.spark.deploy.history.HistoryServer]
+  pandas-baseline:
+    <<: *spark
+    profiles: [tools]
+    cpus: 1
+    mem_limit: ${PANDAS_MIB:-8192}m
+    memswap_limit: ${PANDAS_MIB:-8192}m
+    volumes: ["../../scripts/cluster/pandas_baseline.py:/app/pandas_baseline.py:ro"]
+    entrypoint: [python, /app/pandas_baseline.py]
+  spark-submit:
+    <<: *spark
+    profiles: [tools]
+    mem_limit: ${DRIVER_MIB:-1664}m
+    memswap_limit: ${DRIVER_MIB:-1664}m
+    entrypoint: [spark-submit, --deploy-mode, client, /app/submit.py, --spark-master, "spark://spark-master:7077", --input-root, "s3://raw"]
+volumes:
+  minio-data:
+networks:
+  default:
+    driver: bridge

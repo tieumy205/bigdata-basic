@@ -1,0 +1,5 @@
+\chapter*{Tóm tắt}
+\addchaptertocentry{}{Tóm tắt}
+Đồ án triển khai giai đoạn Storage~->~Processing cho dữ liệu PM2.5 và khí tượng theo giờ trên đất liền Việt Nam. Đầu vào gồm 198.963.456 bản ghi GEOS-CF và ERA5 từ tháng 01/2020 đến tháng 12/2025. PySpark và Apache Arrow giải mã dữ liệu, lọc 453 ô đất liền và ghép theo ô lưới và giờ UTC. Pipeline xuất bảng Parquet theo giờ gồm 23.831.424 dòng và bảng 78.584 đợt PM2.5 cao theo ô.
+
+Kiểm thử xác nhận quy tắc chuẩn hóa và nhận diện đợt. Kiểm toán phát hiện 906 dòng thiếu PM2.5. Với dữ liệu từ tháng 01/2023 đến tháng 12/2025, cụm Spark Standalone dùng MinIO và ba executor để xử lý dữ liệu. Trong lượt minh họa, nhật ký Spark ghi nhận 2,12~GB shuffle đọc từ xa. Khi dừng một worker trong ba lượt thử riêng, cả ba lượt vẫn hoàn tất, khớp bản local với 11.915.712 dòng giờ, 38.990 đợt và cùng PM2.5 trung bình trong dung sai \(10^{-10}\)~µg/m³.

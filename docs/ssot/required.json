@@ -1,0 +1,10 @@
+{
+  "scope": "Nêu rõ nhóm phụ trách giai đoạn nào trong pipeline, ranh giới bắt đầu/kết thúc và quan hệ với các giai đoạn trước/sau.",
+  "big_data": "Mô tả bài toán thực tế và trả lời: vì sao bài toán cần tiếp cận Big Data? Nhóm phải chỉ ra ít nhất 02 đặc trưng phù hợp trong Volume, Velocity, Variety, Veracity hoặc nhu cầu xử lý phân tán/mở rộng.",
+  "input": "Mô tả nguồn dữ liệu, cách thu thập, định dạng, schema, số lượng bản ghi/khối lượng dữ liệu, tốc độ phát sinh (nếu có), các trường dữ liệu chính và ví dụ bản ghi.",
+  "output": "Mô tả chính xác kết quả đầu ra: dữ liệu đã lưu, bảng dữ liệu đã xử lý, KPI, mô hình, dashboard, API hoặc hành động. Nêu định dạng và ví dụ đầu ra.",
+  "technology": "Liệt kê từng công nghệ và giải thích vai trò. Không chấp nhận chỉ liệt kê tên công cụ mà không mô tả lý do lựa chọn và vị trí trong kiến trúc.",
+  "architecture": "Có sơ đồ kiến trúc hoặc data-flow từ input đến output, thể hiện thành phần, luồng dữ liệu, giao thức/định dạng chính và nơi xử lý/lưu trữ.",
+  "evidence": "Có bằng chứng quy trình hoạt động: log, ảnh chụp, dashboard, dữ liệu trước/sau, số liệu throughput/latency/thời gian xử lý, kết quả truy vấn hoặc kết quả phân tích phù hợp.",
+  "reproduction": "Nộp mã nguồn/cấu hình cần thiết, hướng dẫn chạy, yêu cầu môi trường và dữ liệu mẫu hoặc script sinh dữ liệu để người khác có thể kiểm tra."
+}

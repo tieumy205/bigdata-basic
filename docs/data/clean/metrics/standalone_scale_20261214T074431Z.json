@@ -1,0 +1,3767 @@
+{
+  "id": "20261214T074431Z",
+  "experiment": "scale",
+  "order": [
+    [
+      "pandas",
+      1
+    ],
+    [
+      "spark",
+      1
+    ],
+    [
+      "spark",
+      6
+    ],
+    [
+      "pandas",
+      6
+    ],
+    [
+      "pandas",
+      12
+    ],
+    [
+      "spark",
+      12
+    ],
+    [
+      "spark",
+      24
+    ],
+    [
+      "pandas",
+      24
+    ],
+    [
+      "pandas",
+      36
+    ],
+    [
+      "spark",
+      36
+    ],
+    [
+      "spark",
+      6
+    ],
+    [
+      "pandas",
+      6
+    ],
+    [
+      "pandas",
+      12
+    ],
+    [
+      "spark",
+      12
+    ],
+    [
+      "spark",
+      24
+    ],
+    [
+      "pandas",
+      24
+    ],
+    [
+      "pandas",
+      36
+    ],
+    [
+      "spark",
+      36
+    ],
+    [
+      "spark",
+      1
+    ],
+    [
+      "pandas",
+      1
+    ],
+    [
+      "pandas",
+      12
+    ],
+    [
+      "spark",
+      12
+    ],
+    [
+      "spark",
+      24
+    ],
+    [
+      "pandas",
+      24
+    ],
+    [
+      "pandas",
+      36
+    ],
+    [
+      "spark",
+      36
+    ],
+    [
+      "spark",
+      1
+    ],
+    [
+      "pandas",
+      1
+    ],
+    [
+      "pandas",
+      6
+    ],
+    [
+      "spark",
+      6
+    ]
+  ],
+  "local_reference": {
+    "1": {
+      "rows": 337032,
+      "episodes": 2471,
+      "pm25_mean": 74.31065148018668
+    },
+    "6": {
+      "rows": 2000448,
+      "episodes": 4227,
+      "pm25_mean": 38.10466125583237
+    },
+    "12": {
+      "rows": 3968280,
+      "episodes": 12211,
+      "pm25_mean": 44.630148552675635
+    },
+    "24": {
+      "rows": 7947432,
+      "episodes": 24275,
+      "pm25_mean": 45.12414924738885
+    },
+    "36": {
+      "rows": 11915712,
+      "episodes": 38990,
+      "pm25_mean": 45.97608832239702
+    }
+  },
+  "runs": [
+    {
+      "index": 1,
+      "engine": "pandas",
+      "level": 1,
+      "periods": [
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 313085952,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 499675136,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "fb5498e827c42fbee9356abb9830b26260b6b7b8cc0d68b4535cadb4a6860256",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "0b30b7cdef6d04348f74e8eb5dccdba3737fcfc117f6cdf2ae4cdf334394bd9b",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-1.log",
+      "returncode": 0,
+      "wall_s": 4.8078025890008576,
+      "peak_rss_kib": 531912,
+      "output": {
+        "rows": 337032,
+        "episodes": 2471,
+        "pm25_mean": 74.31065148018668
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 3.800678556,
+      "timings_sec": {
+        "init_readers_and_mask": 0.026230322,
+        "clean_mask_join_and_write_hourly": 3.538355657001375,
+        "detect_and_write_episodes": 0.23608297600003425,
+        "quality_audit": null
+      },
+      "raw_rows": 2813808,
+      "throughput": 740343.5882673999
+    },
+    {
+      "index": 2,
+      "engine": "spark",
+      "level": 1,
+      "periods": [
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 306413568,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 379990016,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1145286656,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1358032896,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1213411328,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 993099776,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "b4108ade66af429042779aeff08fccc2d7af32290f6b64c4c73b0f9fdb4a9466",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "94f111ceed9fae4c587e7d489e2ae435df1738caacd1918a689d86ba84f86b78",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "c7894fbc4f7626443a30b24a5f72baa22e204d7e9914a78c8c12f6d25080318a",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "8083bd34ba711656196a81c64ff454034e31118b8f5a50ccaf8f54d3375e9e1f",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "72868fae86913a6b05189b1189daa62015265247d6fc8261c50575fb7bd15929",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "e06e084677c33fc157c9dfcf10f64d85d6b0040cd4f51fbafd40715df822c226",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-2.log",
+      "returncode": 0,
+      "wall_s": 56.08213632099978,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "0": 104,
+          "1": 19,
+          "2": 56
+        },
+        "hosts": {
+          "0": "192.168.64.6",
+          "2": "192.168.64.4",
+          "1": "192.168.64.5"
+        },
+        "remote_read_bytes": 31649047,
+        "shuffle_read_bytes": 89845069,
+        "shuffle_write_bytes": 74004955,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214074449-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 337032,
+        "episodes": 2471,
+        "pm25_mean": 74.31065148018668
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 42.979,
+      "timings_sec": {
+        "init_readers_and_mask": 9.437,
+        "clean_mask_join_and_write_hourly": 23.541,
+        "detect_and_write_episodes": 10.0,
+        "total_processing_before_audit": 42.979,
+        "quality_audit": 5.56,
+        "total_pipeline": 48.538
+      },
+      "raw_rows": 2813808,
+      "throughput": 65469.36876148817
+    },
+    {
+      "index": 3,
+      "engine": "spark",
+      "level": 6,
+      "periods": [
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 499933184,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 303431680,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1862348800,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1752043520,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1659785216,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 964165632,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "e78c4d926cbbb669da4725b3fcebfe38d0c383a372a94357cbd1bfdbca56c9c0",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "5ef010443b6773a7349f981b24244a792630a11c53fe0a519bc71bbe52ffd047",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "6ee38db1c2db232eccc4571fc3ea0beec65e5c9485731e7d8da1560939590fcb",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "6e20ace5636a718406635dfc69a046f2ebecadb39007ae26d3346a15f969fe3d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "71cc6ab5b6fae06629e864355123fadbdfc3c91b19fb08fea1d39c75fc08e6a2",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "e774a53e3be0b32cd618226d98dacca4a34ef6584b5f07e03ed29b3df473ed81",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-3.log",
+      "returncode": 0,
+      "wall_s": 78.12640368100074,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "1": 133,
+          "0": 67,
+          "2": 47
+        },
+        "hosts": {
+          "1": "192.168.64.6",
+          "0": "192.168.64.5",
+          "2": "192.168.64.4"
+        },
+        "remote_read_bytes": 337117477,
+        "shuffle_read_bytes": 540407869,
+        "shuffle_write_bytes": 447065655,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214074554-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 2000448,
+        "episodes": 4227,
+        "pm25_mean": 38.10466125583237
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 62.801,
+      "timings_sec": {
+        "init_readers_and_mask": 10.05,
+        "clean_mask_join_and_write_hourly": 42.354,
+        "detect_and_write_episodes": 10.397,
+        "total_processing_before_audit": 62.801,
+        "quality_audit": 7.926,
+        "total_pipeline": 70.728
+      },
+      "raw_rows": 16701312,
+      "throughput": 265940.2238817853
+    },
+    {
+      "index": 4,
+      "engine": "pandas",
+      "level": 6,
+      "periods": [
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 427974656,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 662487040,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "532da03e702f546b050371e6a6d18b2d5c92ecd1f08fbd7926cce21ecaf021d8",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "506fd3b397c0eff61833cf07ab039810cde4c456739c19d9a441d874c95c38f6",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-4.log",
+      "returncode": 0,
+      "wall_s": 20.418386302000727,
+      "peak_rss_kib": 657212,
+      "output": {
+        "rows": 2000448,
+        "episodes": 4227,
+        "pm25_mean": 38.10466125583237
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 19.282538177,
+      "timings_sec": {
+        "init_readers_and_mask": 0.024814796,
+        "clean_mask_join_and_write_hourly": 18.595119584000713,
+        "detect_and_write_episodes": 0.6625949619992753,
+        "quality_audit": null
+      },
+      "raw_rows": 16701312,
+      "throughput": 866136.5970959747
+    },
+    {
+      "index": 5,
+      "engine": "pandas",
+      "level": 12,
+      "periods": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 624271360,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 1025011712,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "c664b8d574f92eea2a557caa17c4c8ceb8848af8084bf2fae2d344372c03f4ff",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "8d08d22d38ebc327ca54b1a778d079f7bcd20ff2b9464f243755aea77ee22d49",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-5.log",
+      "returncode": 0,
+      "wall_s": 39.23435605600025,
+      "peak_rss_kib": 1057980,
+      "output": {
+        "rows": 3968280,
+        "episodes": 12211,
+        "pm25_mean": 44.630148552675635
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 38.505558089,
+      "timings_sec": {
+        "init_readers_and_mask": 0.015449242,
+        "clean_mask_join_and_write_hourly": 36.88307598100073,
+        "detect_and_write_episodes": 1.6070231390003755,
+        "quality_audit": null
+      },
+      "raw_rows": 33130320,
+      "throughput": 860403.5792293695
+    },
+    {
+      "index": 6,
+      "engine": "spark",
+      "level": 12,
+      "periods": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 637308928,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 401879040,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2063679488,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1810817024,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 2048843776,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 1008713728,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "7060624bc1bbafa711409ac0388942cdfd9a5520fa5df9f3bbf00f017bcdf159",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "1399371f90a1acd74ecfb98268d2a5046deeb70827717a3f8a570eec781fce82",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "6d5ab0d28ca21b9251d7a9093e37e9eac789487218e34c55820f5cf004396057",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "818ef7c516b45f5fe9374617c252d98aeb50419c73bc42528d5534ac750eca4a",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "80758bc63bc3f672a5eab690c2ea6b891e1794142585d97d13d3932ff94dfb0d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "5c4d9b0ef0c88b24438999ef023086479d788ace053da8ac14ae43a86ae445db",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-6.log",
+      "returncode": 0,
+      "wall_s": 114.57983680300094,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "2": 144,
+          "0": 80,
+          "1": 62
+        },
+        "hosts": {
+          "0": "192.168.64.6",
+          "1": "192.168.64.5",
+          "2": "192.168.64.4"
+        },
+        "remote_read_bytes": 697032663,
+        "shuffle_read_bytes": 1074314652,
+        "shuffle_write_bytes": 888669584,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214074825-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 3968280,
+        "episodes": 12211,
+        "pm25_mean": 44.630148552675635
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 95.336,
+      "timings_sec": {
+        "init_readers_and_mask": 9.919,
+        "clean_mask_join_and_write_hourly": 67.702,
+        "detect_and_write_episodes": 17.716,
+        "total_processing_before_audit": 95.336,
+        "quality_audit": 11.517,
+        "total_pipeline": 106.852
+      },
+      "raw_rows": 33130320,
+      "throughput": 347511.11857010995
+    },
+    {
+      "index": 7,
+      "engine": "spark",
+      "level": 24,
+      "periods": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 671846400,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 287248384,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2204643328,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 2213965824,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 2237902848,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 989458432,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "02238a856739bf35db2d4d1ba86b83d79fcee2a7ecb63d43a18f1d5e6f2dae11",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "b4a389080f13eb770503e7289c1518420db5c4bfa9f6c9def82907a184fa582c",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "a5196a51860b436b5f25c0386bc9004556431bc9c2de58cc08952a1f0d4fd060",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "1b24853ea0c5d523c82bff0d0d03f66ff6a418636a182db0b7652fc905989c81",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "1c92dd52a5602e70cb9453bf9af42eae9940c3a0ad56ae302c6d5788b919c7c5",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "2343142f021625a9b16180bb9387b9516c8e87a6a46c8de4f3f86de78b662a1f",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-7.log",
+      "returncode": 0,
+      "wall_s": 189.1123761180006,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "0": 169,
+          "2": 119,
+          "1": 88
+        },
+        "hosts": {
+          "0": "192.168.64.6",
+          "2": "192.168.64.4",
+          "1": "192.168.64.5"
+        },
+        "remote_read_bytes": 1395175829,
+        "shuffle_read_bytes": 2147881836,
+        "shuffle_write_bytes": 1776206238,
+        "memory_spill_bytes": 234881024,
+        "disk_spill_bytes": 60507523,
+        "app_id": "app-20261214075030-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 7947432,
+        "episodes": 24275,
+        "pm25_mean": 45.12414924738885
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 157.434,
+      "timings_sec": {
+        "init_readers_and_mask": 10.348,
+        "clean_mask_join_and_write_hourly": 126.741,
+        "detect_and_write_episodes": 20.345,
+        "total_processing_before_audit": 157.434,
+        "quality_audit": 24.346,
+        "total_pipeline": 181.779
+      },
+      "raw_rows": 66351408,
+      "throughput": 421455.39083044324
+    },
+    {
+      "index": 8,
+      "engine": "pandas",
+      "level": 24,
+      "periods": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 675536896,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 1836134400,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "1a56f7add2f8ae749c2affe22c16240c7a6e3d0f7ae8ed9c28c142ad2906f758",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "458a5f774ad84a46194aa3861ef8ffec080514001a5860441a233a103c7fdf87",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-8.log",
+      "returncode": 0,
+      "wall_s": 81.29592328400031,
+      "peak_rss_kib": 1821952,
+      "output": {
+        "rows": 7947432,
+        "episodes": 24275,
+        "pm25_mean": 45.12414924738885
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 80.508878507,
+      "timings_sec": {
+        "init_readers_and_mask": 0.026038033,
+        "clean_mask_join_and_write_hourly": 76.94079598100143,
+        "detect_and_write_episodes": 3.542033043000629,
+        "quality_audit": null
+      },
+      "raw_rows": 66351408,
+      "throughput": 824150.1959840484
+    },
+    {
+      "index": 9,
+      "engine": "pandas",
+      "level": 36,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 675778560,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2624004096,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "3a8153b4845e8869c467faf1af9f4b5f7844d08e69ee74ff779118912cd73224",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "85eba672167a319eb5d71892916336bcaea7b088d59cc449e47bc5796cb8f5cb",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-9.log",
+      "returncode": 0,
+      "wall_s": 118.90891845899932,
+      "peak_rss_kib": 2580952,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 118.172118946,
+      "timings_sec": {
+        "init_readers_and_mask": 0.01580589,
+        "clean_mask_join_and_write_hourly": 113.04342161000022,
+        "detect_and_write_episodes": 5.112882630000968,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 841837.5576853219
+    },
+    {
+      "index": 10,
+      "engine": "spark",
+      "level": 36,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 672436224,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 412344320,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2355523584,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 2422513664,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 2396160000,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 1003134976,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "6885c0f4a098374de29c7d936c204208685761c41bbfa55f7cd9e3f258dfc4e3",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "c44d20b6ef88ce6d539b12ddecdb7e7ffc7945da429e756b8e8cefb5619f63c8",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "531741679ad0cd6e2390e7ad40ed052ae5ccce82a5af2b3bf751f93f93313984",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "97ccf563bdc542adf29aba253e6ccab268677c64a43cc8564036710ac08998cd",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "951e79a99f8198d16081fe9f6943901749486f00451a7192b0c432dd78e64c44",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "02d8e09910f8ad21a652141784d08834d590dcd210fcb347664d7a7f55040933",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-10.log",
+      "returncode": 0,
+      "wall_s": 240.01063481799974,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "1": 216,
+          "2": 123,
+          "0": 130
+        },
+        "hosts": {
+          "1": "192.168.64.5",
+          "0": "192.168.64.6",
+          "2": "192.168.64.4"
+        },
+        "remote_read_bytes": 2074767714,
+        "shuffle_read_bytes": 3218747027,
+        "shuffle_write_bytes": 2660399889,
+        "memory_spill_bytes": 3271557120,
+        "disk_spill_bytes": 497961103,
+        "app_id": "app-20261214075713-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 201.972,
+      "timings_sec": {
+        "init_readers_and_mask": 11.497,
+        "clean_mask_join_and_write_hourly": 158.921,
+        "detect_and_write_episodes": 31.555,
+        "total_processing_before_audit": 201.972,
+        "quality_audit": 27.874,
+        "total_pipeline": 229.847
+      },
+      "raw_rows": 99481728,
+      "throughput": 492552.07652545895
+    },
+    {
+      "index": 11,
+      "engine": "spark",
+      "level": 6,
+      "periods": [
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 671092736,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 383729664,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1828392960,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1803698176,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1937993728,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 1005633536,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "0716c3b510573bd78bef361171d35e2f01f1c284b55fddb4517fc3a4243d2ed2",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "9c0812e80730b3ca25d948bac21ab077ece52bd6968ea80f75d79cc1ea5d9892",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "cfe9cc1b434c99596dbafbfaf741817a88ec6ec9526f1f362aeebe951bf761b8",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "d0be7907216056ed253ff55b7d573ab8ab227c2150551b77226d8124f0867943",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "73e866c50faa48110910ae157aaee57b98e438323475d60b6428654097ef49d3",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "923c7d21b1633b378e29d9f532b5b9c72f2d7ca8a31459fb709f07b5d558ea97",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-11.log",
+      "returncode": 0,
+      "wall_s": 88.57184657200014,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "1": 129,
+          "2": 74,
+          "0": 44
+        },
+        "hosts": {
+          "0": "192.168.64.6",
+          "1": "192.168.64.5",
+          "2": "192.168.64.4"
+        },
+        "remote_read_bytes": 338257566,
+        "shuffle_read_bytes": 540402570,
+        "shuffle_write_bytes": 447063004,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214080125-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 2000448,
+        "episodes": 4227,
+        "pm25_mean": 38.10466125583237
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 71.766,
+      "timings_sec": {
+        "init_readers_and_mask": 10.542,
+        "clean_mask_join_and_write_hourly": 48.352,
+        "detect_and_write_episodes": 12.872,
+        "total_processing_before_audit": 71.766,
+        "quality_audit": 9.158,
+        "total_pipeline": 80.924
+      },
+      "raw_rows": 16701312,
+      "throughput": 232719.003427807
+    },
+    {
+      "index": 12,
+      "engine": "pandas",
+      "level": 6,
+      "periods": [
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 412680192,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 639336448,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "06e12c217b4b09be4e7bfd30102af6eae2d2f876ddf0de8d2ee14fb7497cd098",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "514c50e338aa1c40dbc9c0d0b6dfaba09c94c96eb3cb947931423a926827e6b0",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-12.log",
+      "returncode": 0,
+      "wall_s": 21.620329883999148,
+      "peak_rss_kib": 664392,
+      "output": {
+        "rows": 2000448,
+        "episodes": 4227,
+        "pm25_mean": 38.10466125583237
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 20.65794677,
+      "timings_sec": {
+        "init_readers_and_mask": 0.023237401,
+        "clean_mask_join_and_write_hourly": 19.880771425001512,
+        "detect_and_write_episodes": 0.7539300999997067,
+        "quality_audit": null
+      },
+      "raw_rows": 16701312,
+      "throughput": 808469.1177660538
+    },
+    {
+      "index": 13,
+      "engine": "pandas",
+      "level": 12,
+      "periods": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 505708544,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 518991872,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "3f7196bf933f97ee5fce11d4bdd1ea6ea95441441271bb93ba7afb432d564709",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "1ea1d85f9d14cb9666e4030dd3ac134bd67e3377c28de04e915cfa1792ca82a3",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "sigsegv",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-13.log",
+      "returncode": 245,
+      "wall_s": 29.625368570999854,
+      "peak_rss_kib": 555292,
+      "error": "decode 2025-01\ndecode 2025-02\ndecode 2025-03\ndecode 2025-04\ndecode 2025-05\ndecode 2025-06\ndecode 2025-07\ndecode 2025-08\ndecode 2025-09\nPROCESS_RSS_KIB=555292\n",
+      "failure_stage": "decode 2025-09",
+      "termination_signal": 11,
+      "diagnosis": "wait4 reported SIGSEGV (signal 11, encoded as -11 modulo 256 by the launch wrapper). No native traceback was emitted."
+    },
+    {
+      "index": 14,
+      "engine": "spark",
+      "level": 12,
+      "periods": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 671092736,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 291721216,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2167545856,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1975582720,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1953406976,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 1013587968,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "2d98220f2ec9f207e924cbdf4eab66e688950b80f670b2af2a25b5f18c35840d",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "a79d1981470b643a5132c135725fbc90392f26f394d79c7b6ff6c23483ef4e8e",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "a644f3cb5818dceb475357c5cac584c36b8a8d942336fe5e56a18ca4eab5892d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "5a08172365d453ef19657318d5850b6877cf6a131366c1f50c3f186d49cd85f3",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "9078295ee70f68a6edaa1397ea398f5bcaba0ab229d87e25c5b77ac893094c63",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "97d0b023cd269aed297829c3c39e3fe64341ad0dd82aac38fa439cc1f0e01bdd",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-14.log",
+      "returncode": 0,
+      "wall_s": 133.44632218300103,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "0": 141,
+          "1": 65,
+          "2": 80
+        },
+        "hosts": {
+          "1": "192.168.64.5",
+          "2": "192.168.64.4",
+          "0": "192.168.64.6"
+        },
+        "remote_read_bytes": 694000931,
+        "shuffle_read_bytes": 1074304558,
+        "shuffle_write_bytes": 888662803,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214080358-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 3968280,
+        "episodes": 12211,
+        "pm25_mean": 44.630148552675635
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 111.967,
+      "timings_sec": {
+        "init_readers_and_mask": 11.633,
+        "clean_mask_join_and_write_hourly": 86.088,
+        "detect_and_write_episodes": 14.247,
+        "total_processing_before_audit": 111.967,
+        "quality_audit": 13.559,
+        "total_pipeline": 125.526
+      },
+      "raw_rows": 33130320,
+      "throughput": 295893.61151053436
+    },
+    {
+      "index": 15,
+      "engine": "spark",
+      "level": 24,
+      "periods": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 671719424,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 388308992,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2240614400,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 2240815104,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 2147291136,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 1018998784,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "cf3ed8a1498a53286e0bc61b44bfdc1477bd7aa1bb3504550319e2b83b3ffae7",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "5d1d18704ef18ca48b2ee781ca33d9b2b3b0aa4983fed86821966feb43653587",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "9423743456a1939ee9903db46e79737d762e6c812f1e143ff1b365d4eb5efd6e",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "55bdc1ab669f2db8d2ddda8bf898b58b6e1f5e73f9ebe2216356f2e6a9333b38",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "6e755afb59d1c59e34d6c1597b5cbb460412346307886a118365c29ead99e835",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "2feecaaf2b2cc645d32d8838d4a8b72ba310aab91f337c9ad9b389383ea6c79c",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-15.log",
+      "returncode": 0,
+      "wall_s": 178.30248150400075,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "1": 200,
+          "0": 105,
+          "2": 71
+        },
+        "hosts": {
+          "2": "192.168.64.4",
+          "1": "192.168.64.5",
+          "0": "192.168.64.6"
+        },
+        "remote_read_bytes": 1428984481,
+        "shuffle_read_bytes": 2147823007,
+        "shuffle_write_bytes": 1776176291,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214080621-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 7947432,
+        "episodes": 24275,
+        "pm25_mean": 45.12414924738885
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 147.862,
+      "timings_sec": {
+        "init_readers_and_mask": 10.772,
+        "clean_mask_join_and_write_hourly": 113.584,
+        "detect_and_write_episodes": 23.507,
+        "total_processing_before_audit": 147.862,
+        "quality_audit": 22.789,
+        "total_pipeline": 170.652
+      },
+      "raw_rows": 66351408,
+      "throughput": 448738.74288187636
+    },
+    {
+      "index": 16,
+      "engine": "pandas",
+      "level": 24,
+      "periods": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 551682048,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 522276864,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "40aa3c8add355a9d9ef1f39ec771073ed900a7f2936dd06b147b2bb3d419f27c",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "6a4913d5ed35d151b1bee6e13120d6a78757c3a04f740f483dc427a2b36ba5a0",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "sigsegv",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-16.log",
+      "returncode": 245,
+      "wall_s": 26.023518353000327,
+      "peak_rss_kib": 545976,
+      "error": "decode 2024-01\ndecode 2024-02\ndecode 2024-03\ndecode 2024-04\ndecode 2024-05\ndecode 2024-06\ndecode 2024-07\nPROCESS_RSS_KIB=545976\n",
+      "failure_stage": "decode 2024-07",
+      "termination_signal": 11,
+      "diagnosis": "wait4 reported SIGSEGV (signal 11, encoded as -11 modulo 256 by the launch wrapper). No native traceback was emitted."
+    },
+    {
+      "index": 17,
+      "engine": "pandas",
+      "level": 36,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 192331776,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 342396928,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "2469d1c3025382e362c0e9c2d18b69ec8378789f7bc8382fe6df7bf1ee5fea4a",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "9f1dd3892b1b06b287cac3ec9cafac0c7e018809416d43ff4cc56d25ed7d6e29",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "sigsegv",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-17.log",
+      "returncode": 245,
+      "wall_s": 2.001949962999788,
+      "peak_rss_kib": 403116,
+      "error": "decode 2023-01\nPROCESS_RSS_KIB=403116\n",
+      "failure_stage": "decode 2023-01",
+      "termination_signal": 11,
+      "diagnosis": "wait4 reported SIGSEGV (signal 11, encoded as -11 modulo 256 by the launch wrapper). No native traceback was emitted."
+    },
+    {
+      "index": 18,
+      "engine": "spark",
+      "level": 36,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 671981568,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 407724032,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2362478592,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 2359177216,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 2373484544,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 989810688,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "61877e13768a10e8ecbc27319549b3b74eef5dc4111a4e0ac1f67352eb0b4ee7",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "b86ef1916ce8ec5dc8646e3e09d05c3d6c6c9eaa7ac8e70d06f049648e7671ce",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "33cd2579ff969abba9a253b96fbeff22125562fc7e1bb6d08be541b6e7ccae18",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "54d418b046d74940021677de5e2e3b1bb2e66a5227c0e152875f1a20c81003e1",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "ab2898f2dfc98e8576939d7263b1b4eab5320168a8d5d72735b0326b4b36f32c",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "6edabdbdb3ed5c6993d37bc10500cc3c0afd2b1033e0374ca1bb8791f8bf137a",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-18.log",
+      "returncode": 0,
+      "wall_s": 250.88975458999994,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "0": 217,
+          "1": 119,
+          "2": 135
+        },
+        "hosts": {
+          "2": "192.168.64.4",
+          "0": "192.168.64.6",
+          "1": "192.168.64.5"
+        },
+        "remote_read_bytes": 2093915058,
+        "shuffle_read_bytes": 3218772150,
+        "shuffle_write_bytes": 2660460612,
+        "memory_spill_bytes": 3053453312,
+        "disk_spill_bytes": 441540151,
+        "app_id": "app-20261214081003-0000",
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 212.549,
+      "timings_sec": {
+        "init_readers_and_mask": 12.335,
+        "clean_mask_join_and_write_hourly": 166.916,
+        "detect_and_write_episodes": 33.299,
+        "total_processing_before_audit": 212.549,
+        "quality_audit": 28.194,
+        "total_pipeline": 240.743
+      },
+      "raw_rows": 99481728,
+      "throughput": 468041.3833986516
+    },
+    {
+      "index": 19,
+      "engine": "spark",
+      "level": 1,
+      "periods": [
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 299798528,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 291446784,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1169707008,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1226985472,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1294016512,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 1045983232,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "f2f6c4163ff85afe36ac32a063bd168acaa6ce0a311e7fab5fd780ca7025be00",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "dc6942db178ff75a086bdbc9604e7f781b196170f4e6bf7c6ddc022e1c7e2200",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "71b8acb62aa6ed749a25a88dc49a4862233bab69e74268a54c733385695dde09",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "3f278b57f05f8bfda5d6f16b4aa1926d3cddfa0cf97b2f8c293d8dbbd2c17e13",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "d47069e8ea13e2c002310bc8a9c16a3cfcde582691428aacbef32a9846ad445d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "f50e29950bd7ec1be528f6b2046c2b696940298c64e09e9d7be776b35dc23392",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-19.log",
+      "returncode": 0,
+      "wall_s": 68.10681844099963,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "2": 108,
+          "0": 55,
+          "1": 16
+        },
+        "hosts": {
+          "2": "192.168.64.5",
+          "1": "192.168.64.6",
+          "0": "192.168.64.4"
+        },
+        "remote_read_bytes": 33904176,
+        "shuffle_read_bytes": 89844710,
+        "shuffle_write_bytes": 74004663,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214081538-0000",
+        "reexecuted_partition_attempts": 0,
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 337032,
+        "episodes": 2471,
+        "pm25_mean": 74.31065148018668
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 54.967,
+      "timings_sec": {
+        "init_readers_and_mask": 9.75,
+        "clean_mask_join_and_write_hourly": 33.985,
+        "detect_and_write_episodes": 11.232,
+        "total_processing_before_audit": 54.967,
+        "quality_audit": 6.31,
+        "total_pipeline": 61.277
+      },
+      "raw_rows": 2813808,
+      "throughput": 51190.859970527774
+    },
+    {
+      "index": 20,
+      "engine": "pandas",
+      "level": 1,
+      "periods": [
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 265457664,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 497950720,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "424c5fc45d6f02561b82acb355fef768fe4a68360a451b57048249c05da02be8",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "d02468654abce400c5074a11920f6eaf97f776289b0a1b899f5c15b2cb8b38c9",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-20.log",
+      "returncode": 0,
+      "wall_s": 4.40422778500033,
+      "peak_rss_kib": 529708,
+      "output": {
+        "rows": 337032,
+        "episodes": 2471,
+        "pm25_mean": 74.31065148018668
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 3.73330267,
+      "timings_sec": {
+        "init_readers_and_mask": 0.024928615,
+        "clean_mask_join_and_write_hourly": 3.494856344001164,
+        "detect_and_write_episodes": 0.2135082799995871,
+        "quality_audit": null
+      },
+      "raw_rows": 2813808,
+      "throughput": 753704.7619018792
+    },
+    {
+      "index": 21,
+      "engine": "pandas",
+      "level": 12,
+      "periods": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 675233792,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 1023352832,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "6fe13d02ee25baabe2bfca0cd408675bf1c84347559494bbd30c2a706f442ee8",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "69c5133e0d76d9a457acc09e5469571c26da63bd244ec4d94f2c34288a8015d0",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-21.log",
+      "returncode": 0,
+      "wall_s": 44.44303961699916,
+      "peak_rss_kib": 1051260,
+      "output": {
+        "rows": 3968280,
+        "episodes": 12211,
+        "pm25_mean": 44.630148552675635
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 43.4780256,
+      "timings_sec": {
+        "init_readers_and_mask": 0.016462467,
+        "clean_mask_join_and_write_hourly": 41.83922250199976,
+        "detect_and_write_episodes": 1.6223318470001686,
+        "quality_audit": null
+      },
+      "raw_rows": 33130320,
+      "throughput": 762001.4833424266
+    },
+    {
+      "index": 22,
+      "engine": "spark",
+      "level": 12,
+      "periods": [
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 671088640,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 390021120,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2048262144,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1932873728,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 2193616896,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 989581312,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "3acef8122dff27aa2c825a203678b5c6df68a59874e85003af7b56413e8cfa0b",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "4bf2c57d860a2fa2bed2ff79e056bc6e1ae748ed78362918aae6207eac9a5433",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "be2c878164250fe7859b1b58888967426f9cd6c85b1f9d011a047a40e47372c7",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "037adec908a4e3ef5e1dddbf8d2d579a1c75dbc9cc543e50fbe17246cf16960f",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "be0839874354ead127819558a359a3565a1d2951e0f054fd828666f0f3648a43",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "142fac1a098efe52c1246fa0c7efe9eed2f3b895e689ec2bad493cfd501790e9",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-22.log",
+      "returncode": 0,
+      "wall_s": 114.62378326600083,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "1": 144,
+          "0": 75,
+          "2": 67
+        },
+        "hosts": {
+          "2": "192.168.64.4",
+          "0": "192.168.64.6",
+          "1": "192.168.64.5"
+        },
+        "remote_read_bytes": 689957089,
+        "shuffle_read_bytes": 1074322386,
+        "shuffle_write_bytes": 888673926,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214081748-0000",
+        "reexecuted_partition_attempts": 0,
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 3968280,
+        "episodes": 12211,
+        "pm25_mean": 44.630148552675635
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 93.011,
+      "timings_sec": {
+        "init_readers_and_mask": 14.195,
+        "clean_mask_join_and_write_hourly": 63.568,
+        "detect_and_write_episodes": 15.248,
+        "total_processing_before_audit": 93.011,
+        "quality_audit": 13.46,
+        "total_pipeline": 106.471
+      },
+      "raw_rows": 33130320,
+      "throughput": 356197.8690692499
+    },
+    {
+      "index": 23,
+      "engine": "spark",
+      "level": 24,
+      "periods": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 672129024,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 396406784,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2203697152,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 2208059392,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 2256658432,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 1010532352,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "b2f70e1feb5df4226b52e83bb8065fc8ea1849f6ce47e80c6dd3642f8f12a615",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "c0106a36b444a5db4e31fad4cd5b445edf8e3e84b1cb11420d182682cfc651a6",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "619e340c7fbf7eedc12eb9974b4bb4516e18bde16ad66b05787213bcb448906c",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "e39aecb9fe78b01f3e4ca51f1411f361353f275bf5322a6ae35d4dff79a72c8a",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "157b6621362908f459f31a411fbb334e5d5fdf2eca5d66ae1f40b357ed5396f7",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "138cd5fd404d875ffb3dbfc75bf20ca3f64db493419eb96a00ce9b3ef9f23ba7",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-23.log",
+      "returncode": 0,
+      "wall_s": 189.92154407899943,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "0": 186,
+          "2": 116,
+          "1": 74
+        },
+        "hosts": {
+          "0": "192.168.64.6",
+          "2": "192.168.64.4",
+          "1": "192.168.64.5"
+        },
+        "remote_read_bytes": 1395359179,
+        "shuffle_read_bytes": 2147799364,
+        "shuffle_write_bytes": 1776164124,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214081952-0000",
+        "reexecuted_partition_attempts": 0,
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 7947432,
+        "episodes": 24275,
+        "pm25_mean": 45.12414924738885
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 160.208,
+      "timings_sec": {
+        "init_readers_and_mask": 10.701,
+        "clean_mask_join_and_write_hourly": 127.339,
+        "detect_and_write_episodes": 22.167,
+        "total_processing_before_audit": 160.208,
+        "quality_audit": 21.042,
+        "total_pipeline": 181.25
+      },
+      "raw_rows": 66351408,
+      "throughput": 414157.89473684214
+    },
+    {
+      "index": 24,
+      "engine": "pandas",
+      "level": 24,
+      "periods": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 675753984,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 1852362752,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "cb48ac4fe1538ac1afd90d9c5b26550fc87d111be59742b5a38dcd3b6f33d8f0",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "499e7fb2dfff45f8e3897053f8a20e6dac186ab1ca3b9ec06627c08ccb16c266",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-24.log",
+      "returncode": 0,
+      "wall_s": 82.076916557,
+      "peak_rss_kib": 1806368,
+      "output": {
+        "rows": 7947432,
+        "episodes": 24275,
+        "pm25_mean": 45.12414924738885
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 81.180806262,
+      "timings_sec": {
+        "init_readers_and_mask": 0.024348418,
+        "clean_mask_join_and_write_hourly": 77.45414604599864,
+        "detect_and_write_episodes": 3.7023022519988444,
+        "quality_audit": null
+      },
+      "raw_rows": 66351408,
+      "throughput": 817328.7634747043
+    },
+    {
+      "index": 25,
+      "engine": "pandas",
+      "level": 36,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 676007936,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2650329088,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "78663d62628e0e630fbdc06e00a70f5053e373611f41f6c0db8437fbb069c15a",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "d82dae56f9572798804c6052f8cd238cae9c959c23d5f2901ccae54823a9ea13",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-25.log",
+      "returncode": 0,
+      "wall_s": 129.73409661999904,
+      "peak_rss_kib": 2616328,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 129.009220183,
+      "timings_sec": {
+        "init_readers_and_mask": 0.017154424,
+        "clean_mask_join_and_write_hourly": 120.14167262500087,
+        "detect_and_write_episodes": 8.85038263199931,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 771121.0707179289
+    },
+    {
+      "index": 26,
+      "engine": "spark",
+      "level": 36,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 671092736,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 288231424,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 2303279104,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 2389192704,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 2276339712,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 938934272,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "0d64537a5db481b961e579f619efb692dba9b353ec370db978cd0c1b135b514a",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "bd7cfc47527be0854ffcb1983f314f950a1302e910553e8ea9ef9c2540016444",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "2e3a3e15a944450c63b20b1d68106403cd211834ba9580c0da928bb4c53b8f49",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "6d238d432a893400c5af986c94165979531e56b1d5f0bb5a38caa43a342d617f",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "94c44e2763dc1fca2de63add1883d731e88bef6810383178863329f598c39b7a",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "b3a910775c3acdb3bd8c894771bdaef6e32d81b80a994f910acaa8450ee34ada",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-26.log",
+      "returncode": 0,
+      "wall_s": 235.31116971699885,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "1": 195,
+          "2": 117,
+          "0": 159
+        },
+        "hosts": {
+          "1": "192.168.64.5",
+          "0": "192.168.64.6",
+          "2": "192.168.64.4"
+        },
+        "remote_read_bytes": 2109569477,
+        "shuffle_read_bytes": 3218908571,
+        "shuffle_write_bytes": 2660544974,
+        "memory_spill_bytes": 3841982464,
+        "disk_spill_bytes": 555910194,
+        "app_id": "app-20261214082913-0000",
+        "reexecuted_partition_attempts": 0,
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 197.623,
+      "timings_sec": {
+        "init_readers_and_mask": 10.339,
+        "clean_mask_join_and_write_hourly": 144.717,
+        "detect_and_write_episodes": 42.566,
+        "total_processing_before_audit": 197.623,
+        "quality_audit": 30.826,
+        "total_pipeline": 228.449
+      },
+      "raw_rows": 99481728,
+      "throughput": 503391.4473517759
+    },
+    {
+      "index": 27,
+      "engine": "spark",
+      "level": 1,
+      "periods": [
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 370655232,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 413511680,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1236733952,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1200951296,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1270431744,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 1078382592,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "c95905a207d6f6579d31fa0fb64ab57a3c1c084de6e84b5d5465b4644647e8a1",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "2d202b0a32a2acae9a87bebc10671ee2a0c2289aad99fced5388f520508c3bd6",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "77a0fdd8f368ef9ba3543153d64ed01e845f40b3090961b2b01ae4260efe7a25",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "6a33969d4894a4421fbcd108dc97d08753a90008a8e9f5de868be21443cd1122",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "a24c21f304dba58fb980842a5337503e9283a06ae3807278ba8fd544f7f0751a",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "0915432174f2e9050861f971a72d312a7ee87f0619de6fdc123a7350663470a9",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-27.log",
+      "returncode": 0,
+      "wall_s": 61.69361944999946,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "0": 145,
+          "1": 17,
+          "2": 17
+        },
+        "hosts": {
+          "1": "192.168.64.5",
+          "0": "192.168.64.6",
+          "2": "192.168.64.4"
+        },
+        "remote_read_bytes": 37175701,
+        "shuffle_read_bytes": 89846932,
+        "shuffle_write_bytes": 74005852,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214083322-0000",
+        "reexecuted_partition_attempts": 0,
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 337032,
+        "episodes": 2471,
+        "pm25_mean": 74.31065148018668
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 46.507,
+      "timings_sec": {
+        "init_readers_and_mask": 10.248,
+        "clean_mask_join_and_write_hourly": 28.107,
+        "detect_and_write_episodes": 8.152,
+        "total_processing_before_audit": 46.507,
+        "quality_audit": 7.09,
+        "total_pipeline": 53.597
+      },
+      "raw_rows": 2813808,
+      "throughput": 60502.89203775776
+    },
+    {
+      "index": 28,
+      "engine": "pandas",
+      "level": 1,
+      "periods": [
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 196919296,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 494727168,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "5b42d42ce272d9a6529a96fe8379e60455970c5a34576a2c530fe0cbc0b6e3b6",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "240f477f49437a6ccff64b3ec98a987fbbf93fae28b535b3890cb02ffff31993",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-28.log",
+      "returncode": 0,
+      "wall_s": 4.41016969500015,
+      "peak_rss_kib": 535308,
+      "output": {
+        "rows": 337032,
+        "episodes": 2471,
+        "pm25_mean": 74.31065148018668
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 3.470321846,
+      "timings_sec": {
+        "init_readers_and_mask": 0.023840246,
+        "clean_mask_join_and_write_hourly": 3.229779006998797,
+        "detect_and_write_episodes": 0.21669418400051654,
+        "quality_audit": null
+      },
+      "raw_rows": 2813808,
+      "throughput": 810820.4728167452
+    },
+    {
+      "index": 29,
+      "engine": "pandas",
+      "level": 6,
+      "periods": [
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "compute_limit_mib": 8192,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 473083904,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 613474304,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "fb9ba256454181106b07d65a521889a9adb82f94bb400c11d0e67d882655ce30",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "944dd92e7c5b7bcdb65bccb6e0a400fda3e981fdc6913d3d34474ca2bb6e4a44",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 8589934592,
+          "memswap_limit_bytes": 8589934592
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-29.log",
+      "returncode": 0,
+      "wall_s": 20.819845407000685,
+      "peak_rss_kib": 659668,
+      "output": {
+        "rows": 2000448,
+        "episodes": 4227,
+        "pm25_mean": 38.10466125583237
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 20.217007345,
+      "timings_sec": {
+        "init_readers_and_mask": 0.017795504,
+        "clean_mask_join_and_write_hourly": 19.5220361770007,
+        "detect_and_write_episodes": 0.677167088000715,
+        "quality_audit": null
+      },
+      "raw_rows": 16701312,
+      "throughput": 826102.0889489122
+    },
+    {
+      "index": 30,
+      "engine": "spark",
+      "level": 6,
+      "periods": [
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/scale-20261214T074431Z/scratch",
+      "resources": {
+        "driver_heap_mib": 1024,
+        "executor_heap_mib": 1152,
+        "worker_advertised_mib": 1408,
+        "compute_limit_mib": 8960,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 566484992,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 298811392,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1610145792,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1858019328,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1830424576,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 930942976,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "e5f03e43f02b0b61afda441712486e0d9374c0b16215a13f84c42197ab6fc483",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "21c5cce34a8e7042ed76553220ee7eb646c0ebe6dc3d1698acd7dc4d0957259c",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "d6e78b8e0bf0666b773de6882fed45adf63a774fdbdd3b5c4f8e57d5705288d6",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-2": {
+          "id": "c9c8c830f29c64995022ee5b17b5cf5ce64c9db1963c5be8f64fe067c6a8758d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-worker-3": {
+          "id": "68b447f3ada12a3149637c90f8f26c3abe4b4762513bc2ba18b41777b343fe35",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2550136832,
+          "memswap_limit_bytes": 2550136832
+        },
+        "spark-submit": {
+          "id": "638f40ee9d96e52cd609138f4ee6aeac1acaedebb1f19fcb525490c772123e2b",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1744830464,
+          "memswap_limit_bytes": 1744830464
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/scale-20261214T074431Z-30.log",
+      "returncode": 0,
+      "wall_s": 83.00943503000053,
+      "execution": {
+        "active_executors": 3,
+        "tasks": {
+          "0": 122,
+          "2": 49,
+          "1": 76
+        },
+        "hosts": {
+          "2": "192.168.64.5",
+          "0": "192.168.64.6",
+          "1": "192.168.64.4"
+        },
+        "remote_read_bytes": 340034663,
+        "shuffle_read_bytes": 540413547,
+        "shuffle_write_bytes": 447068999,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214083502-0000",
+        "reexecuted_partition_attempts": 0,
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 2000448,
+        "episodes": 4227,
+        "pm25_mean": 38.10466125583237
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 65.422,
+      "timings_sec": {
+        "init_readers_and_mask": 9.752,
+        "clean_mask_join_and_write_hourly": 41.954,
+        "detect_and_write_episodes": 13.716,
+        "total_processing_before_audit": 65.422,
+        "quality_audit": 9.767,
+        "total_pipeline": 75.189
+      },
+      "raw_rows": 16701312,
+      "throughput": 255285.86713949437
+    }
+  ],
+  "timeout_s": 1800,
+  "reference_directory": "/home/hyanhasta05/workspace/playground/bigdata-basic/docs/data/clean",
+  "shuffle_partitions": 16,
+  "aqe": true,
+  "summary": {
+    "pandas-1": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 3.668101024,
+        "sd": 0.17456325484287347,
+        "minimum": 3.470321846,
+        "maximum": 3.800678556
+      },
+      "throughput": {
+        "mean": 768289.6076620081,
+        "sd": 37433.75626797953,
+        "minimum": 740343.5882673999,
+        "maximum": 810820.4728167452
+      }
+    },
+    "pandas-6": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 20.052497430666666,
+        "sd": 0.7023067943285399,
+        "minimum": 19.282538177,
+        "maximum": 20.65794677
+      },
+      "throughput": {
+        "mean": 833569.2679369802,
+        "sd": 29550.018859496497,
+        "minimum": 808469.1177660538,
+        "maximum": 866136.5970959747
+      }
+    },
+    "pandas-12": {
+      "statuses": [
+        "ok",
+        "sigsegv",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 40.9917918445,
+        "sd": 3.516065496257897,
+        "minimum": 38.505558089,
+        "maximum": 43.4780256
+      },
+      "throughput": {
+        "mean": 811202.5312858981,
+        "sd": 69580.78928462623,
+        "minimum": 762001.4833424266,
+        "maximum": 860403.5792293695
+      }
+    },
+    "pandas-24": {
+      "statuses": [
+        "ok",
+        "sigsegv",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 80.8448423845,
+        "sd": 0.47512467202795217,
+        "minimum": 80.508878507,
+        "maximum": 81.180806262
+      },
+      "throughput": {
+        "mean": 820739.4797293764,
+        "sd": 4823.48118476356,
+        "minimum": 817328.7634747043,
+        "maximum": 824150.1959840484
+      }
+    },
+    "pandas-36": {
+      "statuses": [
+        "ok",
+        "sigsegv",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 123.59066956449999,
+        "sd": 7.6629877730878215,
+        "minimum": 118.172118946,
+        "maximum": 129.009220183
+      },
+      "throughput": {
+        "mean": 806479.3142016254,
+        "sd": 50004.10747633368,
+        "minimum": 771121.0707179289,
+        "maximum": 841837.5576853219
+      }
+    },
+    "spark-1": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 48.150999999999996,
+        "sd": 6.1607700817349125,
+        "minimum": 42.979,
+        "maximum": 54.967
+      },
+      "throughput": {
+        "mean": 59054.373589924566,
+        "sd": 7248.627980084793,
+        "minimum": 51190.859970527774,
+        "maximum": 65469.36876148817
+      }
+    },
+    "spark-6": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 66.663,
+        "sd": 4.609540866507208,
+        "minimum": 62.801,
+        "maximum": 71.766
+      },
+      "throughput": {
+        "mean": 251315.0314830289,
+        "sd": 16962.84244962941,
+        "minimum": 232719.003427807,
+        "maximum": 265940.2238817853
+      }
+    },
+    "spark-12": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 100.10466666666666,
+        "sd": 10.338646929522904,
+        "minimum": 93.011,
+        "maximum": 111.967
+      },
+      "throughput": {
+        "mean": 333200.86638329807,
+        "sd": 32599.6680683192,
+        "minimum": 295893.61151053436,
+        "maximum": 356197.8690692499
+      }
+    },
+    "spark-24": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 155.168,
+        "sd": 6.477422018056259,
+        "minimum": 147.862,
+        "maximum": 160.208
+      },
+      "throughput": {
+        "mean": 428117.34281638724,
+        "sd": 18227.588096200405,
+        "minimum": 414157.89473684214,
+        "maximum": 448738.74288187636
+      }
+    },
+    "spark-36": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 204.048,
+        "sd": 7.67650317527454,
+        "minimum": 197.623,
+        "maximum": 212.549
+      },
+      "throughput": {
+        "mean": 487994.96909196215,
+        "sd": 18110.278200315366,
+        "minimum": 468041.3833986516,
+        "maximum": 503391.4473517759
+      }
+    }
+  },
+  "setup_interruptions": [
+    {
+      "before_index": 19,
+      "error": "Control process interrupted before driver launch"
+    },
+    {
+      "before_index": 26,
+      "error": "MinIO or the three workers did not become ready within 120 checks before driver launch"
+    }
+  ],
+  "ols_seconds_per_million_raw_rows": {
+    "pandas": 1.2380183555302322,
+    "spark": 1.64131655474376
+  }
+}

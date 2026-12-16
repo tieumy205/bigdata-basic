@@ -1,0 +1,7 @@
+{
+  "pdf": "Báo cáo giữa kỳ: file PDF theo cấu trúc Mục 6.",
+  "code": "Mã nguồn và cấu hình: repository hoặc file nén, có README hướng dẫn cài đặt và chạy.",
+  "data": "Dữ liệu: đường dẫn nguồn dữ liệu, dữ liệu mẫu hoặc script sinh dữ liệu; không bắt buộc nộp toàn bộ dữ liệu lớn nếu dung lượng quá lớn.",
+  "demo": "Minh chứng demo: ảnh chụp, log, dashboard, kết quả API hoặc video ngắn nếu cần để chứng minh hệ thống đã chạy.",
+  "contributions": "Bảng phân công và đóng góp của từng thành viên."
+}

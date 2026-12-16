@@ -1,0 +1,37 @@
+\subsection{Độ nhạy của số đợt trên 72 tháng}
+Từ bảng giờ 2020-2025, sắp xếp PM2.5 theo giờ UTC của từng ô. Với mỗi ngưỡng, đếm độ dài các chuỗi liên tiếp thỏa điều kiện. Giờ thiếu ngắt chuỗi. Bảng~\ref{tab:episode-sensitivity} ghi số chuỗi đạt độ dài tối thiểu, kể cả các chuỗi qua ranh giới tháng hoặc năm. Tại cấu hình tham chiếu, số đợt đếm độc lập khớp với 78.584 dòng trong bảng đợt của Spark.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Số đợt theo ô khi thay đổi ngưỡng và thời lượng, 2020-2025}
+  \label{tab:episode-sensitivity}
+  \ReportTableStyle
+  \begin{tabular}{|r|r|r|r|}
+    \hline
+    Ngưỡng (µg/m³) & Tối thiểu 6 giờ & Tối thiểu 12 giờ & Tối thiểu 24 giờ \\ \hline
+    50 & 216.572 & 126.028 & 42.664 \\ \hline
+    75 & 166.534 & 98.999 & 34.024 \\ \hline
+    100 & 131.283 & 78.584 & 23.960 \\ \hline
+    150 & 70.458 & 36.244 & 7.717 \\ \hline
+  \end{tabular}
+\end{table}
+
+Bảng~\ref{tab:sensitivity-regions} dùng số đợt của từng cấu hình làm mẫu số. Các cột ghi ngưỡng PM2.5 (µg/m³) và thời lượng tối thiểu (giờ). Ba vùng đầu được cộng từ số đợt gốc trước khi làm tròn.
+\begin{table}[htbp]
+  \centering
+  \caption{Tỷ lệ đợt theo vùng và cấu hình ngưỡng (2020-2025, \%)}
+  \label{tab:sensitivity-regions}
+  \footnotesize
+  \ReportTableStyle
+  \begin{tabularx}{\linewidth}{|Y|r|r|r|r|}
+    \hline
+    \textbf{Vùng} & \textbf{50 / 6} & \textbf{75 / 12} & \textbf{100 / 12} & \textbf{150 / 24} \\ \hline
+    Đồng bằng sông Hồng & 9,49 & 15,62 & 17,75 & 14,62 \\ \hline
+    Trung du và miền núi phía Bắc & 45,14 & 55,74 & 57,23 & 62,14 \\ \hline
+    Bắc Trung Bộ và Duyên hải miền Trung & 25,76 & 26,53 & 24,68 & 23,25 \\ \hline
+    Đông Nam Bộ & 7,28 & 0,53 & 0,10 & 0,00 \\ \hline
+    Đồng bằng sông Cửu Long & 7,43 & 0,98 & 0,12 & 0,00 \\ \hline
+    Tây Nguyên & 4,91 & 0,59 & 0,12 & 0,00 \\ \hline
+    Tổng ba vùng đầu & 80,38 & 97,89 & 99,65 & 100,00 \\ \hline
+  \end{tabularx}
+\end{table}

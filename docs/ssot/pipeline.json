@@ -1,0 +1,32 @@
+{
+  "figure": "../assets/pipeline-big-data.png",
+  "caption": "Hình 1. Pipeline tổng quát của đồ án Big Data",
+  "sources": {
+    "giai_doan": "Sources",
+    "vai_tro": "Nguồn phát sinh dữ liệu: cơ sở dữ liệu, hệ thống web/app, tệp log, cảm biến/IoT, API, dữ liệu đám mây, tệp CSV/JSON/Parquet, v.v."
+  },
+  "ingestion": {
+    "giai_doan": "Ingestion",
+    "vai_tro": "Thu thập và đưa dữ liệu vào hệ thống theo lô (batch) hoặc theo luồng (streaming)."
+  },
+  "storage": {
+    "giai_doan": "Storage",
+    "vai_tro": "Tổ chức lưu trữ dữ liệu có khả năng mở rộng, có thể dưới dạng Data Lake, hệ thống tệp phân tán hoặc cơ sở dữ liệu phân tán/NoSQL."
+  },
+  "processing": {
+    "giai_doan": "Processing",
+    "vai_tro": "Làm sạch, chuẩn hóa, chuyển đổi, kết hợp, tổng hợp hoặc tính toán dữ liệu ở quy mô lớn."
+  },
+  "analytics": {
+    "giai_doan": "Analytics",
+    "vai_tro": "Khai phá và phân tích dữ liệu: truy vấn, thống kê, clustering, classification, graph analytics hoặc các kỹ thuật phù hợp."
+  },
+  "presentation": {
+    "giai_doan": "Presentation",
+    "vai_tro": "Trực quan hóa và cung cấp kết quả dưới dạng dashboard, báo cáo, biểu đồ hoặc API phục vụ người dùng nghiệp vụ."
+  },
+  "action": {
+    "giai_doan": "Decision / Action",
+    "vai_tro": "Chuyển insight/KPI thành quyết định hoặc hành động như cảnh báo, khuyến nghị, kích hoạt API, gửi thông báo hoặc điều chỉnh nghiệp vụ."
+  }
+}

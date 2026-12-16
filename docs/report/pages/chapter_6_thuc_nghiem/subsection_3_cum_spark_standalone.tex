@@ -1,0 +1,53 @@
+\FloatBarrier
+\section{Thí nghiệm cụm Spark nhiều worker giả lập bằng container}
+\label{sec:standalone}
+Cụm Spark Standalone giả lập trên một máy sử dụng Docker Compose. Master cấp tài nguyên cho ứng dụng. Driver ở chế độ client lập lịch các task trên executor của từng worker. Mỗi worker có một lõi Spark, hạn mức CPU một lõi và hạn mức bộ nhớ 2.432~MiB. Tất cả container trong lượt đo có tổng hạn mức tối đa 10.880~MiB trên máy bốn lõi vật lý. Driver và worker dùng chung image Python~3.12, Java~21 và Spark~4.3.0.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,node distance=8mm and 12mm,box/.style={draw,rounded corners,align=center,inner sep=4pt},flow/.style={->,>=stealth}]
+\node[box] (master) {Master};
+\node[box,right=of master] (driver) {Driver client};
+\node[box,right=of driver] (history) {Event log / History Server};
+\node[box,below=of master] (one) {Worker 1\\Executor};
+\node[box,below=of driver] (two) {Worker 2\\Executor};
+\node[box,below=of history] (three) {Worker 3\\Executor};
+\node[box,below=of two] (minio) {MinIO: \textrm{raw} / \textrm{clean-cluster}};
+\draw[flow] (driver) -- (master);
+\draw[flow] (driver) -- (history);
+\draw[<->,>=stealth] (one) -- (two);
+\draw[<->,>=stealth] (two) -- (three);
+\draw[flow] (driver) -- (two);
+\draw[<->,>=stealth] (minio) -- (two);
+\draw[<->,>=stealth] (minio.west) -| (one.south);
+\draw[<->,>=stealth] (minio.east) -| (three.south);
+\end{tikzpicture}
+\caption{Cụm Spark Standalone ba worker (2023-2025)}
+\end{figure}
+
+Tải chính gồm 36 tháng từ 01/2023 đến 12/2025. Worker đọc các đối tượng DODS và HDF5 trên MinIO qua fsspec/PyArrow. Spark dùng S3A để đọc mặt nạ và lưu các bảng kết quả ở prefix riêng cho từng lượt. Giao thức đo dùng 16 phân vùng shuffle, bật AQE và chạy lần lượt theo thứ tự 1-2-3, 2-3-1, 3-1-2 worker. Thời gian bắt đầu sau khi tạo SparkSession và bao gồm kiểm toán cuối job. Mỗi lượt đối chiếu số dòng, số đợt và nồng độ trung bình chưa làm tròn với Parquet local của cùng kỳ (dung sai tuyệt đối \(10^{-10}\)~µg/m³).
+
+\begin{table}[htbp]
+\centering
+\caption{Thời gian theo số worker (2023-2025, giây)}
+\label{tab:standalone}
+\footnotesize
+\ReportTableStyle
+\begin{tabular}{|r|r|r|r|r|r|r|}
+\hline
+Worker & Khởi tạo & Đọc-lọc-ghép-ghi & Đợt & Kiểm toán & Tổng TB $\pm$ SD & Min-max \\ \hline
+1 & 10,6 & 251,7 & 51,0 & 49,3 & 362,6 $\pm$ 7,6 & 356,2-371,0 \\ \hline
+2 & 13,1 & 203,0 & 47,0 & 33,6 & 296,7 $\pm$ 21,1 & 274,0-315,8 \\ \hline
+3 & 10,9 & 171,5 & 30,4 & 30,5 & 243,4 $\pm$ 3,5 & 239,4-245,6 \\ \hline
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:standalone} tổng hợp thời gian từng chặng. Mỗi cấu hình chạy ba lượt. Cả chín lượt đều thu được 11.915.712 dòng và 38.990 đợt. PM2.5 trung bình của Parquet local là 45,97608832239702~µg/m³. Sai số tuyệt đối lớn nhất trên cụm là \(0\)~µg/m³. Lượt ba worker (app-20261214065841-0003) trong Hình~\ref{fig:standalone-ui} phân bổ 116, 153 và 202 task thành công cho ba executor ở ba địa chỉ IP và đọc từ xa 2.019,4~MiB qua shuffle. Lượt này ghi 523,9~MiB spill xuống đĩa. Ba worker có thời gian trung bình thấp nhất trong phép đo này. Mỗi worker bổ sung vừa thêm một lõi Spark vừa tăng tổng bộ nhớ dành cho executor, nên chênh lệch thời gian bao gồm cả hai thay đổi. Các container vẫn chia sẻ CPU, RAM và đường vào/ra của cùng một máy.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.94\linewidth]{assets/standalone-36m-executors.png}\\[2pt]
+\includegraphics[width=0.94\linewidth]{assets/standalone-36m-stages.png}
+\caption{Executors và Stages của cụm ba worker (2023-2025)}
+\label{fig:standalone-ui}
+\end{figure}

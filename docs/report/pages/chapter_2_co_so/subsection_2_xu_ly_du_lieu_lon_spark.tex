@@ -1,0 +1,17 @@
+\section{Nền tảng xử lý dữ liệu lớn với Apache Spark và Apache Arrow}
+\subsection{Đặc trưng dữ liệu lớn trong bài toán xử lý lưới}
+Bài toán có hai đặc trưng trực tiếp chi phối thiết kế là đa dạng định dạng và chất lượng khóa ghép. Khối lượng đầu vào ở mức trung bình trong bối cảnh máy đo. Cả Pandas đơn luồng và Spark local đã hoàn tất tải 72 tháng trên một máy khi không áp trần RAM. Phụ lục~\ref{sec:extra-benchmarks} đối chiếu các lượt Pandas và Spark để xác định cách mỗi hệ thống xử lý tải và trần bộ nhớ đã thử.
+\begin{itemize}
+  \item \textbf{Volume (Khối lượng):} Dữ liệu 72 tháng gồm 198.963.456 bản ghi đầu vào thô, chiếm 1.746,3~MiB trên đĩa. Dung lượng tệp lưu trữ và bộ nhớ khi giải mã là hai đại lượng được đối chiếu riêng trong phép đo.
+  \item \textbf{Variety (Đa dạng định dạng).} GEOS-CF trả dữ liệu nhị phân XDR qua OPeNDAP DAP2 \parencite{opendap}. Tệp ERA5 lấy từ kho NSF NCAR \parencite{nsf_ncar_era5} dùng định dạng HDF5. Đồ án dựng mặt nạ CSV từ các đa giác hành chính của geoBoundaries \parencite{runfola2020}.
+  \item \textbf{Veracity (chất lượng không gian-thời gian):} Hai nguồn lệch mốc \textrm{:30Z}/\textrm{:00Z} và có chiều trục vĩ độ ngược nhau. Khung chữ nhật chứa 76,0\% ô ngoài mặt nạ đất liền Việt Nam. Kiểm toán toàn kỳ ghi nhận 0 giá trị PM2.5 thiếu/\textrm{NaN}, âm hoặc sentinel trong đầu vào thô. Hai mốc GEOS-CF rơi vào tháng khác với thư mục lưu tệp. Khi gom theo giờ UTC thực tế, 906 ô-giờ thiếu PM2.5 và độ phủ PM2.5 đạt 99,996\%. Cơ chế vô hiệu hóa giá trị sai và bảo toàn giờ thiếu được kiểm trên mẫu giả lập 8 giờ.
+\end{itemize}
+
+\subsection{Apache Spark, Apache Arrow, Broadcast Join và Parquet}
+\textbf{Apache Spark} là động cơ xử lý phân tán trên bộ nhớ, cho phép biểu diễn toàn bộ quy trình biến đổi theo lô dưới dạng đồ thị tác vụ có hướng không chu trình (DAG) và tối ưu hóa tự động qua bộ tối ưu Catalyst cùng sinh mã toàn chặng (\textit{Whole-Stage Code Generation}) của Spark SQL \parencite{zaharia2016, armbrust2015}. Trong đồ án này, bốn cơ chế cốt lõi của hệ sinh thái Spark được vận dụng trực tiếp:
+\begin{enumerate}
+  \item \textbf{Đọc phân tán vector hóa qua \textrm{mapInArrow}:} Dữ liệu \textrm{.dods} và \textrm{.h5} được giải mã thành mảng NumPy rồi đóng gói thành \textrm{RecordBatch} cột Apache Arrow \parencite{arrow}. Truyền theo lô giữa Python và JVM giúp giảm chi phí tuần tự hóa từng bản ghi.
+  \item \textbf{Cắt lưới Tầng~2 bằng \textit{Broadcast Join}:} Mặt nạ giữ lại 453 tâm ô nằm trong đa giác hành chính. Việc phát quảng bá (\textrm{F.broadcast}) bảng nhỏ này tới mọi phân vùng thực thi cho phép lọc các ô ngoài mặt nạ trước bước tổng hợp theo khóa và ghép nối. Các byte shuffle được ghi riêng trong event log.
+  \item \textbf{Phát hiện đợt ô nhiễm bằng \textit{Spark Window Functions}:} Thuật toán nhận diện chuỗi liên tiếp (\textit{islands-and-gaps}) dùng các hàm cửa sổ \textrm{lag}, \textrm{lead} và tổng tích lũy theo phân vùng \textrm{grid\_id} sắp xếp theo \textrm{hour\_utc}, cho phép xử lý song song độc lập từng ô lưới trên toàn quốc.
+  \item \textbf{Lưu trữ dạng cột Apache Parquet phân vùng:} Bảng kết quả 23,83 triệu dòng được lưu ở định dạng Parquet phân vùng theo cặp \textrm{year/month}, với nén theo cột. Truy vấn hạ nguồn có thể bỏ qua phân vùng khi lọc theo năm hoặc tháng. Đồ án chưa đo mức giảm dữ liệu đọc do cắt tỉa phân vùng.
+\end{enumerate}

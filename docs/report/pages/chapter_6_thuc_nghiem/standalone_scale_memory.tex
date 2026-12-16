@@ -1,0 +1,44 @@
+\FloatBarrier
+\subsection{Hai công cụ cùng đọc và ghi qua MinIO}
+\label{sec:sm-minio}
+Thí nghiệm S dùng năm kỳ dài 1, 6, 12, 24 và 36 tháng, cùng kết thúc vào tháng 12/2025. Pandas dùng một lõi và 8~GiB. Spark dùng ba worker một lõi, tổng hạn mức của driver và worker là 8,75~GiB. Mỗi cấu hình chạy ba lần. Các lượt chạy tuần tự trên máy bốn lõi vật lý, RAM 15,4~GiB. Đồng hồ bắt đầu khi khởi tạo bộ đọc và dừng sau khi ghi bảng giờ và bảng đợt. Spark thực hiện kiểm toán sau mốc này; Pandas không có chặng kiểm toán. Qua mỗi lượt hoàn tất, số dòng, số đợt và PM2.5 trung bình được đối chiếu với Parquet local đúng kỳ, với dung sai tuyệt đối \(10^{-10}\)~µg/m³.
+
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Thời gian và thông lượng qua MinIO (1-36 tháng đến 12/2025)}
+\label{tab:scale-minio}
+\begin{tabular}{|r|r|l|l|r|r|}\hline
+ & & \multicolumn{2}{c|}{Giây: TB $\pm$ SD [min-max]} & \multicolumn{2}{c|}{Nghìn dòng/s}\\ \hline
+Tháng & Triệu dòng thô & Pandas & Spark & Pandas & Spark \\ \hline
+1 & 2,8 & 3,7 $\pm$ 0,2\;[3,5-3,8] & 48,2 $\pm$ 6,2\;[43,0-55,0] & 768,3 & 59,1 \\ \hline
+6 & 16,7 & 20,1 $\pm$ 0,7\;[19,3-20,7] & 66,7 $\pm$ 4,6\;[62,8-71,8] & 833,6 & 251,3 \\ \hline
+12 & 33,1 & 41,0 $\pm$ 3,5\;[38,5-43,5] & 100,1 $\pm$ 10,3\;[93,0-112,0] & 811,2 & 333,2 \\ \hline
+24 & 66,4 & 80,8 $\pm$ 0,5\;[80,5-81,2] & 155,2 $\pm$ 6,5\;[147,9-160,2] & 820,7 & 428,1 \\ \hline
+36 & 99,5 & 123,6 $\pm$ 7,7\;[118,2-129,0] & 204,0 $\pm$ 7,7\;[197,6-212,5] & 806,5 & 488,0 \\ \hline
+\end{tabular}\end{table}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}\begin{axis}[width=.76\linewidth,height=4.4cm,xlabel={Triệu dòng thô (PM2.5 và thời tiết)},ylabel={Thời gian (s)},xmin=0,ymin=0,grid=major,legend pos=north west,legend columns=2,font=\footnotesize]
+\addplot+[thick,mark=*,color=teal!80!black] coordinates {(2.8138,3.668) (16.7013,20.052) (33.1303,40.992) (66.3514,80.845) (99.4817,123.591)};\addlegendentry{Pandas}
+\addplot+[thick,mark=square*,color=orange!80!black] coordinates {(2.8138,48.151) (16.7013,66.663) (33.1303,100.105) (66.3514,155.168) (99.4817,204.048)};\addlegendentry{Spark}
+\end{axis}\end{tikzpicture}
+\caption{Thời gian xử lý theo tải qua MinIO (1-36 tháng đến 12/2025)}
+\end{figure}
+
+Bảng~\ref{tab:scale-minio} tính trung bình và SD mẫu trên các lượt hoàn tất. Pandas gặp SIGSEGV ở lượt 13, 16 và 17, nên mỗi mức 12, 24 và 36 tháng có hai số đo hợp lệ. Trên các lượt hoàn tất ở năm mức tải, độ dốc hồi quy thời gian theo triệu dòng thô là 1,238~s với Pandas và 1,641~s với Spark. Thông lượng lấy trung bình các tỷ số dòng thô/thời gian từng lượt. Chi phí kiểm toán Spark được ghi riêng trong JSON.
+\begin{table}[htbp]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Kết quả theo trần bộ nhớ trên MinIO (2023-2025)}
+\label{tab:memory-minio}
+\begin{tabular}{|r|l|l|}\hline
+Trần (GiB) & Pandas: trạng thái hoặc giây & Spark: trạng thái hoặc giây \\ \hline
+2 & \colorbox{red!18}{OOM cgroup 3/3} & \colorbox{orange!18}{Từ chối khởi tạo 3/3} \\ \hline
+3 & \colorbox{green!18}{128,8 $\pm$ 3,7\;[126,4-133,1]} 3/3 & \colorbox{orange!18}{Từ chối khởi tạo 3/3} \\ \hline
+4 & \colorbox{green!18}{135,3 $\pm$ 5,2\;[131,6-138,9]} 2/3 & \colorbox{red!18}{OOM cgroup 3/3} \\ \hline
+6 & \colorbox{green!18}{133,1 $\pm$ 6,9\;[128,2-138,0]} 2/3 & \colorbox{green!18}{384,9 $\pm$ 94,0\;[330,1-493,4]} 3/3 \\ \hline
+\end{tabular}\end{table}
+\par Ở Bảng~\ref{tab:memory-minio}, màu xanh ghi thời gian của các lượt hoàn tất (giây, TB $\pm$ SD mẫu [min-max]), đỏ chỉ OOM và cam chỉ lỗi khởi tạo. Tỷ lệ bên cạnh là số lượt có trạng thái tương ứng. Thí nghiệm M áp trần cho container Pandas hoặc tổng driver và ba worker Spark. MinIO và master nằm ngoài trần. Hạn mức driver và mỗi worker giữ tỷ lệ xấp xỉ 1.664/2.432.
+
+Ở 2 và 3~GiB, heap driver 235 và 352~MiB thấp hơn mức tối thiểu 450~MiB. Ở 4~GiB, cgroup dừng tiến trình worker khi Spark tính biên thời gian. Ở 6~GiB, Spark hoàn tất cả ba lượt dù cgroup ghi nhận lần lượt 5, 6 và 9 lần dừng tiến trình vì thiếu bộ nhớ.
+
+Pandas bị OOM khi xử lý đợt ở 2~GiB. Ở 4~GiB, một lượt gặp SIGSEGV khi chuyển cột để ghi Parquet. Ở 6~GiB, một lượt gặp lỗi đọc HDF5, hai lượt còn lại hoàn tất. Bốn lỗi SIGSEGV và một lỗi HDF5 ở S và M có bộ đếm OOM bằng 0. Log chưa đủ để xác định nguyên nhân gốc. Không có trần nào mà cả ba lượt Pandas đều thất bại trong khi Spark hoàn tất.
+
+\paragraph{Thử dừng một worker (F).}
+Với tải 01/2023-12/2025 và cấu hình Spark của S, cả ba lượt đều hoàn tất khi dừng worker thứ ba sau 60,1~giây trong stage 20, lúc tính biên thời gian để ghép. Thời gian trước kiểm toán là \(246{,}5\pm14{,}2\)~giây (236,7-262,8). Ba lượt cấu hình ba worker không dừng trong Bảng~\ref{tab:standalone} có trung bình 212,9~giây trước kiểm toán. Chênh lệch giữa hai loạt là 33,6~giây (15,8\%, \(n=3\) mỗi loạt). Đây là so sánh mô tả giữa hai loạt đo riêng. Event log ghi lần lượt 8, 18 và 20 lần chạy lại cùng phân vùng trong một stage. Trong 57 lượt chính thức của S, M và F, cả 40 lượt hoàn tất đều khớp ba chỉ tiêu đối chiếu. Sai lệch PM2.5 trung bình lớn nhất bằng 0 ở độ chính xác đã lưu.

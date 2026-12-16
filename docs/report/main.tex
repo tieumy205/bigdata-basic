@@ -1,0 +1,22 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,fontsize=13pt,oneside,open=any,DIV=calc,bibliography=totoc]{scrreprt}
+\input{config/packages}
+\input{config/customize}
+\input{config/fonts}
+\input{config/layout}
+\input{components/tables}
+\input{components/code}
+
+\begin{document}
+\special{pdf:minorversion 7}
+\hypersetup{pageanchor=false}
+\input{pages/bia}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\input{pages/tom_tat}
+\input{pages/muc_luc}
+\clearpage
+\input{pages/body}
+\input{pages/chapter_0_tai_lieu_tham_khao}
+\input{pages/chapter_0_phu_luc}
+\end{document}

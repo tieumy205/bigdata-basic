@@ -1,0 +1,39 @@
+{
+  "domains": "Sinh viên có thể chọn dữ liệu thương mại điện tử, giao thông, IoT/cảm biến, mạng xã hội, log hệ thống, giáo dục, tài chính mô phỏng, dữ liệu công khai hoặc một lĩnh vực phù hợp khác. Điểm quan trọng là bài toán phải thể hiện rõ lý do cần kiến trúc Big Data, không chỉ là phân tích một tệp nhỏ bằng Python/Pandas.",
+  "sources_ingestion": {
+    "quy_trinh": "Sources → Ingestion",
+    "bai_toan_goi_y": "Thu thập dữ liệu hành vi người dùng và giao dịch từ website/app theo thời gian thực.",
+    "cong_nghe_goi_y": "Python Producer, Apache Kafka, REST API",
+    "san_pham_toi_thieu": "Producer/API sinh hoặc thu thập dữ liệu; topic/queue nhận dữ liệu; log chứng minh tốc độ và tính liên tục."
+  },
+  "ingestion_storage": {
+    "quy_trinh": "Ingestion → Storage",
+    "bai_toan_goi_y": "Nhận dữ liệu từ hệ thống ingestion và tổ chức lưu trữ vào Data Lake.",
+    "cong_nghe_goi_y": "Kafka Connect, HDFS, MinIO/S3, Parquet, Delta Lake",
+    "san_pham_toi_thieu": "Dữ liệu được phân vùng/lưu đúng schema; mô tả partition; truy xuất được dữ liệu đã lưu."
+  },
+  "storage_processing": {
+    "quy_trinh": "Storage → Processing",
+    "bai_toan_goi_y": "Làm sạch, chuẩn hóa, kết hợp và tổng hợp dữ liệu lớn.",
+    "cong_nghe_goi_y": "Apache Spark, PySpark, Spark SQL",
+    "san_pham_toi_thieu": "Job xử lý phân tán; dữ liệu trước/sau xử lý; thống kê chất lượng và thời gian xử lý."
+  },
+  "processing_analytics": {
+    "quy_trinh": "Processing → Analytics",
+    "bai_toan_goi_y": "Phân tích doanh thu, hành vi khách hàng, hiệu quả sản phẩm hoặc dữ liệu lĩnh vực khác.",
+    "cong_nghe_goi_y": "Spark SQL, PySpark, Python",
+    "san_pham_toi_thieu": "Bộ truy vấn/KPI hoặc mô hình phân tích; kết quả có số liệu và diễn giải."
+  },
+  "analytics_presentation": {
+    "quy_trinh": "Analytics → Presentation",
+    "bai_toan_goi_y": "Trình bày kết quả phân tích để người dùng nghiệp vụ theo dõi và khai thác.",
+    "cong_nghe_goi_y": "Power BI, Tableau, Apache Superset, Grafana",
+    "san_pham_toi_thieu": "Dashboard/báo cáo có KPI, bộ lọc, biểu đồ và nguồn dữ liệu rõ ràng."
+  },
+  "presentation_action": {
+    "quy_trinh": "Presentation → Decision / Action",
+    "bai_toan_goi_y": "Dựa trên dashboard/KPI để đưa ra quyết định và kích hoạt hành động.",
+    "cong_nghe_goi_y": "Python Rule Engine, FastAPI, Webhook, Email/Telegram API",
+    "san_pham_toi_thieu": "Luật hoặc API ra quyết định; demo một hoặc nhiều hành động được kích hoạt từ dữ liệu/KPI."
+  }
+}

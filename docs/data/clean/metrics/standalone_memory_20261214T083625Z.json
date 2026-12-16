@@ -1,0 +1,3370 @@
+{
+  "id": "20261214T083625Z",
+  "experiment": "memory",
+  "order": [
+    [
+      "pandas",
+      2
+    ],
+    [
+      "spark",
+      2
+    ],
+    [
+      "spark",
+      3
+    ],
+    [
+      "pandas",
+      3
+    ],
+    [
+      "pandas",
+      4
+    ],
+    [
+      "spark",
+      4
+    ],
+    [
+      "spark",
+      6
+    ],
+    [
+      "pandas",
+      6
+    ],
+    [
+      "spark",
+      3
+    ],
+    [
+      "pandas",
+      3
+    ],
+    [
+      "pandas",
+      4
+    ],
+    [
+      "spark",
+      4
+    ],
+    [
+      "spark",
+      6
+    ],
+    [
+      "pandas",
+      6
+    ],
+    [
+      "pandas",
+      2
+    ],
+    [
+      "spark",
+      2
+    ],
+    [
+      "pandas",
+      4
+    ],
+    [
+      "spark",
+      4
+    ],
+    [
+      "spark",
+      6
+    ],
+    [
+      "pandas",
+      6
+    ],
+    [
+      "pandas",
+      2
+    ],
+    [
+      "spark",
+      2
+    ],
+    [
+      "spark",
+      3
+    ],
+    [
+      "pandas",
+      3
+    ]
+  ],
+  "local_reference": {
+    "36": {
+      "rows": 11915712,
+      "episodes": 38990,
+      "pm25_mean": 45.97608832239702
+    }
+  },
+  "runs": [
+    {
+      "index": 1,
+      "engine": "pandas",
+      "level": 2,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 2048,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 676163584,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2147483648,
+          "oom_kill": 1
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "94d6a50101b6e2df94ca41c723594a47db035b8084ae848abdce8fccda6dd3d2",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "64aa12caa693f2690fd87f7019199bed758a0d232c7099c0dff301725a186636",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2147483648,
+          "memswap_limit_bytes": 2147483648
+        }
+      },
+      "status": "cgroup_oom",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-1.log",
+      "returncode": 137,
+      "wall_s": 135.32567875399945,
+      "peak_rss_kib": 2147440,
+      "error": "decode 2023-01\ndecode 2023-02\ndecode 2023-03\ndecode 2023-04\ndecode 2023-05\ndecode 2023-06\ndecode 2023-07\ndecode 2023-08\ndecode 2023-09\ndecode 2023-10\ndecode 2023-11\ndecode 2023-12\ndecode 2024-01\ndecode 2024-02\ndecode 2024-03\ndecode 2024-04\ndecode 2024-05\ndecode 2024-06\ndecode 2024-07\ndecode 2024-08\ndecode 2024-09\ndecode 2024-10\ndecode 2024-11\ndecode 2024-12\ndecode 2025-01\ndecode 2025-02\ndecode 2025-03\ndecode 2025-04\ndecode 2025-05\ndecode 2025-06\ndecode 2025-07\ndecode 2025-08\ndecode 2025-09\ndecode 2025-10\ndecode 2025-11\ndecode 2025-12\nreload hourly for episode detection\nsort hourly and detect/grid-aggregate episodes\nPROCESS_RSS_KIB=2147440\n",
+      "failure_stage": "sort hourly and detect/grid-aggregate episodes"
+    },
+    {
+      "index": 2,
+      "engine": "spark",
+      "level": 2,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "driver_heap_mib": 235,
+        "executor_heap_mib": 262,
+        "worker_advertised_mib": 321,
+        "compute_limit_mib": 2048,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 108695552,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 417816576,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 264359936,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 268685312,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 265322496,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 401608704,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "59cc0c70882a27f82437ea9469738f7413ed8fb7fbb46d9aaf5a56d64c9519e6",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "e7efcf3754027663f8093b8978139cb6cb7aede5b041d09bee9859fc21000df5",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "88a36f34acb84e9d1b6dac1838d97133424ce2b800b07d0bb4b46ac4cee99977",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-worker-2": {
+          "id": "ea28d7e6b64c572a2d726a02cb77085351c7e5db9c0b6259a8d82a5d6ea87688",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-worker-3": {
+          "id": "daf907560e6f80c15207cc65c1430622325d05b096b1e24efcc1d858535e79f3",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-submit": {
+          "id": "d34f97c7f285d0a33486aabc4bc8c1fa726f2348052b1ca19a7830be75e63dfd",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 401604608,
+          "memswap_limit_bytes": 401604608
+        }
+      },
+      "status": "startup_rejected",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-2.log",
+      "returncode": 1,
+      "wall_s": 4.005814580001243,
+      "execution": {},
+      "worker_errors": [],
+      "error": "java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 08:38:56 INFO SparkContext: SparkContext is stopping with exitCode 0 from JavaSparkContext at <unknown>:0.\n26/12/14 08:38:56 INFO SparkContext: Unable to report driver heartbeat metrics when stopping spark context\njava.lang.NullPointerException: Cannot invoke \"org.apache.spark.Heartbeater.doReportHeartbeat()\" because the return value of \"org.apache.spark.SparkContext._heartbeater()\" is null\n\tat org.apache.spark.SparkContext.postApplicationEnd(SparkContext.scala:2951)\n\tat org.apache.spark.SparkContext.$anonfun$stop$3(SparkContext.scala:2343)\n\tat org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2343)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2311)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:743)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 08:38:56 INFO SparkUI: Stopped Spark web UI at http://spark-submit:4040\n26/12/14 08:38:56 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n26/12/14 08:38:56 INFO StreamingShuffleOutputTrackerMasterEndpoint: StreamingShuffleOutputTrackerMasterEndpoint stopped!\n26/12/14 08:38:56 INFO BlockManager: BlockManager stopped\n26/12/14 08:38:56 INFO BlockManagerMaster: BlockManagerMaster stopped\n26/12/14 08:38:56 WARN MetricsSystem: Stopping a MetricsSystem that is not running\n26/12/14 08:38:56 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n26/12/14 08:38:56 INFO SparkContext: Successfully stopped SparkContext (Uptime: 1050 ms)\nTraceback (most recent call last):\n  File \"/app/submit.py\", line 4, in <module>\n    main()\n  File \"/app/src/pm25_pipeline/cli.py\", line 185, in main\n    metrics = run_pipeline(cfg)\n              ^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 50, in run_pipeline\n    spark = create_spark_session(cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 40, in create_spark_session\n    .getOrCreate()\n     ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/session.py\", line 578, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 541, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 206, in __init__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 299, in _do_init\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 447, in _initialize_context\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py\", line 1627, in __call__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py\", line 327, in get_return_value\npy4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.\n: org.apache.spark.SparkIllegalArgumentException: [INVALID_DRIVER_MEMORY.SYSTEM_MEMORY] Insufficient driver memory: System memory 239271936 must be at least 471859200.\nPlease increase heap size using the --driver-memory option or \"spark.driver.memory\" in Spark configuration. SQLSTATE: F0000\n\tat org.apache.spark.memory.UnifiedMemoryManager$.getMaxMemory(UnifiedMemoryManager.scala:478)\n\tat org.apache.spark.memory.UnifiedMemoryManager$.apply(UnifiedMemoryManager.scala:454)\n\tat org.apache.spark.SparkEnv.initializeMemoryManager(SparkEnv.scala:504)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:600)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=303632\n",
+      "failure_stage": "startup"
+    },
+    {
+      "index": 3,
+      "engine": "spark",
+      "level": 3,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "driver_heap_mib": 352,
+        "executor_heap_mib": 394,
+        "worker_advertised_mib": 482,
+        "compute_limit_mib": 3072,
+        "workers": 3,
+        "executor_cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 63250432,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 279035904,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 264929280,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 265809920,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 264601600,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 418578432,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "37950424b94b64e11ce1a4371344605e9df3a53e28938d270715cd2ded71f720",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "67c87fc2ec743551b551d1fde09bf6743c0c6df047e2406f05d7fa1c4844f98d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "94e205d1c96e7a478005d3b5e321e59af6b989fc65d5f3a3b5e21c5fbd38da08",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-worker-2": {
+          "id": "e29efddd2302a218c54639e559d26430cb1819b574aae41f92644913bc2e6e93",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-worker-3": {
+          "id": "a81ee6b4669d7167219ffc57266b02c1df25b95499271883f33145e78458e60d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-submit": {
+          "id": "6759ca1dd18236a35ea59c91817b21b03d67a7144454ef66c5f7e191bcf99763",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 600834048,
+          "memswap_limit_bytes": 600834048
+        }
+      },
+      "status": "startup_rejected",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-3.log",
+      "returncode": 1,
+      "wall_s": 4.005690130001312,
+      "execution": {},
+      "worker_errors": [],
+      "error": "java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 08:39:11 INFO SparkContext: SparkContext is stopping with exitCode 0 from JavaSparkContext at <unknown>:0.\n26/12/14 08:39:11 INFO SparkContext: Unable to report driver heartbeat metrics when stopping spark context\njava.lang.NullPointerException: Cannot invoke \"org.apache.spark.Heartbeater.doReportHeartbeat()\" because the return value of \"org.apache.spark.SparkContext._heartbeater()\" is null\n\tat org.apache.spark.SparkContext.postApplicationEnd(SparkContext.scala:2951)\n\tat org.apache.spark.SparkContext.$anonfun$stop$3(SparkContext.scala:2343)\n\tat org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2343)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2311)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:743)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 08:39:11 INFO SparkUI: Stopped Spark web UI at http://spark-submit:4040\n26/12/14 08:39:12 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n26/12/14 08:39:12 INFO StreamingShuffleOutputTrackerMasterEndpoint: StreamingShuffleOutputTrackerMasterEndpoint stopped!\n26/12/14 08:39:12 INFO BlockManager: BlockManager stopped\n26/12/14 08:39:12 INFO BlockManagerMaster: BlockManagerMaster stopped\n26/12/14 08:39:12 WARN MetricsSystem: Stopping a MetricsSystem that is not running\n26/12/14 08:39:12 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n26/12/14 08:39:12 INFO SparkContext: Successfully stopped SparkContext (Uptime: 1036 ms)\nTraceback (most recent call last):\n  File \"/app/submit.py\", line 4, in <module>\n    main()\n  File \"/app/src/pm25_pipeline/cli.py\", line 185, in main\n    metrics = run_pipeline(cfg)\n              ^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 50, in run_pipeline\n    spark = create_spark_session(cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 40, in create_spark_session\n    .getOrCreate()\n     ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/session.py\", line 578, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 541, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 206, in __init__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 299, in _do_init\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 447, in _initialize_context\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py\", line 1627, in __call__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py\", line 327, in get_return_value\npy4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.\n: org.apache.spark.SparkIllegalArgumentException: [INVALID_DRIVER_MEMORY.SYSTEM_MEMORY] Insufficient driver memory: System memory 356843520 must be at least 471859200.\nPlease increase heap size using the --driver-memory option or \"spark.driver.memory\" in Spark configuration. SQLSTATE: F0000\n\tat org.apache.spark.memory.UnifiedMemoryManager$.getMaxMemory(UnifiedMemoryManager.scala:478)\n\tat org.apache.spark.memory.UnifiedMemoryManager$.apply(UnifiedMemoryManager.scala:454)\n\tat org.apache.spark.SparkEnv.initializeMemoryManager(SparkEnv.scala:504)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:600)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=310916\n",
+      "failure_stage": "startup"
+    },
+    {
+      "index": 4,
+      "engine": "pandas",
+      "level": 3,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 3072,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 676200448,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2637512704,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "6dd9ee049c02d820932c6df2a7f400483e4aebc7cecc11e431605a8b3e8c3097",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "0287289a0c5a83bde8474a92664f22fb7497e086854b10acecc9bf28a7a2279f",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 3221225472,
+          "memswap_limit_bytes": 3221225472
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-4.log",
+      "returncode": 0,
+      "wall_s": 127.72310343999925,
+      "peak_rss_kib": 2527936,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 126.870754287,
+      "timings_sec": {
+        "init_readers_and_mask": 0.030752649,
+        "clean_mask_join_and_write_hourly": 119.9598236640013,
+        "detect_and_write_episodes": 6.880168228999537,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 784118.6769880626
+    },
+    {
+      "index": 5,
+      "engine": "pandas",
+      "level": 4,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 4096,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 675811328,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2560073728,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "fbbd2b51e0cc0f6289dad8d0490d086119f6f7358b5e49328d751a3c490bf1f3",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "8ca791c901213798548615fc611fd8e6dfb3b5092dc6ce489e0c3beccbcbf467",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 4294967296,
+          "memswap_limit_bytes": 4294967296
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-5.log",
+      "returncode": 0,
+      "wall_s": 140.13779424899985,
+      "peak_rss_kib": 2485456,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 138.921693542,
+      "timings_sec": {
+        "init_readers_and_mask": 0.021126833,
+        "clean_mask_join_and_write_hourly": 132.74667091300034,
+        "detect_and_write_episodes": 6.153884209001262,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 716099.3035974171
+    },
+    {
+      "index": 6,
+      "engine": "spark",
+      "level": 4,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 469,
+        "executor_heap_mib": 526,
+        "worker_advertised_mib": 643,
+        "compute_limit_mib": 4096
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 598876160,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 362827776,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1165758464,
+          "oom_kill": 2
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1165414400,
+          "oom_kill": 2
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1165660160,
+          "oom_kill": 2
+        },
+        "spark-submit": {
+          "peak_bytes": 800071680,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "2cd4d9416181d34e10a6d0780b5ade2aa7a924bbadea7c37b5c48c6dda28982c",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "89127dfa0ea753a533635ae5cefb95112500cab2550cfeb42eee707251e6a864",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "17ca7e43d3c895769507d74a443eebf44c13fc32e8c2c5f46ff4bce7628222a7",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-worker-2": {
+          "id": "719a3c47141079493eb00843847156eeb8ea6e1121eee79a753489699f104b7d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-worker-3": {
+          "id": "ed1b661dff38c4c1fb4e182e5d01b9210947e6038d35a0096527baedbfe54956",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-submit": {
+          "id": "2e696a05d81c83b3e4476df6e7f81ae2fc01fbcee2ced545071e9120751c513b",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 800063488,
+          "memswap_limit_bytes": 800063488
+        }
+      },
+      "status": "cgroup_oom",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-6.log",
+      "registered_executor_mib": 526,
+      "returncode": 1,
+      "wall_s": 76.15349828900071,
+      "execution": {
+        "active_executors": 7,
+        "tasks": {
+          "0": 102,
+          "1": 43,
+          "2": 48,
+          "3": 10,
+          "4": 1,
+          "5": 1,
+          "6": 13
+        },
+        "hosts": {
+          "2": "192.168.64.5",
+          "0": "192.168.64.6",
+          "1": "192.168.64.4",
+          "3": "192.168.64.6",
+          "4": "192.168.64.4",
+          "5": "192.168.64.5",
+          "6": "192.168.64.6"
+        },
+        "remote_read_bytes": 102118373,
+        "shuffle_read_bytes": 187399860,
+        "shuffle_write_bytes": 200429999,
+        "memory_spill_bytes": 734003200,
+        "disk_spill_bytes": 80386753,
+        "app_id": "app-20261214085239-0000",
+        "reexecuted_partition_attempts": 31,
+        "retried_task_attempts": 2,
+        "unsuccessful_task_ends": 16,
+        "last_job_description": "first at /app/src/pm25_pipeline/joiner.py:21"
+      },
+      "worker_errors": [
+        "spark-worker-3: , reason: Stage cancelled: Job aborted due to stage failure: ShuffleMapStage 20 (first at /app/src/pm25_pipeline/joiner.py:21) has failed the maximum allowable number of times: 4. Most recent failure reason: org.apache.spark.shuffle.FetchFailedException",
+        "spark-worker-3: \tat org.apache.spark.storage.ShuffleBlockFetcherIterator.throwFetchFailedException(ShuffleBlockFetcherIterator.scala:1259)",
+        "spark-worker-3: Caused by: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 4), which maintains the block data to fetch is dead. SQLSTATE: XX000"
+      ],
+      "error": "uler.$anonfun$abortStage$2(DAGScheduler.scala:4568)\n\tat org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:4560)\n\tat scala.collection.immutable.List.foreach(List.scala:323)\n\tat org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:4560)\n\tat org.apache.spark.scheduler.DAGScheduler.handleTaskCompletion(DAGScheduler.scala:3620)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:4833)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:4767)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:4756)\n\tat org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)\n\tat org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1457)\n\tat org.apache.spark.util.LazyTry.get(LazyTry.scala:61)\n\tat org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:201)\n\tat org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:269)\n\tat org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:169)\n\tat org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:266)\n\tat org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:197)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.$anonfun$buildBuffers$6(InMemoryRelation.scala:413)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.buildInputRDD$1(InMemoryRelation.scala:374)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.buildBuffers(InMemoryRelation.scala:413)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.cachedColumnBuffers(InMemoryRelation.scala:306)\n\tat org.apache.spark.sql.execution.columnar.InMemoryTableScanExec.baseCacheRDD(InMemoryTableScanExec.scala:202)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.future$lzycompute(QueryStageExec.scala:299)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.future(QueryStageExec.scala:295)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.doMaterialize(QueryStageExec.scala:310)\n\tat org.apache.spark.sql.execution.adaptive.QueryStageExec.materialize(QueryStageExec.scala:71)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$6(AdaptiveSparkPlanExec.scala:365)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$6$adapted(AdaptiveSparkPlanExec.scala:363)\n\tat scala.collection.immutable.Vector.foreach(Vector.scala:2125)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$2(AdaptiveSparkPlanExec.scala:363)\n\tat scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)\n\tat org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:92)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$1(AdaptiveSparkPlanExec.scala:335)\n\tat scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)\n\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.withFinalPlanUpdate(AdaptiveSparkPlanExec.scala:335)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.executeCollect(AdaptiveSparkPlanExec.scala:472)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2143)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$3(Dataset.scala:2324)\n\tat org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:927)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2322)\n\tat org.apache.spark.sql.execution.QueryExecution.withQueryExecutionId(QueryExecution.scala:450)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2322)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:228)\n\tat org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:352)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:189)\n\tat org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)\n\tat org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)\n\tat org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)\n\tat org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:189)\n\tat org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:375)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:188)\n\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)\n\tat org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:130)\n\tat org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:317)\n\tat org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2321)\n\tat org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2139)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:282)\n\tat py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\n\tat py4j.commands.CallCommand.execute(CallCommand.java:79)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=631696\n",
+      "failure_stage": "first at /app/src/pm25_pipeline/joiner.py:21"
+    },
+    {
+      "index": 7,
+      "engine": "spark",
+      "level": 6,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 703,
+        "executor_heap_mib": 789,
+        "worker_advertised_mib": 965,
+        "compute_limit_mib": 6144
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 671731712,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 291852288,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1752309760,
+          "oom_kill": 3
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1750245376,
+          "oom_kill": 2
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1749495808,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 968671232,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "6b78b9f342f06a686e7d17e587b5e08b4df237c054b6425b911bd5d3df1b9978",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "b968859403dadee714724c1edf62689ee0d8a760b6b2d6cba30e5369ceb155ab",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "064267d9e38cdd92f4a2ec0421a991b159c9c3b72d45febf2ec61c87b1bd2010",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-worker-2": {
+          "id": "8479ff13019c0bf374fb14464dde3f90b81d1647acb07b687f91d8bd6e5dc882",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-worker-3": {
+          "id": "bd32781014f0aa35d550e809542316d07088b7f6eecf407dc20eb3accc700267",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-submit": {
+          "id": "88d525ccf555f0bcc7d1bde8e34400b4ccf5172f27b751343267678f8b223eff",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1198522368,
+          "memswap_limit_bytes": 1198522368
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-7.log",
+      "registered_executor_mib": 789,
+      "returncode": 0,
+      "wall_s": 399.3724125669996,
+      "execution": {
+        "active_executors": 6,
+        "tasks": {
+          "1": 150,
+          "2": 62,
+          "0": 59,
+          "3": 90,
+          "4": 95,
+          "5": 136
+        },
+        "hosts": {
+          "2": "192.168.64.5",
+          "1": "192.168.64.6",
+          "0": "192.168.64.4",
+          "3": "192.168.64.6",
+          "4": "192.168.64.4",
+          "5": "192.168.64.4"
+        },
+        "remote_read_bytes": 2201293431,
+        "shuffle_read_bytes": 4195544603,
+        "shuffle_write_bytes": 4253486665,
+        "memory_spill_bytes": 12366986127,
+        "disk_spill_bytes": 2378506648,
+        "app_id": "app-20261214085404-0000",
+        "reexecuted_partition_attempts": 23,
+        "retried_task_attempts": 4,
+        "unsuccessful_task_ends": 14,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 331.11,
+      "timings_sec": {
+        "init_readers_and_mask": 10.091,
+        "clean_mask_join_and_write_hourly": 286.5,
+        "detect_and_write_episodes": 34.518,
+        "total_processing_before_audit": 331.11,
+        "quality_audit": 60.596,
+        "total_pipeline": 391.706
+      },
+      "raw_rows": 99481728,
+      "throughput": 300449.18003080547
+    },
+    {
+      "index": 8,
+      "engine": "pandas",
+      "level": 6,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 6144,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 676122624,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2637864960,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "a9ab032420cb6dce41d166398cbb268409824374bb50080226562ecbdea03d17",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "71a12b44361d7100b98cc8ddaaf0eafc3425a48bff58499a6266a96d442875d4",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 6442450944,
+          "memswap_limit_bytes": 6442450944
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-8.log",
+      "returncode": 0,
+      "wall_s": 138.92920017899996,
+      "peak_rss_kib": 2574400,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 137.971660723,
+      "timings_sec": {
+        "init_readers_and_mask": 0.02576215,
+        "clean_mask_join_and_write_hourly": 125.92240939799922,
+        "detect_and_write_episodes": 12.023480358999223,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 721030.1556036593
+    },
+    {
+      "index": 9,
+      "engine": "spark",
+      "level": 3,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 352,
+        "executor_heap_mib": 394,
+        "worker_advertised_mib": 482,
+        "compute_limit_mib": 3072
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 109957120,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 331759616,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 270565376,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 267177984,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 267403264,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 404971520,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "81945676c4b49c1e1f93e621de6b3255c26d4ff3c525b4bd63ce42ad6cfe7285",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "67812bfb69e26d409b048510d72aec24d0160bdfe8646acbda65fdfb514b0460",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "b9e7b25dfb508781ec51b939f72015c9cc1fa07d11070f8a851241bcffda1e69",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-worker-2": {
+          "id": "2af16e62a47f6e9e9b555ae8a265d5d8ef07d2787dc393d8e1645a8078b601b8",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-worker-3": {
+          "id": "f687cf84ed299e0c203056382afb8a5850dc6a043f85b164ddc65554070e08f1",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-submit": {
+          "id": "236b55b009c2d4c30c9eb53ca6b8d03d241c4bc63ab5d9d6fa94eb449c256533",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 600834048,
+          "memswap_limit_bytes": 600834048
+        }
+      },
+      "status": "startup_rejected",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-9.log",
+      "returncode": 1,
+      "wall_s": 4.4078798339996865,
+      "execution": {},
+      "worker_errors": [],
+      "error": "java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 09:03:18 INFO SparkContext: SparkContext is stopping with exitCode 0 from JavaSparkContext at <unknown>:0.\n26/12/14 09:03:18 INFO SparkContext: Unable to report driver heartbeat metrics when stopping spark context\njava.lang.NullPointerException: Cannot invoke \"org.apache.spark.Heartbeater.doReportHeartbeat()\" because the return value of \"org.apache.spark.SparkContext._heartbeater()\" is null\n\tat org.apache.spark.SparkContext.postApplicationEnd(SparkContext.scala:2951)\n\tat org.apache.spark.SparkContext.$anonfun$stop$3(SparkContext.scala:2343)\n\tat org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2343)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2311)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:743)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 09:03:18 INFO SparkUI: Stopped Spark web UI at http://spark-submit:4040\n26/12/14 09:03:18 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n26/12/14 09:03:18 INFO StreamingShuffleOutputTrackerMasterEndpoint: StreamingShuffleOutputTrackerMasterEndpoint stopped!\n26/12/14 09:03:18 INFO BlockManager: BlockManager stopped\n26/12/14 09:03:18 INFO BlockManagerMaster: BlockManagerMaster stopped\n26/12/14 09:03:18 WARN MetricsSystem: Stopping a MetricsSystem that is not running\n26/12/14 09:03:18 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n26/12/14 09:03:18 INFO SparkContext: Successfully stopped SparkContext (Uptime: 1433 ms)\nTraceback (most recent call last):\n  File \"/app/submit.py\", line 4, in <module>\n    main()\n  File \"/app/src/pm25_pipeline/cli.py\", line 185, in main\n    metrics = run_pipeline(cfg)\n              ^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 50, in run_pipeline\n    spark = create_spark_session(cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 40, in create_spark_session\n    .getOrCreate()\n     ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/session.py\", line 578, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 541, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 206, in __init__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 299, in _do_init\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 447, in _initialize_context\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py\", line 1627, in __call__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py\", line 327, in get_return_value\npy4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.\n: org.apache.spark.SparkIllegalArgumentException: [INVALID_DRIVER_MEMORY.SYSTEM_MEMORY] Insufficient driver memory: System memory 356843520 must be at least 471859200.\nPlease increase heap size using the --driver-memory option or \"spark.driver.memory\" in Spark configuration. SQLSTATE: F0000\n\tat org.apache.spark.memory.UnifiedMemoryManager$.getMaxMemory(UnifiedMemoryManager.scala:478)\n\tat org.apache.spark.memory.UnifiedMemoryManager$.apply(UnifiedMemoryManager.scala:454)\n\tat org.apache.spark.SparkEnv.initializeMemoryManager(SparkEnv.scala:504)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:600)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=303140\n",
+      "failure_stage": "startup"
+    },
+    {
+      "index": 10,
+      "engine": "pandas",
+      "level": 3,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 3072,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 676081664,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2603417600,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "f3bb6b56e9007d644aede18b406925a0d1ad0c3f0569da043348490e5aa45398",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "e731605465d0b780febf62e4fd7295e35ed9eda5f8912c334bea108dfee11b6d",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 3221225472,
+          "memswap_limit_bytes": 3221225472
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-10.log",
+      "returncode": 0,
+      "wall_s": 127.32000728599996,
+      "peak_rss_kib": 2569132,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 126.415639052,
+      "timings_sec": {
+        "init_readers_and_mask": 0.042707187,
+        "clean_mask_join_and_write_hourly": 120.74625972899958,
+        "detect_and_write_episodes": 5.6266619529997115,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 786941.6216697606
+    },
+    {
+      "index": 11,
+      "engine": "pandas",
+      "level": 4,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 4096,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 540516352,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 528990208,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "128faf8c3a4e20add3742b6763b288508499563359c03d433c473e880b3776be",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "78085b7525d67c56b48ee70160ef3d52d79b4733caef3d5c0f52b9fa94e5b78c",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 4294967296,
+          "memswap_limit_bytes": 4294967296
+        }
+      },
+      "status": "sigsegv",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-11.log",
+      "returncode": 139,
+      "wall_s": 40.43836909499987,
+      "peak_rss_kib": 562420,
+      "error": "decode 2023-01\ndecode 2023-02\ndecode 2023-03\ndecode 2023-04\ndecode 2023-05\ndecode 2023-06\ndecode 2023-07\ndecode 2023-08\ndecode 2023-09\ndecode 2023-10\ndecode 2023-11\ndecode 2023-12\nFatal Python error: Segmentation fault\n\nCurrent thread 0x0000792e9d98fb80 (most recent call first):\n  File \"/usr/local/lib/python3.12/site-packages/pyarrow/pandas_compat.py\", line 637 in convert_column\n  File \"/usr/local/lib/python3.12/site-packages/pyarrow/pandas_compat.py\", line 658 in dataframe_to_arrays\n  File \"/usr/local/lib/python3.12/site-packages/pandas/io/parquet.py\", line 191 in write\n  File \"/usr/local/lib/python3.12/site-packages/pandas/io/parquet.py\", line 482 in to_parquet\n  File \"/usr/local/lib/python3.12/site-packages/pandas/core/frame.py\", line 3124 in to_parquet\n  File \"/usr/local/lib/python3.12/site-packages/pandas/util/_decorators.py\", line 333 in wrapper\n  File \"/app/run_pandas_baseline.py\", line 149 in run\n  File \"/app/run_pandas_baseline.py\", line 208 in main\n  File \"/app/run_pandas_baseline.py\", line 240 in <module>\n\nExtension modules: numpy._core._multiarray_umath, numpy.linalg._umath_linalg, pyarrow.lib, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, pandas._libs.tslibs.ccalendar, pandas._libs.tslibs.np_datetime, pandas._libs.tslibs.dtypes, pandas._libs.tslibs.base, pandas._libs.tslibs.nattype, pandas._libs.tslibs.timezones, pandas._libs.tslibs.fields, pandas._libs.tslibs.timedeltas, pandas._libs.tslibs.tzconversion, pandas._libs.tslibs.timestamps, pandas._libs.properties, pandas._libs.tslibs.offsets, pandas._libs.tslibs.strptime, pandas._libs.tslibs.parsing, pandas._libs.tslibs.conversion, pandas._libs.tslibs.period, pandas._libs.tslibs.vectorized, pandas._libs.ops_dispatch, pandas._libs.missing, pandas._libs.hashtable, pandas._libs.algos, pandas._libs.interval, pandas._libs.lib, pyarrow._compute, pandas._libs.ops, pandas._libs.hashing, pandas._libs.arrays, pandas._libs.tslib, pandas._libs.sparse, pandas._libs.internals, pandas._libs.indexing, pandas._libs.index, pandas._libs.writers, pandas._libs.join, pandas._libs.window.aggregations, pandas._libs.window.indexers, pandas._libs.reshape, pandas._libs.groupby, pandas._libs.json, pandas._libs.parsers, pandas._libs.testing, pyarrow._parquet, pyarrow._fs, pyarrow._azurefs, pyarrow._hdfs, pyarrow._gcsfs, pyarrow._s3fs, h5py._errors, h5py.defs, h5py._objects, h5py.h5, h5py.utils, h5py.h5t, h5py.h5s, h5py.h5ac, h5py.h5p, h5py.h5r, h5py._npystrings, h5py._proxy, h5py._conv, h5py.h5z, h5py.h5a, h5py.h5d, h5py.h5ds, h5py.h5g, h5py.h5i, h5py.h5o, h5py.h5f, h5py.h5fd, h5py.h5pl, h5py.h5l, h5py._selector (total: 84)\nPROCESS_RSS_KIB=562420\n",
+      "failure_stage": "PyArrow convert_column while writing hourly Parquet (2023-12)"
+    },
+    {
+      "index": 12,
+      "engine": "spark",
+      "level": 4,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 469,
+        "executor_heap_mib": 526,
+        "worker_advertised_mib": 643,
+        "compute_limit_mib": 4096
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 317972480,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 349155328,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1165545472,
+          "oom_kill": 2
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1165242368,
+          "oom_kill": 2
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1165193216,
+          "oom_kill": 2
+        },
+        "spark-submit": {
+          "peak_bytes": 800063488,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "f5c7be292c2a56571c5147d36e72e9786bed7a25f91c070750f042ed496a7c38",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "871876d0a358b8f0213e7a82550e4098a801422dbed87ea4b0e623a53353c9e6",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "5983bdd90aaf6b114417f0df656f1a783d6ae6082d3fca3d1eb3d637c466aa18",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-worker-2": {
+          "id": "71006c3340d4fa542fec19441ebe8df48d7d43d9a17d2190555aab75060c02fb",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-worker-3": {
+          "id": "dff0223f06f5b14d95a3764006218cd922db8a2784074644b7a448c2624ba019",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-submit": {
+          "id": "904b9bf5549e6c7f48e2e8e218491268de3de209d1b4b0b20740094e7d3d4ff7",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 800063488,
+          "memswap_limit_bytes": 800063488
+        }
+      },
+      "status": "cgroup_oom",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-12.log",
+      "registered_executor_mib": 526,
+      "returncode": 1,
+      "wall_s": 103.80207969999901,
+      "execution": {
+        "active_executors": 7,
+        "tasks": {
+          "2": 73,
+          "1": 25,
+          "0": 57,
+          "3": 34,
+          "4": 41,
+          "5": 31,
+          "6": 49
+        },
+        "hosts": {
+          "2": "192.168.64.4",
+          "1": "192.168.64.5",
+          "0": "192.168.64.6",
+          "3": "192.168.64.4",
+          "4": "192.168.64.5",
+          "5": "192.168.64.6",
+          "6": "192.168.64.4",
+          "7": "192.168.64.6"
+        },
+        "remote_read_bytes": 55010132,
+        "shuffle_read_bytes": 93748135,
+        "shuffle_write_bytes": 502713331,
+        "memory_spill_bytes": 0,
+        "disk_spill_bytes": 0,
+        "app_id": "app-20261214090625-0000",
+        "reexecuted_partition_attempts": 163,
+        "retried_task_attempts": 36,
+        "unsuccessful_task_ends": 81,
+        "last_job_description": "first at /app/src/pm25_pipeline/joiner.py:21"
+      },
+      "worker_errors": [
+        "spark-worker-1: 26/12/14 09:07:08 WARN BlockManager: Putting block rdd_19_1 failed due to exception org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 0 partition 1.",
+        "spark-worker-3: 26/12/14 09:07:37 WARN BlockManager: Putting block rdd_43_9 failed due to exception org.apache.spark.shuffle.FetchFailedException.",
+        "spark-worker-3: 26/12/14 09:08:04 INFO Executor: Executor interrupted and killed task 1.0 in stage 20.3 (TID 341), reason: Stage cancelled: Job aborted due to stage failure: ShuffleMapStage 20 (first at /app/src/pm25_pipeline/joiner.py:21) has failed the maximum allowable number of times: 4. Most recent failure reason: org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 4 partition 0"
+      ],
+      "error": "uler.$anonfun$abortStage$2(DAGScheduler.scala:4568)\n\tat org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:4560)\n\tat scala.collection.immutable.List.foreach(List.scala:323)\n\tat org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:4560)\n\tat org.apache.spark.scheduler.DAGScheduler.handleTaskCompletion(DAGScheduler.scala:3620)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:4833)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:4767)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:4756)\n\tat org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)\n\tat org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1457)\n\tat org.apache.spark.util.LazyTry.get(LazyTry.scala:61)\n\tat org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:201)\n\tat org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:269)\n\tat org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:169)\n\tat org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:266)\n\tat org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:197)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.$anonfun$buildBuffers$6(InMemoryRelation.scala:413)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.buildInputRDD$1(InMemoryRelation.scala:374)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.buildBuffers(InMemoryRelation.scala:413)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.cachedColumnBuffers(InMemoryRelation.scala:306)\n\tat org.apache.spark.sql.execution.columnar.InMemoryTableScanExec.baseCacheRDD(InMemoryTableScanExec.scala:202)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.future$lzycompute(QueryStageExec.scala:299)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.future(QueryStageExec.scala:295)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.doMaterialize(QueryStageExec.scala:310)\n\tat org.apache.spark.sql.execution.adaptive.QueryStageExec.materialize(QueryStageExec.scala:71)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$6(AdaptiveSparkPlanExec.scala:365)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$6$adapted(AdaptiveSparkPlanExec.scala:363)\n\tat scala.collection.immutable.Vector.foreach(Vector.scala:2125)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$2(AdaptiveSparkPlanExec.scala:363)\n\tat scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)\n\tat org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:92)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$1(AdaptiveSparkPlanExec.scala:335)\n\tat scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)\n\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.withFinalPlanUpdate(AdaptiveSparkPlanExec.scala:335)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.executeCollect(AdaptiveSparkPlanExec.scala:472)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2143)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$3(Dataset.scala:2324)\n\tat org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:927)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2322)\n\tat org.apache.spark.sql.execution.QueryExecution.withQueryExecutionId(QueryExecution.scala:450)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2322)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:228)\n\tat org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:352)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:189)\n\tat org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)\n\tat org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)\n\tat org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)\n\tat org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:189)\n\tat org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:375)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:188)\n\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)\n\tat org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:130)\n\tat org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:317)\n\tat org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2321)\n\tat org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2139)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:282)\n\tat py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\n\tat py4j.commands.CallCommand.execute(CallCommand.java:79)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=646192\n",
+      "failure_stage": "first at /app/src/pm25_pipeline/joiner.py:21"
+    },
+    {
+      "index": 13,
+      "engine": "spark",
+      "level": 6,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 703,
+        "executor_heap_mib": 789,
+        "worker_advertised_mib": 965,
+        "compute_limit_mib": 6144
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 672145408,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 293998592,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1750810624,
+          "oom_kill": 2
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1758457856,
+          "oom_kill": 2
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1751588864,
+          "oom_kill": 2
+        },
+        "spark-submit": {
+          "peak_bytes": 915292160,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "cfa96afd32196ef4fb1a6deb503be837cb6702436309e00ff12791ae783a26be",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "374d406bd981c6e9828cb49ea2a9a0f80c10e0ee51853f4c53b7b623b924a155",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "eee7df3d1b25ba35d5739a6b02cd5e1f4dca6f866428c9d2f4be05f2e423a735",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-worker-2": {
+          "id": "71fe7008bceab1f447ce27443364add7fa2a49611d67d1d43ce5afc7bf41fa9f",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-worker-3": {
+          "id": "264bd052f07ea9a48dfe7c3f525a9afd0caeef07864de4c505e1d34c17f7607e",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-submit": {
+          "id": "03c41a8a64a5bed553efe3c45e69821778c3e088ff3ce62e9331e84995fa65c3",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1198522368,
+          "memswap_limit_bytes": 1198522368
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-13.log",
+      "registered_executor_mib": 789,
+      "returncode": 0,
+      "wall_s": 393.1227937780004,
+      "execution": {
+        "active_executors": 9,
+        "tasks": {
+          "0": 153,
+          "1": 70,
+          "2": 59,
+          "3": 66,
+          "4": 97,
+          "5": 69,
+          "6": 49,
+          "7": 37,
+          "8": 52
+        },
+        "hosts": {
+          "2": "192.168.64.6",
+          "1": "192.168.64.4",
+          "0": "192.168.64.5",
+          "3": "192.168.64.6",
+          "4": "192.168.64.5",
+          "5": "192.168.64.4",
+          "6": "192.168.64.4",
+          "7": "192.168.64.6",
+          "8": "192.168.64.5"
+        },
+        "remote_read_bytes": 2765077622,
+        "shuffle_read_bytes": 4175439439,
+        "shuffle_write_bytes": 4212507475,
+        "memory_spill_bytes": 12186410798,
+        "disk_spill_bytes": 2333443414,
+        "app_id": "app-20261214090823-0000",
+        "reexecuted_partition_attempts": 104,
+        "retried_task_attempts": 10,
+        "unsuccessful_task_ends": 37,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 330.056,
+      "timings_sec": {
+        "init_readers_and_mask": 10.035,
+        "clean_mask_join_and_write_hourly": 286.537,
+        "detect_and_write_episodes": 33.484,
+        "total_processing_before_audit": 330.056,
+        "quality_audit": 54.268,
+        "total_pipeline": 384.324
+      },
+      "raw_rows": 99481728,
+      "throughput": 301408.63368640473
+    },
+    {
+      "index": 14,
+      "engine": "pandas",
+      "level": 6,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 6144,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 284413952,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 262901760,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "2b051c5452cab21e6f92bf4e984a7256f1c178ec497b9615ae36649870837637",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "a96a8fa0df384184836b3c622568c9a8c477cb333fc942d1742952c3e6d6b461",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 6442450944,
+          "memswap_limit_bytes": 6442450944
+        }
+      },
+      "status": "failed",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-14.log",
+      "returncode": 1,
+      "wall_s": 1.2013307420002093,
+      "peak_rss_kib": 315616,
+      "error": "decode 2023-01\nTraceback (most recent call last):\n  File \"/app/run_pandas_baseline.py\", line 240, in <module>\n    main()\n  File \"/app/run_pandas_baseline.py\", line 208, in main\n    print(json.dumps(run(len(periods), periods=periods, output_prefix=args.s3_output_prefix), allow_nan=False))\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/run_pandas_baseline.py\", line 143, in run\n    (pm, n_pm), (weather, n_weather) = decode(config, f\"{year}-{month:02d}\", mask)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/run_pandas_baseline.py\", line 43, in decode\n    for batch in reader(iter([inputs])):\n                 ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/readers.py\", line 201, in read_era5_batches\n    d2m = hf[\"VAR_2D\"][:].astype(np.float64)\n          ~~~~~~~~~~~~^^^\n  File \"h5py/_objects.pyx\", line 54, in h5py._objects.with_phil.wrapper\n  File \"h5py/_objects.pyx\", line 55, in h5py._objects.with_phil.wrapper\n  File \"/usr/local/lib/python3.12/site-packages/h5py/_hl/dataset.py\", line 872, in __getitem__\n    return self._fast_reader.read(args)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"h5py/_objects.pyx\", line 54, in h5py._objects.with_phil.wrapper\n  File \"h5py/_objects.pyx\", line 55, in h5py._objects.with_phil.wrapper\n  File \"h5py/_selector.pyx\", line 393, in h5py._selector.Reader.read\nOSError: Can't synchronously read data (filter returned failure during read)\nPROCESS_RSS_KIB=315616\n",
+      "failure_stage": "decode 2023-01"
+    },
+    {
+      "index": 15,
+      "engine": "pandas",
+      "level": 2,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 2048,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 675561472,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2147483648,
+          "oom_kill": 1
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "3c66d0c919727187464c2147f6a4d060452fc03a381719e45446f119e71dae1f",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "a8e0d431ca504b988cddc9940559d806602a32b63ecadc75bad669334278e0e7",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2147483648,
+          "memswap_limit_bytes": 2147483648
+        }
+      },
+      "status": "cgroup_oom",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-15.log",
+      "returncode": 137,
+      "wall_s": 122.51922537300015,
+      "peak_rss_kib": 2166280,
+      "error": "decode 2023-01\ndecode 2023-02\ndecode 2023-03\ndecode 2023-04\ndecode 2023-05\ndecode 2023-06\ndecode 2023-07\ndecode 2023-08\ndecode 2023-09\ndecode 2023-10\ndecode 2023-11\ndecode 2023-12\ndecode 2024-01\ndecode 2024-02\ndecode 2024-03\ndecode 2024-04\ndecode 2024-05\ndecode 2024-06\ndecode 2024-07\ndecode 2024-08\ndecode 2024-09\ndecode 2024-10\ndecode 2024-11\ndecode 2024-12\ndecode 2025-01\ndecode 2025-02\ndecode 2025-03\ndecode 2025-04\ndecode 2025-05\ndecode 2025-06\ndecode 2025-07\ndecode 2025-08\ndecode 2025-09\ndecode 2025-10\ndecode 2025-11\ndecode 2025-12\nreload hourly for episode detection\nsort hourly and detect/grid-aggregate episodes\nPROCESS_RSS_KIB=2166280\n",
+      "failure_stage": "sort hourly and detect/grid-aggregate episodes"
+    },
+    {
+      "index": 16,
+      "engine": "spark",
+      "level": 2,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 235,
+        "executor_heap_mib": 262,
+        "worker_advertised_mib": 321,
+        "compute_limit_mib": 2048
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 101126144,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 390606848,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 275505152,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 262762496,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 266739712,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 401604608,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "c2c0ae6eeeeadd142d911fb1f333d4a9188d75b728077fdf97dabd197e3e247c",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "2eaab830014e27e0efc00fe9bbdaf02e2801cd0686a9384767961c90769e7e85",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "bf0699c47a8999843fb991ac64f5cf6bc7e5347cecc3c9ec6249e4d91bd9a80f",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-worker-2": {
+          "id": "c0d69a1c0fe2a67ff20dbd06cb26fde4f18151e51c0a0d128e0af965cccbd0e1",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-worker-3": {
+          "id": "c33859e6eb2d1265e8f626d2535b5c606303cc547d16fe506932a97e79fbdb66",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-submit": {
+          "id": "362bbdd8dc1be328283de8314e2207d1fb3e2c4a357459d0ac63d959668bb8bc",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 401604608,
+          "memswap_limit_bytes": 401604608
+        }
+      },
+      "status": "startup_rejected",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-16.log",
+      "returncode": 1,
+      "wall_s": 4.006968921001317,
+      "execution": {},
+      "worker_errors": [],
+      "error": "java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 09:17:38 INFO SparkContext: SparkContext is stopping with exitCode 0 from JavaSparkContext at <unknown>:0.\n26/12/14 09:17:38 INFO SparkContext: Unable to report driver heartbeat metrics when stopping spark context\njava.lang.NullPointerException: Cannot invoke \"org.apache.spark.Heartbeater.doReportHeartbeat()\" because the return value of \"org.apache.spark.SparkContext._heartbeater()\" is null\n\tat org.apache.spark.SparkContext.postApplicationEnd(SparkContext.scala:2951)\n\tat org.apache.spark.SparkContext.$anonfun$stop$3(SparkContext.scala:2343)\n\tat org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2343)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2311)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:743)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 09:17:38 INFO SparkUI: Stopped Spark web UI at http://spark-submit:4040\n26/12/14 09:17:38 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n26/12/14 09:17:38 INFO StreamingShuffleOutputTrackerMasterEndpoint: StreamingShuffleOutputTrackerMasterEndpoint stopped!\n26/12/14 09:17:38 INFO BlockManager: BlockManager stopped\n26/12/14 09:17:38 INFO BlockManagerMaster: BlockManagerMaster stopped\n26/12/14 09:17:38 WARN MetricsSystem: Stopping a MetricsSystem that is not running\n26/12/14 09:17:38 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n26/12/14 09:17:38 INFO SparkContext: Successfully stopped SparkContext (Uptime: 1042 ms)\nTraceback (most recent call last):\n  File \"/app/submit.py\", line 4, in <module>\n    main()\n  File \"/app/src/pm25_pipeline/cli.py\", line 185, in main\n    metrics = run_pipeline(cfg)\n              ^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 50, in run_pipeline\n    spark = create_spark_session(cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 40, in create_spark_session\n    .getOrCreate()\n     ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/session.py\", line 578, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 541, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 206, in __init__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 299, in _do_init\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 447, in _initialize_context\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py\", line 1627, in __call__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py\", line 327, in get_return_value\npy4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.\n: org.apache.spark.SparkIllegalArgumentException: [INVALID_DRIVER_MEMORY.SYSTEM_MEMORY] Insufficient driver memory: System memory 239271936 must be at least 471859200.\nPlease increase heap size using the --driver-memory option or \"spark.driver.memory\" in Spark configuration. SQLSTATE: F0000\n\tat org.apache.spark.memory.UnifiedMemoryManager$.getMaxMemory(UnifiedMemoryManager.scala:478)\n\tat org.apache.spark.memory.UnifiedMemoryManager$.apply(UnifiedMemoryManager.scala:454)\n\tat org.apache.spark.SparkEnv.initializeMemoryManager(SparkEnv.scala:504)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:600)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=303436\n",
+      "failure_stage": "startup"
+    },
+    {
+      "index": 17,
+      "engine": "pandas",
+      "level": 4,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 4096,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 675852288,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2631770112,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "994579c63557ea324897dcd8f6b3de76876e950976f1916848bea027933f1f85",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "2d5e93438b284ebdf2694987858a747eeefd6f5e33703c7ca7991465abb68d78",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 4294967296,
+          "memswap_limit_bytes": 4294967296
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-17.log",
+      "returncode": 0,
+      "wall_s": 132.52958173700063,
+      "peak_rss_kib": 2578856,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 131.581435833,
+      "timings_sec": {
+        "init_readers_and_mask": 0.043662087,
+        "clean_mask_join_and_write_hourly": 125.93794580199938,
+        "detect_and_write_episodes": 5.599819287999708,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 756046.8341921715
+    },
+    {
+      "index": 18,
+      "engine": "spark",
+      "level": 4,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 469,
+        "executor_heap_mib": 526,
+        "worker_advertised_mib": 643,
+        "compute_limit_mib": 4096
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 479424512,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 387440640,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1165324288,
+          "oom_kill": 5
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1165365248,
+          "oom_kill": 1
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1165029376,
+          "oom_kill": 2
+        },
+        "spark-submit": {
+          "peak_bytes": 800067584,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "c6a0f0815d5496b15cf7c91ce0ae9a865e422aeb28c8e7d30e7ff492df2037e2",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "432f17cf09b0b4d9f92a02f16022366a96f08142be6bab51dd9e99855d17b3b9",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "a1b0999e55957d3810a773d4dd3358941c9f5b4b3845b17fc44aa90628c2b1d8",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-worker-2": {
+          "id": "3c46ca39a714229deb32f897fe7b353762d9a2a1b3315242906b57e5051dce30",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-worker-3": {
+          "id": "8e2477ac04e157a2794e07c91ee84019d60380acd2b5701fca44f590b8ce0caf",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-submit": {
+          "id": "a2ffa9cd6d9d51a70c14feb0894cd273771c9d4901afcfeb6efb11948cc917cd",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 800063488,
+          "memswap_limit_bytes": 800063488
+        }
+      },
+      "status": "cgroup_oom",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-18.log",
+      "registered_executor_mib": 526,
+      "returncode": 1,
+      "wall_s": 109.80647350099935,
+      "execution": {
+        "active_executors": 9,
+        "tasks": {
+          "2": 74,
+          "1": 36,
+          "0": 53,
+          "3": 23,
+          "4": 12,
+          "5": 28,
+          "7": 62,
+          "6": 16,
+          "8": 5
+        },
+        "hosts": {
+          "2": "192.168.64.4",
+          "0": "192.168.64.6",
+          "1": "192.168.64.5",
+          "3": "192.168.64.4",
+          "4": "192.168.64.6",
+          "5": "192.168.64.5",
+          "7": "192.168.64.4",
+          "6": "192.168.64.6",
+          "8": "192.168.64.6"
+        },
+        "remote_read_bytes": 105376687,
+        "shuffle_read_bytes": 187410577,
+        "shuffle_write_bytes": 421579755,
+        "memory_spill_bytes": 104857600,
+        "disk_spill_bytes": 11467965,
+        "app_id": "app-20261214092011-0000",
+        "reexecuted_partition_attempts": 109,
+        "retried_task_attempts": 21,
+        "unsuccessful_task_ends": 46,
+        "last_job_description": "first at /app/src/pm25_pipeline/joiner.py:21"
+      },
+      "worker_errors": [
+        "spark-worker-1: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead. SQLSTATE: XX000",
+        "spark-worker-2: 26/12/14 09:21:55 INFO Executor: Executor is trying to kill task 1.0 in stage 20.3 (TID 329), interruptThread: true, reason: Stage cancelled: Job aborted due to stage failure: ShuffleMapStage 20 (first at /app/src/pm25_pipeline/joiner.py:21) has failed the maximum allowable number of times: 4. Most recent failure reason: org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 4 partition 0",
+        "spark-worker-3: org.apache.spark.ExecutorDeadException: [INTERNAL_ERROR_NETWORK] The relative remote executor(Id: 1), which maintains the block data to fetch is dead. SQLSTATE: XX000",
+        "spark-worker-3: 26/12/14 09:21:55 INFO Executor: Executor interrupted and killed task 2.0 in stage 20.3 (TID 331), reason: Stage cancelled: Job aborted due to stage failure: ShuffleMapStage 20 (first at /app/src/pm25_pipeline/joiner.py:21) has failed the maximum allowable number of times: 4. Most recent failure reason: org.apache.spark.shuffle.MetadataFetchFailedException: Missing an output location for shuffle 4 partition 0"
+      ],
+      "error": "uler.$anonfun$abortStage$2(DAGScheduler.scala:4568)\n\tat org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:4560)\n\tat scala.collection.immutable.List.foreach(List.scala:323)\n\tat org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:4560)\n\tat org.apache.spark.scheduler.DAGScheduler.handleTaskCompletion(DAGScheduler.scala:3620)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:4833)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:4767)\n\tat org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:4756)\n\tat org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:50)\n\tat org.apache.spark.util.Utils$.getTryWithCallerStacktrace(Utils.scala:1457)\n\tat org.apache.spark.util.LazyTry.get(LazyTry.scala:61)\n\tat org.apache.spark.sql.execution.SparkPlan.$anonfun$execute$1(SparkPlan.scala:201)\n\tat org.apache.spark.sql.execution.SparkPlan.$anonfun$executeQuery$1(SparkPlan.scala:269)\n\tat org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:169)\n\tat org.apache.spark.sql.execution.SparkPlan.executeQuery(SparkPlan.scala:266)\n\tat org.apache.spark.sql.execution.SparkPlan.execute(SparkPlan.scala:197)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.$anonfun$buildBuffers$6(InMemoryRelation.scala:413)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.buildInputRDD$1(InMemoryRelation.scala:374)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.buildBuffers(InMemoryRelation.scala:413)\n\tat org.apache.spark.sql.execution.columnar.CachedRDDBuilder.cachedColumnBuffers(InMemoryRelation.scala:306)\n\tat org.apache.spark.sql.execution.columnar.InMemoryTableScanExec.baseCacheRDD(InMemoryTableScanExec.scala:202)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.future$lzycompute(QueryStageExec.scala:299)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.future(QueryStageExec.scala:295)\n\tat org.apache.spark.sql.execution.adaptive.TableCacheQueryStageExec.doMaterialize(QueryStageExec.scala:310)\n\tat org.apache.spark.sql.execution.adaptive.QueryStageExec.materialize(QueryStageExec.scala:71)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$6(AdaptiveSparkPlanExec.scala:365)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$6$adapted(AdaptiveSparkPlanExec.scala:363)\n\tat scala.collection.immutable.Vector.foreach(Vector.scala:2125)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$2(AdaptiveSparkPlanExec.scala:363)\n\tat scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)\n\tat org.apache.spark.sql.catalyst.QueryPlanningTracker$.withTracker(QueryPlanningTracker.scala:92)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.$anonfun$withFinalPlanUpdate$1(AdaptiveSparkPlanExec.scala:335)\n\tat scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)\n\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.withFinalPlanUpdate(AdaptiveSparkPlanExec.scala:335)\n\tat org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec.executeCollect(AdaptiveSparkPlanExec.scala:472)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$collectToPython$1(Dataset.scala:2143)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$3(Dataset.scala:2324)\n\tat org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:927)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$2(Dataset.scala:2322)\n\tat org.apache.spark.sql.execution.QueryExecution.withQueryExecutionId(QueryExecution.scala:450)\n\tat org.apache.spark.sql.classic.Dataset.$anonfun$withAction$1(Dataset.scala:2322)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$8(SQLExecution.scala:228)\n\tat org.apache.spark.sql.execution.SQLExecution$.withSessionTagsApplied(SQLExecution.scala:352)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$7(SQLExecution.scala:189)\n\tat org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)\n\tat org.apache.spark.sql.artifact.ArtifactManager.$anonfun$withResources$1(ArtifactManager.scala:112)\n\tat org.apache.spark.sql.artifact.ArtifactManager.withClassLoaderIfNeeded(ArtifactManager.scala:106)\n\tat org.apache.spark.sql.artifact.ArtifactManager.withResources(ArtifactManager.scala:111)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$6(SQLExecution.scala:189)\n\tat org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:375)\n\tat org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId0$1(SQLExecution.scala:188)\n\tat org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:810)\n\tat org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId0(SQLExecution.scala:130)\n\tat org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:317)\n\tat org.apache.spark.sql.classic.Dataset.withAction(Dataset.scala:2321)\n\tat org.apache.spark.sql.classic.Dataset.collectToPython(Dataset.scala:2139)\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source)\n\tat java.base/java.lang.reflect.Method.invoke(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:282)\n\tat py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)\n\tat py4j.commands.CallCommand.execute(CallCommand.java:79)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=639616\n",
+      "failure_stage": "first at /app/src/pm25_pipeline/joiner.py:21"
+    },
+    {
+      "index": 19,
+      "engine": "spark",
+      "level": 6,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 703,
+        "executor_heap_mib": 789,
+        "worker_advertised_mib": 965,
+        "compute_limit_mib": 6144
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 672124928,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 298237952,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 1750933504,
+          "oom_kill": 3
+        },
+        "spark-worker-2": {
+          "peak_bytes": 1756000256,
+          "oom_kill": 3
+        },
+        "spark-worker-3": {
+          "peak_bytes": 1756487680,
+          "oom_kill": 3
+        },
+        "spark-submit": {
+          "peak_bytes": 915439616,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "8c69a85cb562b9ad81b7d89a5de2e46d4da87e53a21050ae8621baef6fa3cca2",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "a4c2d6196f2efd5bdd4ca9b3d77d2dfdfdd86e50905114fe46a8205635b40ff5",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "93575a2a25d9ffc12b312639cd403359d67d59f60b9379d73e78523e1df23210",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-worker-2": {
+          "id": "44372b337a1dbe802f13a9b868e9f29b5ddc3d35b04ba86cee5f10ba4bd30ea0",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-worker-3": {
+          "id": "129e479db074f7ca00b1c72848d6e1da03e383523333eccda2884fc69a930224",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1747976192,
+          "memswap_limit_bytes": 1747976192
+        },
+        "spark-submit": {
+          "id": "1e4ab2c652d29e26999564dc5dc032a52a6dada8fb934207a0e75842f767a96e",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 1198522368,
+          "memswap_limit_bytes": 1198522368
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-19.log",
+      "registered_executor_mib": 789,
+      "returncode": 0,
+      "wall_s": 560.9929863750021,
+      "execution": {
+        "active_executors": 12,
+        "tasks": {
+          "0": 149,
+          "2": 65,
+          "1": 66,
+          "3": 32,
+          "4": 41,
+          "5": 74,
+          "7": 48,
+          "6": 113,
+          "8": 53,
+          "9": 50,
+          "10": 43,
+          "11": 48
+        },
+        "hosts": {
+          "0": "192.168.64.6",
+          "2": "192.168.64.4",
+          "1": "192.168.64.5",
+          "3": "192.168.64.6",
+          "4": "192.168.64.5",
+          "5": "192.168.64.4",
+          "6": "192.168.64.4",
+          "7": "192.168.64.6",
+          "8": "192.168.64.5",
+          "9": "192.168.64.6",
+          "10": "192.168.64.5",
+          "11": "192.168.64.4"
+        },
+        "remote_read_bytes": 3544376848,
+        "shuffle_read_bytes": 5379395063,
+        "shuffle_write_bytes": 6464565841,
+        "memory_spill_bytes": 16643239951,
+        "disk_spill_bytes": 3065875361,
+        "app_id": "app-20261214092210-0000",
+        "reexecuted_partition_attempts": 133,
+        "retried_task_attempts": 20,
+        "unsuccessful_task_ends": 49,
+        "last_job_description": "collect at /app/src/pm25_pipeline/quality.py:27"
+      },
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 493.408,
+      "timings_sec": {
+        "init_readers_and_mask": 10.689,
+        "clean_mask_join_and_write_hourly": 448.692,
+        "detect_and_write_episodes": 34.026,
+        "total_processing_before_audit": 493.408,
+        "quality_audit": 59.305,
+        "total_pipeline": 552.713
+      },
+      "raw_rows": 99481728,
+      "throughput": 201621.6356443349
+    },
+    {
+      "index": 20,
+      "engine": "pandas",
+      "level": 6,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 6144,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 676192256,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2666745856,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "272a98443f7a9e57c6c4135746f0e1186a100fd0009d380e5d0f1e212beceac2",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "26285190cf49a1af4b4552039b6685b7d5b0502067da995f85da10015e548806",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 6442450944,
+          "memswap_limit_bytes": 6442450944
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-20.log",
+      "returncode": 0,
+      "wall_s": 128.9160925130018,
+      "peak_rss_kib": 2612984,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 128.241849279,
+      "timings_sec": {
+        "init_readers_and_mask": 0.04905686,
+        "clean_mask_join_and_write_hourly": 122.83350965900172,
+        "detect_and_write_episodes": 5.359274317001109,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 775735.2889037794
+    },
+    {
+      "index": 21,
+      "engine": "pandas",
+      "level": 2,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 2048,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 676061184,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2147483648,
+          "oom_kill": 1
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "e0329b3601ee3a58e1f78ce0377bac77466ac978ec9e1a1c3f301259298be0e7",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "116c55ad26848174ec6b9c4e527f69eefec834cb09713f1582ce324b762a07e6",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 2147483648,
+          "memswap_limit_bytes": 2147483648
+        }
+      },
+      "status": "cgroup_oom",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-21.log",
+      "returncode": 137,
+      "wall_s": 116.5026981230003,
+      "peak_rss_kib": 2171392,
+      "error": "decode 2023-01\ndecode 2023-02\ndecode 2023-03\ndecode 2023-04\ndecode 2023-05\ndecode 2023-06\ndecode 2023-07\ndecode 2023-08\ndecode 2023-09\ndecode 2023-10\ndecode 2023-11\ndecode 2023-12\ndecode 2024-01\ndecode 2024-02\ndecode 2024-03\ndecode 2024-04\ndecode 2024-05\ndecode 2024-06\ndecode 2024-07\ndecode 2024-08\ndecode 2024-09\ndecode 2024-10\ndecode 2024-11\ndecode 2024-12\ndecode 2025-01\ndecode 2025-02\ndecode 2025-03\ndecode 2025-04\ndecode 2025-05\ndecode 2025-06\ndecode 2025-07\ndecode 2025-08\ndecode 2025-09\ndecode 2025-10\ndecode 2025-11\ndecode 2025-12\nreload hourly for episode detection\nsort hourly and detect/grid-aggregate episodes\nPROCESS_RSS_KIB=2171392\n",
+      "failure_stage": "sort hourly and detect/grid-aggregate episodes"
+    },
+    {
+      "index": 22,
+      "engine": "spark",
+      "level": 2,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 235,
+        "executor_heap_mib": 262,
+        "worker_advertised_mib": 321,
+        "compute_limit_mib": 2048
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 106123264,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 388026368,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 268197888,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 269844480,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 272445440,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 401604608,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "199fc4fa26a2a23cf317672b51655a9f395ac3769e450bf87a649ea2f8133082",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "44b6aa933c956fe92786a3ae503bb4142298e417f8b41b710fc2d81e47896fdf",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "04c099d6cb1169839ef3ab1162404da475201685f3f4e0cc52a14040921d2f1c",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-worker-2": {
+          "id": "43fac3e7a95171bfa26ff2cdadad461241aacf4d6982645e515114cc73f492cb",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-worker-3": {
+          "id": "85a39b45ca360b435dc887d2f123c8c94582edc745114c00dad4595d2db86316",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 581959680,
+          "memswap_limit_bytes": 581959680
+        },
+        "spark-submit": {
+          "id": "896818f50722afd866ff2380613fbb70d50584e3b436383ecc54c5d901915ae4",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 401604608,
+          "memswap_limit_bytes": 401604608
+        }
+      },
+      "status": "startup_rejected",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-22.log",
+      "returncode": 1,
+      "wall_s": 3.604907262000779,
+      "execution": {},
+      "worker_errors": [],
+      "error": "java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 09:35:52 INFO SparkContext: SparkContext is stopping with exitCode 0 from JavaSparkContext at <unknown>:0.\n26/12/14 09:35:52 INFO SparkContext: Unable to report driver heartbeat metrics when stopping spark context\njava.lang.NullPointerException: Cannot invoke \"org.apache.spark.Heartbeater.doReportHeartbeat()\" because the return value of \"org.apache.spark.SparkContext._heartbeater()\" is null\n\tat org.apache.spark.SparkContext.postApplicationEnd(SparkContext.scala:2951)\n\tat org.apache.spark.SparkContext.$anonfun$stop$3(SparkContext.scala:2343)\n\tat org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2343)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2311)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:743)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 09:35:52 INFO SparkUI: Stopped Spark web UI at http://spark-submit:4040\n26/12/14 09:35:52 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n26/12/14 09:35:52 INFO StreamingShuffleOutputTrackerMasterEndpoint: StreamingShuffleOutputTrackerMasterEndpoint stopped!\n26/12/14 09:35:52 INFO BlockManager: BlockManager stopped\n26/12/14 09:35:52 INFO BlockManagerMaster: BlockManagerMaster stopped\n26/12/14 09:35:52 WARN MetricsSystem: Stopping a MetricsSystem that is not running\n26/12/14 09:35:52 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n26/12/14 09:35:52 INFO SparkContext: Successfully stopped SparkContext (Uptime: 1037 ms)\nTraceback (most recent call last):\n  File \"/app/submit.py\", line 4, in <module>\n    main()\n  File \"/app/src/pm25_pipeline/cli.py\", line 185, in main\n    metrics = run_pipeline(cfg)\n              ^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 50, in run_pipeline\n    spark = create_spark_session(cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 40, in create_spark_session\n    .getOrCreate()\n     ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/session.py\", line 578, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 541, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 206, in __init__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 299, in _do_init\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 447, in _initialize_context\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py\", line 1627, in __call__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py\", line 327, in get_return_value\npy4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.\n: org.apache.spark.SparkIllegalArgumentException: [INVALID_DRIVER_MEMORY.SYSTEM_MEMORY] Insufficient driver memory: System memory 239271936 must be at least 471859200.\nPlease increase heap size using the --driver-memory option or \"spark.driver.memory\" in Spark configuration. SQLSTATE: F0000\n\tat org.apache.spark.memory.UnifiedMemoryManager$.getMaxMemory(UnifiedMemoryManager.scala:478)\n\tat org.apache.spark.memory.UnifiedMemoryManager$.apply(UnifiedMemoryManager.scala:454)\n\tat org.apache.spark.SparkEnv.initializeMemoryManager(SparkEnv.scala:504)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:600)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=304060\n",
+      "failure_stage": "startup"
+    },
+    {
+      "index": 23,
+      "engine": "spark",
+      "level": 3,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "executor_cores": 1,
+        "workers": 3,
+        "driver_heap_mib": 352,
+        "executor_heap_mib": 394,
+        "worker_advertised_mib": 482,
+        "compute_limit_mib": 3072
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 60452864,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 291074048,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 266747904,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 260173824,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 267300864,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 383172608,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "c5dce140cf52e4c8c2a1a70bc8afce0d8fb847c9f7e19beac52439782071cba5",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "1368fa1d5e01f2eb393027ad18e5053b938920f935cb0d81d7e9bee492547232",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "eba762df74497bc7b60f2351821839800cf1870deac45d4c930946f72a904801",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-worker-2": {
+          "id": "057bb504f81d1b5ed5f1847b36588f4a196a96a0d199f7c8f4b66d256d7c47a6",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-worker-3": {
+          "id": "fbb01e6efc60fcda428cdf8f7732a8a0778d7c487db32ac5e3f4534e7806abbd",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 873463808,
+          "memswap_limit_bytes": 873463808
+        },
+        "spark-submit": {
+          "id": "37bdf6873afa258c172661e8e46f36d90d5bb90780c84e6dead91c19934c6ede",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 600834048,
+          "memswap_limit_bytes": 600834048
+        }
+      },
+      "status": "startup_rejected",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-23.log",
+      "returncode": 1,
+      "wall_s": 3.2042958090023603,
+      "execution": {},
+      "worker_errors": [],
+      "error": " java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 09:36:06 INFO SparkContext: SparkContext is stopping with exitCode 0 from JavaSparkContext at <unknown>:0.\n26/12/14 09:36:06 INFO SparkContext: Unable to report driver heartbeat metrics when stopping spark context\njava.lang.NullPointerException: Cannot invoke \"org.apache.spark.Heartbeater.doReportHeartbeat()\" because the return value of \"org.apache.spark.SparkContext._heartbeater()\" is null\n\tat org.apache.spark.SparkContext.postApplicationEnd(SparkContext.scala:2951)\n\tat org.apache.spark.SparkContext.$anonfun$stop$3(SparkContext.scala:2343)\n\tat org.apache.spark.util.Utils$.tryLogNonFatalError(Utils.scala:1314)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2343)\n\tat org.apache.spark.SparkContext.stop(SparkContext.scala:2311)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:743)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n26/12/14 09:36:06 INFO SparkUI: Stopped Spark web UI at http://spark-submit:4040\n26/12/14 09:36:06 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!\n26/12/14 09:36:06 INFO StreamingShuffleOutputTrackerMasterEndpoint: StreamingShuffleOutputTrackerMasterEndpoint stopped!\n26/12/14 09:36:06 INFO BlockManager: BlockManager stopped\n26/12/14 09:36:06 INFO BlockManagerMaster: BlockManagerMaster stopped\n26/12/14 09:36:06 WARN MetricsSystem: Stopping a MetricsSystem that is not running\n26/12/14 09:36:06 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!\n26/12/14 09:36:06 INFO SparkContext: Successfully stopped SparkContext (Uptime: 926 ms)\nTraceback (most recent call last):\n  File \"/app/submit.py\", line 4, in <module>\n    main()\n  File \"/app/src/pm25_pipeline/cli.py\", line 185, in main\n    metrics = run_pipeline(cfg)\n              ^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 50, in run_pipeline\n    spark = create_spark_session(cfg)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/src/pm25_pipeline/cli.py\", line 40, in create_spark_session\n    .getOrCreate()\n     ^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/sql/session.py\", line 578, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 541, in getOrCreate\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 206, in __init__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 299, in _do_init\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/pyspark.zip/pyspark/core/context.py\", line 447, in _initialize_context\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/java_gateway.py\", line 1627, in __call__\n  File \"/usr/local/lib/python3.12/site-packages/pyspark/python/lib/py4j-0.10.9.9-src.zip/py4j/protocol.py\", line 327, in get_return_value\npy4j.protocol.Py4JJavaError: An error occurred while calling None.org.apache.spark.api.java.JavaSparkContext.\n: org.apache.spark.SparkIllegalArgumentException: [INVALID_DRIVER_MEMORY.SYSTEM_MEMORY] Insufficient driver memory: System memory 356843520 must be at least 471859200.\nPlease increase heap size using the --driver-memory option or \"spark.driver.memory\" in Spark configuration. SQLSTATE: F0000\n\tat org.apache.spark.memory.UnifiedMemoryManager$.getMaxMemory(UnifiedMemoryManager.scala:478)\n\tat org.apache.spark.memory.UnifiedMemoryManager$.apply(UnifiedMemoryManager.scala:454)\n\tat org.apache.spark.SparkEnv.initializeMemoryManager(SparkEnv.scala:504)\n\tat org.apache.spark.SparkContext.<init>(SparkContext.scala:600)\n\tat org.apache.spark.api.java.JavaSparkContext.<init>(JavaSparkContext.scala:59)\n\tat java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:247)\n\tat py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)\n\tat py4j.Gateway.invoke(Gateway.java:238)\n\tat py4j.commands.ConstructorCommand.invokeConstructor(ConstructorCommand.java:80)\n\tat py4j.commands.ConstructorCommand.execute(ConstructorCommand.java:69)\n\tat py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:184)\n\tat py4j.ClientServerConnection.run(ClientServerConnection.java:108)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n\nPROCESS_RSS_KIB=304484\n",
+      "failure_stage": "startup"
+    },
+    {
+      "index": 24,
+      "engine": "pandas",
+      "level": 3,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "compute_limit_mib": 3072,
+        "cores": 1
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 675995648,
+          "oom_kill": 0
+        },
+        "pandas-baseline": {
+          "peak_bytes": 2618736640,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "a8191a883772f226337d1e9f39127de69c52305c9f0bef0c9547b860096dca12",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "pandas-baseline": {
+          "id": "9fb612b05c4ccfbbde6e316ea70fd98111137e98fb7c385e8738364c35794663",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 3221225472,
+          "memswap_limit_bytes": 3221225472
+        }
+      },
+      "status": "ok",
+      "verified": true,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-24.log",
+      "returncode": 0,
+      "wall_s": 133.71928653299983,
+      "peak_rss_kib": 2596024,
+      "output": {
+        "rows": 11915712,
+        "episodes": 38990,
+        "pm25_mean": 45.97608832239702
+      },
+      "mean_abs_difference": 0.0,
+      "processing_s": 133.068476299,
+      "timings_sec": {
+        "init_readers_and_mask": 0.041544176,
+        "clean_mask_join_and_write_hourly": 128.38901846299996,
+        "detect_and_write_episodes": 4.637904481998703,
+        "quality_audit": null
+      },
+      "raw_rows": 99481728,
+      "throughput": 747598.0094373982
+    }
+  ],
+  "timeout_s": 1800,
+  "reference_directory": "/home/hyanhasta05/workspace/playground/bigdata-basic/docs/data/clean",
+  "shuffle_partitions": 16,
+  "aqe": true,
+  "summary": {
+    "pandas-2": {
+      "statuses": [
+        "cgroup_oom",
+        "cgroup_oom",
+        "cgroup_oom"
+      ]
+    },
+    "pandas-3": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 128.784956546,
+        "sd": 3.7166098228140854,
+        "minimum": 126.415639052,
+        "maximum": 133.068476299
+      },
+      "throughput": {
+        "mean": 772886.1026984071,
+        "sd": 21945.56902320137,
+        "minimum": 747598.0094373982,
+        "maximum": 786941.6216697606
+      }
+    },
+    "pandas-4": {
+      "statuses": [
+        "ok",
+        "sigsegv",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 135.2515646875,
+        "sd": 5.190346001690742,
+        "minimum": 131.581435833,
+        "maximum": 138.921693542
+      },
+      "throughput": {
+        "mean": 736073.0688947942,
+        "sd": 28247.169775207898,
+        "minimum": 716099.3035974171,
+        "maximum": 756046.8341921715
+      }
+    },
+    "pandas-6": {
+      "statuses": [
+        "ok",
+        "failed",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 133.106755001,
+        "sd": 6.880015651718878,
+        "minimum": 128.241849279,
+        "maximum": 137.971660723
+      },
+      "throughput": {
+        "mean": 748382.7222537193,
+        "sd": 38682.37072222887,
+        "minimum": 721030.1556036593,
+        "maximum": 775735.2889037794
+      }
+    },
+    "spark-2": {
+      "statuses": [
+        "startup_rejected",
+        "startup_rejected",
+        "startup_rejected"
+      ]
+    },
+    "spark-3": {
+      "statuses": [
+        "startup_rejected",
+        "startup_rejected",
+        "startup_rejected"
+      ]
+    },
+    "spark-4": {
+      "statuses": [
+        "cgroup_oom",
+        "cgroup_oom",
+        "cgroup_oom"
+      ]
+    },
+    "spark-6": {
+      "statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "processing_s": {
+        "mean": 384.858,
+        "sd": 94.00853474020326,
+        "minimum": 330.056,
+        "maximum": 493.408
+      },
+      "throughput": {
+        "mean": 267826.483120515,
+        "sd": 57337.08668774092,
+        "minimum": 201621.6356443349,
+        "maximum": 301408.63368640473
+      }
+    }
+  },
+  "setup_interruptions": [
+    {
+      "index": 6,
+      "engine": "spark",
+      "level": 4,
+      "periods": [
+        "2023-01",
+        "2023-02",
+        "2023-03",
+        "2023-04",
+        "2023-05",
+        "2023-06",
+        "2023-07",
+        "2023-08",
+        "2023-09",
+        "2023-10",
+        "2023-11",
+        "2023-12",
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12",
+        "2025-01",
+        "2025-02",
+        "2025-03",
+        "2025-04",
+        "2025-05",
+        "2025-06",
+        "2025-07",
+        "2025-08",
+        "2025-09",
+        "2025-10",
+        "2025-11",
+        "2025-12"
+      ],
+      "prefix": "clean-cluster/memory-20261214T083625Z/scratch",
+      "resources": {
+        "driver_heap_mib": 469,
+        "executor_heap_mib": 526,
+        "worker_advertised_mib": 643,
+        "compute_limit_mib": 4096
+      },
+      "cgroups": {
+        "minio": {
+          "peak_bytes": 148934656,
+          "oom_kill": 0
+        },
+        "spark-master": {
+          "peak_bytes": 417968128,
+          "oom_kill": 0
+        },
+        "spark-worker-1": {
+          "peak_bytes": 270835712,
+          "oom_kill": 0
+        },
+        "spark-worker-2": {
+          "peak_bytes": 268619776,
+          "oom_kill": 0
+        },
+        "spark-worker-3": {
+          "peak_bytes": 274837504,
+          "oom_kill": 0
+        },
+        "spark-submit": {
+          "peak_bytes": 695279616,
+          "oom_kill": 0
+        }
+      },
+      "containers": {
+        "minio": {
+          "id": "a82fa5a33b0e151fec17499c066e5390866c3b7b21f3c5cd74b90cd567722e4a",
+          "image": "cgr.dev/chainguard/minio@sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "image_id": "sha256:e7ca559d9f7c0b5f24f5f669bb92f40f3ca88d56273b808bf3a7c116c17d2ffa",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 671088640,
+          "memswap_limit_bytes": 1342177280
+        },
+        "spark-master": {
+          "id": "89876fcd146cde1a1f7915f93e0a47aba3c4b64205e339c5ec5a633943f0fa96",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 536870912,
+          "memswap_limit_bytes": 1073741824
+        },
+        "spark-worker-1": {
+          "id": "55fc9e7aab6d486cc3f6d1b2ded7573bdef2fa04afcea5ff6ebb47941e682350",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-worker-2": {
+          "id": "1c85a1a37d007a5101a00152e6ba5884a400978c59d6f9e6a87a06e07d3dc72f",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-worker-3": {
+          "id": "f4e115c1ac63b4f71597d79ff599f871d3e14a383f49f167854ceaa9f04cdd66",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": 1.0,
+          "mem_limit_bytes": 1164967936,
+          "memswap_limit_bytes": 1164967936
+        },
+        "spark-submit": {
+          "id": "bf545f48b52da0c670458eb56251cefa7364c8e358b5f5bb7de46d13d76114e9",
+          "image": "pm25-spark:4.3.0-py312",
+          "image_id": "sha256:0ecca283f18f9eb9fc8c8cab2c3927faaa94abccebbd4946d2332e9d508c5857",
+          "cpu_quota_cores": null,
+          "mem_limit_bytes": 800063488,
+          "memswap_limit_bytes": 800063488
+        }
+      },
+      "status": "setup_error",
+      "verified": null,
+      "log": "deploy/spark-cluster/state/memory-20261214T083625Z-6.setup.log",
+      "returncode": 143,
+      "wall_s": 484.24430053300057,
+      "execution": {
+        "active_executors": 0,
+        "tasks": {},
+        "hosts": {},
+        "app_id": "app-20261214084401-0000",
+        "reexecuted_partition_attempts": 0,
+        "retried_task_attempts": 0,
+        "unsuccessful_task_ends": 0,
+        "last_job_description": "$anonfun$withThreadLocalCaptured$1 at <unknown>:0"
+      },
+      "worker_errors": [],
+      "error": "647, None)\n26/12/14 08:44:01 INFO RollingEventLogFilesWriter: Logging events to file:/events/eventlog_v2_app-20261214084401-0000/events_1_app-20261214084401-0000\n26/12/14 08:44:01 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 1.0\nSLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\n26/12/14 08:44:23 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:44:38 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:44:53 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:45:08 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:45:23 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:45:38 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:45:53 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:46:08 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:46:23 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:46:38 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:46:53 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:47:08 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:47:23 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:47:38 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:47:53 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:48:08 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:48:23 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:48:38 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:48:53 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:49:08 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:49:23 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:49:38 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:49:53 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:50:08 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:50:23 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:50:38 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:50:53 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:51:08 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:51:23 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:51:38 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\n26/12/14 08:51:53 WARN TaskSchedulerImpl: Initial job has not accepted any resources; check your cluster UI to ensure that workers are registered and have sufficient resources\nPROCESS_RSS_KIB=526740\n",
+      "failure_stage": "$anonfun$withThreadLocalCaptured$1 at <unknown>:0",
+      "registered_executor_mib": 1152,
+      "diagnosis": "Driver manually stopped while WAITING. Master requested 1152 MiB per executor; each worker advertised 643 MiB. No task ran."
+    }
+  ]
+}
